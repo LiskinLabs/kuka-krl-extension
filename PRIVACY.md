@@ -17,31 +17,33 @@ Liskin Labs designs and engineers industrial-grade development tooling for robot
 
 ---
 
-## 2. Optional Diagnostics & Data Minimization (GDPR Art. 5(1)(c))
+## 2. Anonymous Telemetry & Data Minimization (GDPR Art. 5(1)(c))
 
-To maintain software compatibility and reliability across industrial engineering environments, **KRL Engineering Toolkit** includes an **optional, opt-in** diagnostic heartbeat (`krl.telemetry.enabled`), which is **disabled (`false`) by default**.
+To improve software compatibility, stability, and engineering workflows across industrial environments, **KRL Engineering Toolkit** follows the standard Visual Studio Code telemetry model (`krl.telemetry.enabled`, enabled by default) and strictly honors VS Code's built-in privacy controls:
 
-- When disabled (default) or when Silent Industrial Mode / global VS Code telemetry is turned off, the extension sends **no** background telemetry.
-- When commercial licensing or opt-in diagnostics are active, processing is strictly limited to minimal non-content operational checks (e.g., extension version and license validation status) required to verify commercial entitlements and prevent compatibility regressions.
+- Telemetry only runs in **trusted workspaces** (`workspace.isTrusted`) when both **`vscode.env.isTelemetryEnabled`** (`telemetry.telemetryLevel` not set to `"off"`) and **`krl.telemetry.enabled`** are active, and **`krl.silentIndustrialMode`** is disabled.
+- All telemetry is strictly **anonymous technical and aggregate usage data** (such as extension version, KSS compatibility context, feature usage counters, and anonymized runtime diagnostics/error summaries with zero personal data or file paths).
+- Commercial licensing checks remain strictly scoped to license entitlement verification and seat management.
 
 ### What We NEVER Collect
-- **No Robot Code or File Contents:** `.src`, `.dat`, `.sub`, `.wvs`, `.vcmx`, `.zip`, `.ibz`, and logs are never read for transmission or uploaded.
-- **No Personal File Trees or Keystrokes:** No tracking of workspace directory trees, source diffs, or typing activity.
+- **No Personally Identifiable Information (PII):** No user names, emails, IP addresses, hostnames, or account identifiers are collected in anonymous telemetry.
+- **No Robot Code or File Contents:** `.src`, `.dat`, `.sub`, `.wvs`, `.vcmx`, `.zip`, `.ibz`, and logs are never read for background telemetry or uploaded automatically.
+- **No Personal File Trees, Paths, or Keystrokes:** No tracking of workspace directory trees, local file paths, source diffs, or typing activity.
 - **No Cloud LLM / Remote Code Analysis:** No source snippets are sent to external servers.
 
 ---
 
 ## 3. Legal Basis for Processing (GDPR Art. 6)
 
-Any strictly minimal operational requests (such as online license activation or user-triggered support/activation actions) are processed under:
-1. **Art. 6(1)(b) Performance of a Contract:** Online license activation, seat management, and commercial entitlement verification.
-2. **Art. 6(1)(a) / Art. 6(1)(f) Consent & Legitimate Interests:** Optional diagnostics only when explicitly opted in via `krl.telemetry.enabled`.
+Processing is strictly limited and grounded in:
+1. **Art. 6(1)(b) Performance of a Contract:** Online license activation, seat management, commercial entitlement verification, and user-initiated support chat/diagnostic exports.
+2. **Art. 6(1)(f) Legitimate Interests / User Control:** Strictly anonymous, non-PII technical telemetry and runtime stability diagnostics to maintain KSS compatibility and software quality, subject to instant opt-out at any time.
 
 ---
 
-## 4. How to Control or Disable Optional Diagnostics
+## 4. How to Control or Disable Telemetry
 
-Optional telemetry is **disabled by default**. You can also explicitly enforce offline/silent behavior at any time using any of the following settings in VS Code (`settings.json`):
+You can disable all anonymous telemetry immediately at any time using any of the following settings in VS Code (`settings.json`):
 
 ### Method 1: Extension Telemetry Toggle
 ```json
@@ -63,14 +65,15 @@ Optional telemetry is **disabled by default**. You can also explicitly enforce o
   "telemetry.telemetryLevel": "off"
 }
 ```
-When telemetry is disabled (default) or Silent Industrial Mode is enabled, all outbound diagnostic heartbeats remain disabled.
+When `telemetry.telemetryLevel` is `"off"`, the workspace is untrusted, `krl.telemetry.enabled` is `false`, or `krl.silentIndustrialMode` is `true`, all background telemetry stays completely disabled.
 
 ---
 
 ## 5. Security & Data Retention (GDPR Art. 32)
 
-- **Transport Encryption:** Any user-initiated online licensing or support requests use **TLS 1.3** encryption.
-- **Minimal Retention:** License activation metadata is retained only as long as necessary to administer active commercial entitlements and comply with statutory billing obligations.
+- **Transport & Payload Encryption:** Online telemetry, licensing, and support requests use **TLS 1.3** transport encryption alongside end-to-end payload encryption.
+- **Automatic 365-Day Pruning:** Anonymous technical telemetry and error-summary records are automatically purged after **365 days**.
+- **Licensing Retention:** License activation metadata is retained only as long as necessary to administer active commercial entitlements and comply with statutory billing obligations.
 
 ---
 

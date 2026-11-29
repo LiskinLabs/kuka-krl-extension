@@ -89,7 +89,7 @@ The live monitor selects the native transport for each controller generation (cr
 
 ---
 
-## Highlights in v1.9.25–1.9.27
+## Highlights in v1.9.25–1.9.28
 
 - **Zero-Config Discovery & Cross-Subnet Scout**: Locate online KRC / iiQKA controllers across routed industrial subnets without manual IP scanning.
 - **`CFG` I/O Filter, `UserTexts.kxr` & OPC UA `4840` Probe**: Filter 4,096 I/O pins down to active channels declared in `KrcIoSignals.xml` with SmartPAD labels, SVG watch trends, and port `4840` reachability checks.

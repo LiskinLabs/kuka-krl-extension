@@ -1,37 +1,36 @@
-# Contributing to KUKA KRL Extension
+# Contributing & Feedback (`KRL Engineering Toolkit`)
 
-First off, thank you for considering contributing to this project! It's people like you that make this tool better for the whole robotics community.
+Thank you for helping improve **KRL Engineering Toolkit for KUKA® Robotics**!
 
-## How to Get Started
+> **Repository Scope:** `LiskinLabs/kuka-krl-extension` is the **public documentation, demo workspace, and release showcase repository** (the compiled extension is distributed via VS Code Marketplace, Open VSX, and GitHub Releases).
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/LiskinLabs/kuka-krl-extension.git
-   ```
+## Reporting KRL Parser, Diagnostics, or Live Controller Issues
 
-2. **Install dependencies**:
-   Navigate to the `extension` folder and run:
-   ```bash
-   cd extension
-   npm install
-   ```
+1. Search existing [GitHub Issues](https://github.com/LiskinLabs/kuka-krl-extension/issues) first.
+2. Include in your report:
+   - Extension version (e.g., `v1.9.28`) and IDE (VS Code / Cursor / Windsurf).
+   - Target controller generation & KSS version (`KSS 5.4–8.7`, `VSS / VKRC 8.3–8.7`, or `iiQKA.OS2 9.0–9.3`).
+   - A **minimal, sanitized `.src` / `.dat` / `.sub` reproduction snippet** (never upload confidential customer CAD, safety configs, or proprietary plant backups).
 
-3. **Running the extension**:
-   - Open the project in VS Code.
-   - Press `F5` to open a new window with the extension loaded.
+## Improving Documentation & Translations
 
-## Code Standards
+Pull requests are welcome for:
+- Technical documentation guides in `docs/` (`en`, `ru`, `de`, `tr`, `es`, `it`).
+- Typos, broken links, or clarifications in `README*.md` and `SUPPORT.md`.
+- Minimal non-confidential demo `.src`/`.dat` examples in `demo-workspace/`.
 
-- **TypeScript**: We use strict typing. Avoid using `any`.
-- **Linting**: Run `npm run lint` before committing. We use ESLint and Prettier.
-- **Commit Messages**: Use descriptive commit messages (e.g., `feat: add inlay hints for signals`).
+Before opening a documentation PR, you can preview the VitePress site locally:
 
-## Reporting Bugs
+```bash
+cd docs
+npm install
+npm run docs:dev
+```
 
-- Check if the bug is already reported in the [Issues](https://github.com/LiskinLabs/kuka-krl-extension/issues) section.
-- Provide a clear description of the problem and steps to reproduce it.
-- Attach a sample `.src` or `.dat` file if possible.
+## Commercial Support & Feature Requests
+
+For priority industrial bugs, custom KSS / tech-package parity requests, or B2B procurement, open the **KRL: Direct Engineering Support** command (`krl.openTelegramChat`) inside VS Code or contact **[info@liskinlabs.com](mailto:info@liskinlabs.com)**.
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [LiskinLabs Commercial EULA License](LICENSE).
+Contributions to public documentation and examples are governed by the terms in [LICENSE.txt](LICENSE.txt).

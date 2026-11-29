@@ -16,8 +16,8 @@
 | **3D Web Simulator** | Browser-based KUKA kinematic digital twin & backup preview | [sim.liskinlabs.com](https://sim.liskinlabs.com/) |
 
 When reporting a parser or diagnostics bug, please include:
-1. Extension version (`v1.9.17` or later) and VS Code / Cursor / Windsurf version.
-2. Controller generation and KSS release (e.g., `KSS 8.6.2`, `KSS 8.7`, `VKRC4 VASS 26`, `iiQKA.OS 9.2/9.3`).
+1. Extension version (e.g., `v1.9.28`) and VS Code / Cursor / Windsurf version.
+2. Controller generation and KSS release (e.g., `KSS 8.6.2`, `KSS 8.7`, `VKRC4 VASS 26`, `iiQKA.OS2 9.0–9.3`).
 3. Minimal sanitized `.src` / `.dat` snippet (or anonymized archive excerpt — never attach confidential factory CAD/IP unless cleared).
 
 ---

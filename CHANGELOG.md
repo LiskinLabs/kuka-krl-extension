@@ -1,6 +1,13 @@
 # Changelog
 
+## [1.9.28] - 2026-11-29
+- Aligned KRL syntax diagnostics against live `iiQKA.OS2 9.3.4` (`VRC_KR50_934`) and `OfficeLite KSS 8.6.2` compilers: accepted standalone prefix/postfix `++`/`--` on user variables (`KSS 9.3+`) while rejecting `+=`, rvalue `++`/`--`, and `$VAR++`, and added explicit diagnostics for single-quoted `'A'` literals (`invalidSingleQuotedLiteral`), direct `$ANOUT[]`/`$ANIN[]` references in `ANOUT`/`ANIN` (`invalidAnalogDirectSignal`), and non-existent `CEILING()` (`unknownBuiltinFunction`).
+- Updated `krl.code-snippets` and `kssIlfCatalog.ts` (`$VAR` escaping, `STOP WHEN PATH = ... IF ...`, `DEFFCT`/`SLIN-ILF`/`SPTP-ILF` tabstops, and static `ANOUT` inline form emitting `$ANOUT[n]`), and updated `krl.tmLanguage.json` (`INTERRUPT WITH BRAKE F/FF`, `BRAKE FF`, `E3POS`/`E3AXIS`, removal of invalid `B_NAND`/`B_NOR`/`B_XNOR`/`CEILING`/`string.quoted.single.char.krl`, and `PRIO` keyword classification).
+- Fixed `FACTORY_DEFAULT_VALUES` orientation units (`°/s`, `°/s²`) and nested `$JERK.AX` aggregate, `StrCopy`/`StrClear` `:OUT` metadata in `krl-ref.json`, Hover user-variable/localized priority and case-insensitive lookup, and `SignatureHelp` `DEFFCT` detection.
+- Synchronized public documentation across all 6 localized READMEs, `CHANGELOG.md`, `PRIVACY.md`, `SUPPORT.md`, `ROADMAP.md`, and VitePress guides (`liskinlabs.com`, `api.liskinlabs.com`, `sim.liskinlabs.com`).
+
 ## [1.9.27] - 2026-11-26
+- Made production motion automation fully vendor-neutral: it detects subprogram calls and named OUT blocks in the backup and lets the user choose which ones become triggers; added motion-start triggers (`PATH = 0 ONSTART`), exact call-to-motion binding, negative `PATH` for before-point switching, and KSS-aware mass speed/dynamics editing.
 - Added `DRYRUN ... ENDDRYRUN` syntax, formatting, block-balance, and motion-prohibition checks (`krl-dryrun-motion`).
 - Added `iiQKA.EthernetKRL 6.x` (`INT` returns, `EKI_Load`, `EKI_Unload`, `EKI_ReadNext`, `EKI_DeleteReceivedData`, `EKI_GetBufferedMsgCount`) and `iiQKA.RSI 6.x` (named contexts `RSI_LOAD`, `RSI_ACTIVATE`, `RSI_PROCESS_ON()`, `RSI_SWITCH`, `RSI_DEACTIVATE`, `RSI_UNLOAD`) signatures and KRL code generation.
 - Removed unreleased `KSS 9.4` from Marketplace metadata, target-version settings, migration pickers, documentation, and landing pages (`KSS 5.4–8.7`, `VSS (VKRC)`, `iiQKA.OS2 9.0–9.3`).

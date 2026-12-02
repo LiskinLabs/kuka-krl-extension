@@ -71,3 +71,16 @@ Live-монитор выбирает нативный транспорт под 
 - **Фильтр I/O `CFG` + `UserTexts.kxr` + OPC UA `4840` Probe**: Подсветка только реально сконфигурированных каналов из `KrcIoSignals.xml` с подписями SmartPAD, Watch SVG-трендами и проверкой порта `4840`.
 - **7-check Health Tab и Compile Gate с повторами**: Единый индикатор готовности ячейки и устойчивый прогон `SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos` для `KSS 9.3+` (явные маски `*.src` / `*.dat`).
 - **Защита учётных данных (`SecretStorage`)**: Все пароли контроллеров хранятся изолированно в VS Code SecretStorage без дефолтных значений в коде.
+
+---
+
+## Демонстрация v1.9.32: Live-монитор, SmartPAD и виртуальный контроллер
+
+![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
+![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
+![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
+
+<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-kuka-live-bridge)

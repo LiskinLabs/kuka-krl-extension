@@ -13,7 +13,7 @@ Guida rapida per l'installazione, la configurazione e l'attivazione offline di K
 ---
 
 ## 2. Installazione da file VSIX (Installazione Offline Air-Gapped)
-1. Scarica il pacchetto `kuka-krl-extension-1.9.28.vsix` dal repository ufficiale dei rilasci.
+1. Scarica il pacchetto `kuka-krl-extension-1.9.32.vsix` dal repository ufficiale dei rilasci.
 2. Nel pannello Estensioni di VS Code (`Ctrl + Shift + X`), fai clic sul menu `...` in alto a destra.
 3. Seleziona **Installa da VSIX...** e scegli il file `.vsix`.
 4. Nessun riavvio dell'editor richiesto — tutti i parser e i language server si avviano immediatamente.
@@ -77,3 +77,14 @@ Per gli stabilimenti automobilistici e le reti industriali isolate prive di conn
 | **Enterprise Plant Site** | $4,999 / anno | Fino a 100 Postazioni | 100 postazioni di fabbrica, Supporto Prioritario, licenza Air-Gap, protocolli OEM |
 
 > **Sconto lancio (`LAUNCH30`) & B2B:** Inserisci il codice **`LAUNCH30`** nel checkout Dodo Payments per **30% di sconto** sui piani Pro, Team e Integrator (fatturazione B2B con P.IVA / VIES). Per Enterprise Plant Site, richiedi offerta / PO tramite `krl.requestCorporateInvoice`.
+
+---
+
+## Guide Visive Licenze e tutti i 137 Comandi (v1.9.32)
+
+Consulta il [Riferimento Completo 137 Comandi](/it/guide/command-reference) con video, GIF ed esempi pratici per tutti i **61 comandi Free e 68 Pro**.
+
+![Piani Pro e Prova Gratuita](/media/v1932/free/licensing-and-trial/pricing_plans_view.png)
+![Attivazione Offline Air-Gap](/media/v1932/free/airgap-offline-licensing/airgap_dialog.png)
+
+<video src="/media/v1932/free/licensing-and-trial/licensing_flow.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;"></video>

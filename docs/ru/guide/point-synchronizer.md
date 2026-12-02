@@ -47,3 +47,18 @@
 | KUKA KRL: Пакетное смещение координат | `krl.batchShiftPoints` | 6D пространственный сдвиг группы точек |
 | KUKA KRL: Зеркалировать траекторию | `krl.mirrorTrajectory` | Зеркальное отражение траектории |
 | KUKA KRL: Перенумеровать точки движения | `krl.renumberPoints` | Синхронное переименование точек |
+
+---
+
+## Скриншоты и видео работы (v1.9.32)
+
+![Point Table Editor with Live FK/IK](/media/v1932/pro/point-table-and-fk-ik/point_table_ui.png)
+![SVD Kabsch Base Calibration RMS](/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png)
+![Auto-Sync Missing Points to .DAT](/media/v1932/pro/data-integrity-sync/sync_points_to_dat.png)
+![3D Frame Calculator](/media/v1932/free/frame-calculator/frame_calculator_ui.png)
+
+<video src="/media/v1932/pro/point-table-and-fk-ik/point_table_editor.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/tool-base-and-svd-calibration/svd_calibration.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-point-table-and-fk-ik)

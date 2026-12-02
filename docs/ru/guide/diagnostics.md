@@ -14,3 +14,15 @@
 Компилятор KRC падает без указания причины, если в исполняемом коде присутствуют невидимые символы кириллицы. Наш инспектор подсвечивает их в реальном времени.
 
 ![KUKA Control Center Demo](/media/kuka_control_center.gif)
+
+---
+
+## Скриншоты и GIF диагностики v1.9.32: Safety Lens, Auto-Repair и Error Lens
+
+![Safety Lens Crimson Overlays](/media/v1932/pro/safety-lens/safety_lens.png)
+![Auto-Repair Side-by-Side Diff](/media/v1932/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
+![Full Workspace Problems Panel](/media/v1932/free/workspace-validation/workspace_problems_panel.png)
+![Inline Error Lens](/media/v1932/free/error-lens/error_lens_inline.gif)
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-safety-lens)

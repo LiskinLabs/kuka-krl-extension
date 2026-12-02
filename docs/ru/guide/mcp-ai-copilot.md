@@ -37,3 +37,16 @@
 ### 3. Открытые репозитории
 * **Автономный сервер**: [LiskinLabs/kuka-krl-mcp](https://github.com/LiskinLabs/kuka-krl-mcp) (Лицензия MIT)
 * **Промышленные правила и навыки**: [LiskinLabs/kuka-krl-skills](https://github.com/LiskinLabs/kuka-krl-skills)
+
+---
+
+## Работа локального моста MCP и PRO-аудита (v1.9.32)
+
+![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
+![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
+![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png)
+
+<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-mcp-bridge-status)

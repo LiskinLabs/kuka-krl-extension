@@ -56,3 +56,18 @@
 | KUKA KRL: Импорт ЧПУ G-Code / SVG в KRL | `krl.importGcodeToKrl` | Конвертация G-Code и SVG в `.src` + `.dat` |
 | KUKA KRL: Мастер калибровки Hand-Eye | `krl.generateVisionCalibration` | Генератор 9-точечной калибровки камер |
 | KUKA KRL: Экспорт тегов ПЛК | `krl.exportPlcTags` | Выгрузка I/O в TIA Portal, TwinCAT, EPLAN |
+
+---
+
+## Скриншоты и видео v1.9.32: RSI, EKI, G-Code/SVG, LIN→CIRC и Vision
+
+![KUKA.RSI Real-Time Driver Code](/media/v1932/pro/rsi-validator-and-codegen/rsi_driver_code.png)
+![EthernetKRL XML Validator](/media/v1932/pro/eki-validator-and-codegen/eki_xml_check.png)
+![LIN to CIRC 3D Arc Fitting](/media/v1932/pro/cam-program-optimization/lin_to_circ_fitting.png)
+![9-Pose Vision Hand-Eye Calibration](/media/v1932/pro/vision-and-plc-export/vision_calibration_9pt.png)
+
+<video src="/media/v1932/pro/gcode-svg-import/gcode_svg_to_krl.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/cam-program-optimization/cam_optimization.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-cam-program-optimization)

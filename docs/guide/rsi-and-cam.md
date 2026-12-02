@@ -56,3 +56,18 @@ Direct conversion of CNC machining programs and 2D vector contours into synchron
 | KUKA KRL: Import CNC G-Code / SVG to KRL | `krl.importGcodeToKrl` | Convert G-Code / SVG into `.src` + `.dat` |
 | KUKA KRL: Vision Hand-Eye Calibration Wizard | `krl.generateVisionCalibration` | 9-pose camera calibration generator |
 | KUKA KRL: Export PLC Fieldbus Tags | `krl.exportPlcTags` | Export I/O to TIA Portal, TwinCAT, EPLAN |
+
+---
+
+## v1.9.32 Visual Proofs: RSI, EKI, G-Code/SVG, LIN→CIRC & Vision Calibration
+
+![KUKA.RSI Real-Time Driver Code](/media/v1932/pro/rsi-validator-and-codegen/rsi_driver_code.png)
+![EthernetKRL XML Validator](/media/v1932/pro/eki-validator-and-codegen/eki_xml_check.png)
+![LIN to CIRC 3D Arc Fitting](/media/v1932/pro/cam-program-optimization/lin_to_circ_fitting.png)
+![9-Pose Vision Hand-Eye Calibration](/media/v1932/pro/vision-and-plc-export/vision_calibration_9pt.png)
+
+<video src="/media/v1932/pro/gcode-svg-import/gcode_svg_to_krl.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/cam-program-optimization/cam_optimization.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Full Command Reference & Step-by-Step Guide →](/guide/command-reference#suite-pro-cam-program-optimization)

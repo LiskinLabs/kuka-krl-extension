@@ -17,3 +17,15 @@ KRL Engineering Toolkit, kapsamlı bir bağımlılık grafiği oluşturmak için
 ## Kod Kalitesi Raporları
 
 Kodun optimize edilmiş, temiz ve güvenli olduğunu müşterinize veya baş mühendisinize göstermek için yapılandırılmış bir kod tabanı sağlık raporu oluşturun. Komut Paletinden (`Ctrl+Shift+P`) `KRL: Generate Analysis Report` komutunu çalıştırın.
+
+---
+
+## v1.9.32 Ölü Kod Temizliği, Sıralama ve Git Hijyeni
+
+![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
+![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)
+![Declarations After Sorting](/media/v1932/free/sort-declarations/sort_after.png)
+![Acceptance Report ISO 10218](/media/v1932/pro/reports-and-acceptance/acceptance_report.png)
+
+
+> [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-safe-autorepair-and-cleanup)

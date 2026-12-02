@@ -79,3 +79,16 @@ Use command `KUKA KRL: Copy MCP Configuration` (`Ctrl+Shift+P`) to copy client-r
 ### 3. Open-Source Ecosystem
 * **Standalone Server**: [LiskinLabs/kuka-krl-mcp](https://github.com/LiskinLabs/kuka-krl-mcp) (MIT License)
 * **AI Prompt Rules & Skills**: [LiskinLabs/kuka-krl-skills](https://github.com/LiskinLabs/kuka-krl-skills)
+
+---
+
+## v1.9.32 Live MCP Bridge Status & Deep Audit Proof
+
+![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
+![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
+![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png)
+
+<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Full Command Reference & Step-by-Step Guide →](/guide/command-reference#suite-pro-mcp-bridge-status)

@@ -2,6 +2,9 @@
 
 Advanced static code analysis, logic visualization, industrial safety compliance, and fleet maintenance suite.
 
+
+> **Novità v1.9.32:** Tutti i **68 comandi industriali PRO** con video HD, GIF, screenshot Prima/Dopo e applicazioni reali sono disponibili nel [Riferimento Completo 137 Comandi](/it/guide/command-reference).
+
 ---
 
 ### 16. KUKA Control Center Dashboard (`krl.openControlCenter`)

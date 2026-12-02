@@ -78,7 +78,7 @@ export default defineConfig({
     }
   },
   themeConfig: {
-    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: 'Liskin Labs' },
+    logo: { light: '/sim/logo-light.svg', dark: '/sim/logo-dark.svg', alt: 'Liskin Labs' },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/LiskinLabs/kuka-krl-extension' }
     ],
@@ -91,22 +91,24 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Home', link: '/' },
+          { text: 'Commands', link: '/guide/command-reference' },
           { text: 'Live Monitor', link: '/guide/scada-live-monitor' },
-          { text: 'Features Wiki', link: '/guide/features' },
-          { text: 'Community', link: '/guide/community-features' },
-          { text: 'Pro Features', link: '/guide/pro-features' },
-          { text: 'Buy Pro License', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Den&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
-          { text: 'Invoices / Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
+          { text: 'Wiki', link: '/guide/features' },
+          { text: 'Free', link: '/guide/community-features' },
+          { text: 'Pro', link: '/guide/pro-features' },
+          { text: 'Buy Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Den&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
         ],
         sidebar: [
           {
             text: 'Getting Started',
             items: [
-              { text: 'Installation & Setup', link: '/guide/installation' }
+              { text: 'Installation & Setup', link: '/guide/installation' },
+              { text: 'All 137 Commands & Media', link: '/guide/command-reference' }
             ]
           },
           {
-            text: 'v1.9.28 Engineering Suites',
+            text: 'v1.9.32 Engineering Suites',
             items: [
               { text: 'Live Controller Monitor & Telemetry', link: '/guide/scada-live-monitor' },
               { text: 'Point Table & .DAT Synchronizer', link: '/guide/point-synchronizer' },
@@ -148,22 +150,24 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Главная', link: '/ru/' },
+          { text: 'Команды', link: '/ru/guide/command-reference' },
           { text: 'Live Monitor', link: '/ru/guide/scada-live-monitor' },
-          { text: 'Вики функций', link: '/ru/guide/features' },
-          { text: 'Бесплатно (Community)', link: '/ru/guide/community-features' },
-          { text: 'Pro функции', link: '/ru/guide/pro-features' },
+          { text: 'Вики', link: '/ru/guide/features' },
+          { text: 'Free', link: '/ru/guide/community-features' },
+          { text: 'Pro', link: '/ru/guide/pro-features' },
           { text: 'Купить Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dru&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
-          { text: 'Инвойсы / Портал', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
+          { text: 'Портал', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
         ],
         sidebar: [
           {
             text: 'С чего начать',
             items: [
-              { text: 'Установка и настройка', link: '/ru/guide/installation' }
+              { text: 'Установка и настройка', link: '/ru/guide/installation' },
+              { text: 'Все 137 команд и видео', link: '/ru/guide/command-reference' }
             ]
           },
           {
-            text: 'Инженерные комплексы v1.9.28',
+            text: 'Инженерные комплексы v1.9.32',
             items: [
               { text: 'Live Controller Monitor реального времени', link: '/ru/guide/scada-live-monitor' },
               { text: 'Таблица точек и синхронизатор .DAT', link: '/ru/guide/point-synchronizer' },
@@ -205,22 +209,24 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Ana Sayfa', link: '/tr/' },
+          { text: 'Komutlar', link: '/tr/guide/command-reference' },
           { text: 'Canlı Monitör', link: '/tr/guide/scada-live-monitor' },
-          { text: 'Özellikler Wiki', link: '/tr/guide/features' },
-          { text: 'Ücretsiz (Community)', link: '/tr/guide/community-features' },
-          { text: 'Pro Özellikler', link: '/tr/guide/pro-features' },
-          { text: 'Pro Satın Al', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
-          { text: 'Faturalar / Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
+          { text: 'Wiki', link: '/tr/guide/features' },
+          { text: 'Ücretsiz', link: '/tr/guide/community-features' },
+          { text: 'Pro', link: '/tr/guide/pro-features' },
+          { text: 'Pro Al', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
         ],
         sidebar: [
           {
             text: 'Başlangıç',
             items: [
-              { text: 'Kurulum ve Ayarlar', link: '/tr/guide/installation' }
+              { text: 'Kurulum ve Ayarlar', link: '/tr/guide/installation' },
+              { text: 'Tüm 137 Komut ve Medya', link: '/tr/guide/command-reference' }
             ]
           },
           {
-            text: 'v1.9.28 Mühendislik Paketleri',
+            text: 'v1.9.32 Mühendislik Paketleri',
             items: [
               { text: 'Canlı Kontrolör İzleyici ve Telemetri', link: '/tr/guide/scada-live-monitor' },
               { text: 'Nokta Tablosu ve .DAT Senkronizasyonu', link: '/tr/guide/point-synchronizer' },
@@ -262,22 +268,24 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Startseite', link: '/de/' },
+          { text: 'Befehle', link: '/de/guide/command-reference' },
           { text: 'Live Monitor', link: '/de/guide/scada-live-monitor' },
-          { text: 'Features Wiki', link: '/de/guide/features' },
-          { text: 'Community (Kostenlos)', link: '/de/guide/community-features' },
-          { text: 'Pro-Funktionen', link: '/de/guide/pro-features' },
+          { text: 'Wiki', link: '/de/guide/features' },
+          { text: 'Free', link: '/de/guide/community-features' },
+          { text: 'Pro', link: '/de/guide/pro-features' },
           { text: 'Pro kaufen', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dde&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
-          { text: 'Rechnungen / Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
+          { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
         ],
         sidebar: [
           {
             text: 'Erste Schritte',
             items: [
-              { text: 'Installation & Einrichtung', link: '/de/guide/installation' }
+              { text: 'Installation & Einrichtung', link: '/de/guide/installation' },
+              { text: 'Alle 137 Befehle & Medien', link: '/de/guide/command-reference' }
             ]
           },
           {
-            text: 'v1.9.28 Engineering Suites',
+            text: 'v1.9.32 Engineering Suites',
             items: [
               { text: 'Live Controller Monitor & Telemetrie', link: '/de/guide/scada-live-monitor' },
               { text: 'Punkttabelle & .DAT-Synchronisation', link: '/de/guide/point-synchronizer' },
@@ -319,22 +327,24 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Inicio', link: '/es/' },
-          { text: 'Monitor en Vivo', link: '/es/guide/scada-live-monitor' },
-          { text: 'Wiki de Funciones', link: '/es/guide/features' },
-          { text: 'Community (Gratis)', link: '/es/guide/community-features' },
-          { text: 'Funciones Pro', link: '/es/guide/pro-features' },
+          { text: 'Comandos', link: '/es/guide/command-reference' },
+          { text: 'Monitor', link: '/es/guide/scada-live-monitor' },
+          { text: 'Wiki', link: '/es/guide/features' },
+          { text: 'Gratis', link: '/es/guide/community-features' },
+          { text: 'Pro', link: '/es/guide/pro-features' },
           { text: 'Comprar Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Des&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
-          { text: 'Facturas / Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
+          { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
         ],
         sidebar: [
           {
             text: 'Primeros Pasos',
             items: [
-              { text: 'Instalación y Configuración', link: '/es/guide/installation' }
+              { text: 'Instalación y Configuración', link: '/es/guide/installation' },
+              { text: 'Todos los 137 Comandos', link: '/es/guide/command-reference' }
             ]
           },
           {
-            text: 'v1.9.28 Suites de Ingeniería',
+            text: 'v1.9.32 Suites de Ingeniería',
             items: [
               { text: 'Monitor en Vivo y Telemetría', link: '/es/guide/scada-live-monitor' },
               { text: 'Tabla de Puntos y Sincronizador .DAT', link: '/es/guide/point-synchronizer' },
@@ -376,22 +386,24 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Home', link: '/it/' },
+          { text: 'Comandi', link: '/it/guide/command-reference' },
           { text: 'Live Monitor', link: '/it/guide/scada-live-monitor' },
-          { text: 'Wiki Funzioni', link: '/it/guide/features' },
-          { text: 'Community (Gratis)', link: '/it/guide/community-features' },
-          { text: 'Funzioni Pro', link: '/it/guide/pro-features' },
+          { text: 'Wiki', link: '/it/guide/features' },
+          { text: 'Gratis', link: '/it/guide/community-features' },
+          { text: 'Pro', link: '/it/guide/pro-features' },
           { text: 'Acquista Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
-          { text: 'Fatture / Portale', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
+          { text: 'Portale', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' }
         ],
         sidebar: [
           {
             text: 'Guida Introduttiva',
             items: [
-              { text: 'Installazione e Configurazione', link: '/it/guide/installation' }
+              { text: 'Installazione e Configurazione', link: '/it/guide/installation' },
+              { text: 'Tutti i 137 Comandi e Media', link: '/it/guide/command-reference' }
             ]
           },
           {
-            text: 'v1.9.28 Suite Ingegneristiche',
+            text: 'v1.9.32 Suite Ingegneristiche',
             items: [
               { text: 'Live Monitor e Telemetria', link: '/it/guide/scada-live-monitor' },
               { text: 'Tabella Punti e Sincronizzatore .DAT', link: '/it/guide/point-synchronizer' },

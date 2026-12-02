@@ -53,3 +53,18 @@ Detects and safely repairs four critical simulation flaws that cause 3D workcell
 | KUKA KRL: Inspect VCMX Layout | `krl.inspectWorkcellLayout` | Extract components & logic from `.vcmx` |
 | KUKA KRL: Validate VCMX Simulation | `krl.validateWorkcellSimulation` | Audit & repair simulation deadlocks |
 | KUKA KRL: Export VCMX to KRL | `krl.exportWorkcellToKrl` | Post-process simulation paths into KRL |
+
+---
+
+## v1.9.32 Fieldbus Topology, VCMX Inspector & Auto-Repair Visuals
+
+![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
+![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)
+![VCMX Simulation Audit & Repair](/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_audit.png)
+![VKRC VASS Industrial Suite](/media/v1932/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png)
+
+<video src="/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Full Command Reference & Step-by-Step Guide →](/guide/command-reference#suite-pro-workcell-simulator-vcmx)

@@ -33,3 +33,18 @@ Saha devreye alma süreçlerinde `.src` ve `.dat` arasındaki manuel senkronizas
 ### 5. 6D Yörünge Aynalama ve Toplu Öteleme
 * **Yörünge Aynalama (`krl.mirrorTrajectory`)**: X, Y, Z düzlemlerine göre yörüngeleri durum ve dönüş (`A1..A6`) bitleriyle birlikte aynalama.
 * **Toplu Nokta Kaydırma (`krl.batchShiftPoints`)**: Fikstür veya takım değişikliklerinde noktaları yeniden öğretmeden 6D uzamsal öteleme.
+
+---
+
+## v1.9.32 Ekran Görüntüleri ve Video Anlatım
+
+![Point Table Editor with Live FK/IK](/media/v1932/pro/point-table-and-fk-ik/point_table_ui.png)
+![SVD Kabsch Base Calibration RMS](/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png)
+![Auto-Sync Missing Points to .DAT](/media/v1932/pro/data-integrity-sync/sync_points_to_dat.png)
+![3D Frame Calculator](/media/v1932/free/frame-calculator/frame_calculator_ui.png)
+
+<video src="/media/v1932/pro/point-table-and-fk-ik/point_table_editor.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/tool-base-and-svd-calibration/svd_calibration.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-point-table-and-fk-ik)

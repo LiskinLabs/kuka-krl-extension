@@ -28,3 +28,18 @@ Die **KUKA.RSI Real-Time Suite** (`krl.validateRsiXml`, `krl.generateRsiCode`) a
 ## Hand-Auge-Kamerakalibrierung (`krl.generateVisionCalibration`)
 
 * **9-Punkt-Pyramide**: Look-At Rotationsmatrix zur Berechnung der KUKA Euler-Winkel (A, B, C) für `Eye-in-Hand` und `Eye-to-Hand`.
+
+---
+
+## v1.9.32 Praxisbeispiele: RSI, EKI, G-Code/SVG, LIN→CIRC & Vision
+
+![KUKA.RSI Real-Time Driver Code](/media/v1932/pro/rsi-validator-and-codegen/rsi_driver_code.png)
+![EthernetKRL XML Validator](/media/v1932/pro/eki-validator-and-codegen/eki_xml_check.png)
+![LIN to CIRC 3D Arc Fitting](/media/v1932/pro/cam-program-optimization/lin_to_circ_fitting.png)
+![9-Pose Vision Hand-Eye Calibration](/media/v1932/pro/vision-and-plc-export/vision_calibration_9pt.png)
+
+<video src="/media/v1932/pro/gcode-svg-import/gcode_svg_to_krl.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/cam-program-optimization/cam_optimization.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Zur vollständigen Befehlsreferenz →](/de/guide/command-reference#suite-pro-cam-program-optimization)

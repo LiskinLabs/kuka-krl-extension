@@ -18,6 +18,9 @@
       <div class="inline-flex items-center gap-1 bg-[#0d121d] p-1 rounded-full border border-white/10 shadow-sm font-mono text-xs">
         <a :href="withBase('/guide/features')" :class="['px-2.5 py-0.5 rounded-full font-bold transition-all', langKey === 'en' ? 'bg-kuka-orange text-white shadow-md' : 'text-gray-400 hover:text-white']">EN</a>
         <a :href="withBase('/ru/guide/features')" :class="['px-2.5 py-0.5 rounded-full font-bold transition-all', langKey === 'ru' ? 'bg-kuka-orange text-white shadow-md' : 'text-gray-400 hover:text-white']">RU</a>
+        <a :href="withBase('/de/guide/features')" :class="['px-2.5 py-0.5 rounded-full font-bold transition-all', langKey === 'de' ? 'bg-kuka-orange text-white shadow-md' : 'text-gray-400 hover:text-white']">DE</a>
+        <a :href="withBase('/es/guide/features')" :class="['px-2.5 py-0.5 rounded-full font-bold transition-all', langKey === 'es' ? 'bg-kuka-orange text-white shadow-md' : 'text-gray-400 hover:text-white']">ES</a>
+        <a :href="withBase('/it/guide/features')" :class="['px-2.5 py-0.5 rounded-full font-bold transition-all', langKey === 'it' ? 'bg-kuka-orange text-white shadow-md' : 'text-gray-400 hover:text-white']">IT</a>
         <a :href="withBase('/tr/guide/features')" :class="['px-2.5 py-0.5 rounded-full font-bold transition-all', langKey === 'tr' ? 'bg-kuka-orange text-white shadow-md' : 'text-gray-400 hover:text-white']">TR</a>
       </div>
     </div>
@@ -42,9 +45,19 @@
           </span>
         </h1>
 
-        <p class="max-w-3xl text-sm sm:text-base text-gray-300 mx-auto mb-8 sm:mb-10 font-normal leading-relaxed">
+        <p class="max-w-3xl text-sm sm:text-base text-gray-300 mx-auto mb-6 font-normal leading-relaxed">
           {{ text.heroSubtitle }}
         </p>
+
+        <div class="mb-8 flex justify-center">
+          <a
+            :href="withBase(langKey === 'en' ? '/guide/command-reference' : `/${langKey}/guide/command-reference`)"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-kuka-orange hover:bg-[#ff7324] text-white font-bold text-xs sm:text-sm shadow-lg transition-all"
+          >
+            <span>{{ text.openFullCmdRef }}</span>
+            <span>→</span>
+          </a>
+        </div>
 
         <!-- Stats Bar -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto font-mono">
@@ -115,7 +128,7 @@
             ]"
           >
             <span>{{ cat.icon }}</span>
-            <span>{{ cat.title[langKey] }}</span>
+            <span>{{ locVal(cat.title) }}</span>
           </button>
         </div>
 
@@ -193,12 +206,12 @@
             <!-- Title -->
             <h2 class="text-xl font-bold text-white group-hover:text-kuka-orange transition-colors mb-2 leading-snug font-sans flex items-center gap-2">
               <span>{{ feat.icon }}</span>
-              <span>{{ feat.title[langKey] }}</span>
+              <span>{{ locVal(feat.title) }}</span>
             </h2>
 
             <!-- Description -->
             <p class="text-gray-300 text-xs leading-relaxed mb-4 font-sans">
-              {{ feat.desc[langKey] }}
+              {{ locVal(feat.desc) }}
             </p>
 
             <!-- Industrial Benefit Callout -->
@@ -206,7 +219,7 @@
               <span class="text-sm flex-shrink-0"></span>
               <div>
                 <strong class="text-kuka-orange font-bold block mb-0.5 uppercase tracking-wider text-[10px]">{{ text.fieldBenefitLabel }}:</strong>
-                <span class="font-sans text-[11px]">{{ feat.benefit[langKey] }}</span>
+                <span class="font-sans text-[11px]">{{ locVal(feat.benefit) }}</span>
               </div>
             </div>
 
@@ -238,12 +251,12 @@
             <!-- Media Preview Block -->
             <div v-if="feat.media" class="mt-2">
               <div
-                @click="openLightbox(resolveMedia(feat.media), feat.title[langKey])"
+                @click="openLightbox(resolveMedia(feat.media), locVal(feat.title))"
                 class="relative rounded-xl overflow-hidden border border-white/10 bg-[#07090e] group/media cursor-pointer aspect-video flex items-center justify-center shadow-inner"
               >
                 <img
                   :src="resolveMedia(feat.media)"
-                  :alt="feat.title[langKey]"
+                  :alt="locVal(feat.title)"
                   class="w-full h-full object-cover group-hover/media:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
@@ -287,11 +300,11 @@
                   {{ feat.isPro ? 'PRO' : 'COMMUNITY' }}
                 </span>
                 <h3 class="text-base font-bold text-white hover:text-kuka-orange transition-colors font-sans">
-                  {{ feat.icon }} {{ feat.title[langKey] }}
+                  {{ feat.icon }} {{ locVal(feat.title) }}
                 </h3>
               </div>
               <p class="text-xs text-gray-400 line-clamp-1 max-w-3xl font-sans">
-                {{ feat.desc[langKey] }}
+                {{ locVal(feat.desc) }}
               </p>
             </div>
           </div>
@@ -302,7 +315,7 @@
             </span>
             <button
               v-if="feat.media"
-              @click="openLightbox(resolveMedia(feat.media), feat.title[langKey])"
+              @click="openLightbox(resolveMedia(feat.media), locVal(feat.title))"
               class="px-3 py-1 bg-[#0d121d] hover:bg-kuka-orange hover:text-white text-gray-300 rounded-lg text-xs transition-all border border-white/10 font-bold"
             >
               {{ text.viewDemo }}
@@ -362,18 +375,24 @@ const copyCode = async (code, id) => {
 }
 
 const langKey = computed(() => {
-  if (lang.value === 'ru' || lang.value?.startsWith('ru')) return 'ru'
-  if (lang.value === 'tr' || lang.value?.startsWith('tr')) return 'tr'
+  const v = (lang.value || 'en').toLowerCase()
+  if (v.startsWith('ru')) return 'ru'
+  if (v.startsWith('de')) return 'de'
+  if (v.startsWith('es')) return 'es'
+  if (v.startsWith('it')) return 'it'
+  if (v.startsWith('tr')) return 'tr'
   return 'en'
 })
 
+const locVal = (map) => (map && (map[langKey.value] || map.en)) || ''
+
 const categories = [
-  { id: 'core', icon: '', title: { en: 'Core Editor', ru: 'Редактор & Язык', tr: 'Temel Editör' } },
-  { id: 'safety', icon: '', title: { en: 'Safety & Diagnostics', ru: 'Безопасность & Диагностика', tr: 'Güvenlik & Teşhis' } },
-  { id: 'flowchart', icon: '', title: { en: 'Flowcharts & Logic', ru: 'Блок-схемы & Логика', tr: 'Akış Şemaları' } },
-  { id: 'backup', icon: '', title: { en: 'Backups & Math', ru: 'Бэкапы & Математика', tr: 'Yedek & Matematik' } },
-  { id: 'iot', icon: '', title: { en: 'Communication & IoT', ru: 'Связь & IoT / EKI', tr: 'İletişim & IoT' } },
-  { id: 'enterprise', icon: '', title: { en: 'Enterprise & Git', ru: 'Enterprise & Git', tr: 'Kurumsal & Git' } }
+  { id: 'core', icon: '', title: { en: 'Core Editor', ru: 'Редактор & Язык', de: 'Core Editor', es: 'Editor Principal', it: 'Editor Base', tr: 'Temel Editör' } },
+  { id: 'safety', icon: '', title: { en: 'Safety & Diagnostics', ru: 'Безопасность & Диагностика', de: 'Sicherheit & Diagnose', es: 'Seguridad y Diagnóstico', it: 'Sicurezza e Diagnostica', tr: 'Güvenlik & Teşhis' } },
+  { id: 'flowchart', icon: '', title: { en: 'Flowcharts & Logic', ru: 'Блок-схемы & Логика', de: 'Ablaufpläne & Logik', es: 'Diagramas y Lógica', it: 'Diagrammi e Logica', tr: 'Akış Şemaları' } },
+  { id: 'backup', icon: '', title: { en: 'Backups & Math', ru: 'Бэкапы & Математика', de: 'Backups & Mathe', es: 'Backups y Matemáticas', it: 'Backup e Matematica', tr: 'Yedek & Matematik' } },
+  { id: 'iot', icon: '', title: { en: 'Communication & IoT', ru: 'Связь & IoT / EKI', de: 'Kommunikation & IoT', es: 'Comunicación e IoT', it: 'Comunicazione e IoT', tr: 'İletişim & IoT' } },
+  { id: 'enterprise', icon: '', title: { en: 'Enterprise & Git', ru: 'Enterprise & Git', de: 'Enterprise & Git', es: 'Enterprise y Git', it: 'Enterprise e Git', tr: 'Kurumsal & Git' } }
 ]
 
 const features = [
@@ -1065,7 +1084,8 @@ const filteredFeatures = computed(() => {
 const translations = {
   en: {
     backToLanding: 'Back to Main Landing',
-  heroBadge: 'v1.9.28 Industrial Suite • 64 Illustrated Guides (136 Commands)',
+    openFullCmdRef: 'Open Complete 137-Command Reference (Videos, GIFs & Before/After)',
+    heroBadge: 'v1.9.32 Industrial Suite • 137 Commands · 53 Commissioning Guides',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Complete Industrial Tools Encyclopedia',
     heroSubtitle: 'Exhaustive technical reference for industrial features, field commissioning benefits, keyboard shortcuts, configuration parameters, and before/after code examples.',
@@ -1085,7 +1105,8 @@ const translations = {
   },
   ru: {
     backToLanding: 'Вернуться на главную',
-  heroBadge: 'v1.9.28 Industrial Suite • 64 Промышленных Гида (136 команд)',
+    openFullCmdRef: 'Открыть полный справочник 137 команд (Видео, GIF и До/После)',
+    heroBadge: 'v1.9.32 Industrial Suite • 137 команд · 53 сценария',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Полная Энциклопедия Промышленных Инструментов',
     heroSubtitle: 'Исчерпывающий технический разбор функций расширения, пользы на пусконаладке, горячих клавиш, параметров settings.json и примеров кода «До / После».',
@@ -1103,9 +1124,73 @@ const translations = {
     resetFilters: 'Сбросить фильтры',
     close: 'Закрыть'
   },
+  de: {
+    backToLanding: 'Zurück zur Startseite',
+    openFullCmdRef: 'Vollständige 137-Befehle-Referenz öffnen (Videos, GIFs & Vorher/Nachher)',
+    heroBadge: 'v1.9.32 Industrial Suite • 137 Befehle · 53 Leitfäden',
+    heroTitlePrefix: 'KRL Engineering Toolkit — ',
+    heroTitleHighlight: 'Enzyklopädie aller Industrie-Werkzeuge',
+    heroSubtitle: 'Umfassende technische Übersicht über Funktionen, Inbetriebnahme-Nutzen, Tastenkürzel, Konfigurationsparameter und Vorher/Nachher-Beispiele.',
+    statTotal: 'Werkzeuge',
+    statCommunity: 'Community (Free)',
+    statPro: 'Pro Industrie',
+    statCategories: 'Kategorien',
+    searchPlaceholder: 'Nach Name, Shortcut oder Einstellung suchen...',
+    tabAll: 'Alle Werkzeuge',
+    fieldBenefitLabel: 'Nutzen bei der Inbetriebnahme',
+    clickToEnlarge: 'Zum Vergrößern klicken',
+    viewDemo: 'Demo ansehen',
+    noResultsTitle: 'Keine Werkzeuge gefunden',
+    noResultsDesc: 'Suchbegriff anpassen oder Kategoriefilter zurücksetzen.',
+    resetFilters: 'Filter zurücksetzen',
+    close: 'Schließen'
+  },
+  es: {
+    backToLanding: 'Volver al inicio',
+    openFullCmdRef: 'Abrir Referencia Completa de 137 Comandos (Vídeos, GIFs y Antes/Después)',
+    heroBadge: 'v1.9.32 Industrial Suite • 137 Comandos · 53 Guías',
+    heroTitlePrefix: 'KRL Engineering Toolkit — ',
+    heroTitleHighlight: 'Enciclopedia Completa de Herramientas Industriales',
+    heroSubtitle: 'Referencia técnica exhaustiva de utilidades, beneficios en planta, atajos de teclado, ajustes y ejemplos Antes/Después.',
+    statTotal: 'Herramientas',
+    statCommunity: 'Comunidad (Gratis)',
+    statPro: 'Pro Industrial',
+    statCategories: 'Categorías',
+    searchPlaceholder: 'Buscar herramienta, atajo o parámetro...',
+    tabAll: 'Todas',
+    fieldBenefitLabel: 'Beneficio en puesta en marcha',
+    clickToEnlarge: 'Clic para ampliar',
+    viewDemo: 'Ver demo',
+    noResultsTitle: 'No hay resultados',
+    noResultsDesc: 'Prueba otros términos o reinicia el filtro.',
+    resetFilters: 'Restablecer filtros',
+    close: 'Cerrar'
+  },
+  it: {
+    backToLanding: 'Torna alla home',
+    openFullCmdRef: 'Apri Riferimento Completo 137 Comandi (Video, GIF e Prima/Dopo)',
+    heroBadge: 'v1.9.32 Industrial Suite • 137 Comandi · 53 Guide',
+    heroTitlePrefix: 'KRL Engineering Toolkit — ',
+    heroTitleHighlight: 'Enciclopedia Completa Strumenti Industriali',
+    heroSubtitle: 'Riferimento tecnico dettagliato di funzionalità, vantaggi operativi, scorciatoie, parametri di configurazione ed esempi Prima/Dopo.',
+    statTotal: 'Strumenti Totali',
+    statCommunity: 'Community (Gratis)',
+    statPro: 'Pro Industriale',
+    statCategories: 'Categorie',
+    searchPlaceholder: 'Cerca strumento, scorciatoia o parametro...',
+    tabAll: 'Tutti',
+    fieldBenefitLabel: 'Vantaggio in stabilimento',
+    clickToEnlarge: 'Clicca per ingrandire',
+    viewDemo: 'Vedi demo',
+    noResultsTitle: 'Nessun risultato trovato',
+    noResultsDesc: 'Modifica la ricerca o azzera i filtri.',
+    resetFilters: 'Azzera filtri',
+    close: 'Chiudi'
+  },
   tr: {
     backToLanding: 'Ana Sayfaya Dön',
-  heroBadge: 'v1.9.28 Endüstriyel Paket • 64 Araç Rehberi (136 Komut)',
+    openFullCmdRef: 'Eksiksiz 137 Komut Rehberini Aç (Video, GIF ve Önce/Sonra)',
+    heroBadge: 'v1.9.32 Endüstriyel Paket • 137 Komut · 53 Senaryo Rehberi',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Kapsamlı Endüstriyel Araç Ansiklopedisi',
     heroSubtitle: 'Tüm endüstriyel özelliklerin, saha devreye alma faydalarının, kısayolların, settings.json ayarlarının ve önce/sonra kod örneklerinin ayrıntılı teknik referansı.',

@@ -95,3 +95,16 @@ The live monitor selects the native transport for each controller generation (cr
 - **`CFG` I/O Filter, `UserTexts.kxr` & OPC UA `4840` Probe**: Filter 4,096 I/O pins down to active channels declared in `KrcIoSignals.xml` with SmartPAD labels, SVG watch trends, and port `4840` reachability checks.
 - **7-Check Health Tab & Resilient Compile Gate**: Single-view cell readiness diagnostics plus retry-safe `SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos` verification for `KSS 9.3+`.
 - **Hardened Credentials (`SecretStorage`)**: Per-host controller credentials live exclusively in VS Code `SecretStorage` with zero default passwords.
+
+---
+
+## v1.9.32 Studio Walkthrough & Virtual Controller Previews
+
+![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
+![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
+![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
+
+<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Full Command Reference & Step-by-Step Guide →](/guide/command-reference#suite-pro-kuka-live-bridge)

@@ -2,6 +2,9 @@
 
 Gelişmiş statik kod analizi, mantık görselleştirme, endüstriyel güvenlik uyumluluğu ve filo bakım araçları.
 
+
+> **v1.9.32 Yeniliği:** **68 endüstriyel PRO komutun** tamamı HD videolar, GIF'ler, Önce/Sonra ekran görüntüleri ve saha senaryolarıyla birlikte [Eksiksiz 137 Komut Referansında](/tr/guide/command-reference) yer alır.
+
 ---
 
 ### 16. KUKA Control Center Kontrol Paneli (`krl.openControlCenter`)

@@ -29,3 +29,13 @@
 
 ## Как запустить
 Откройте любой `.src` файл и нажмите иконку `Show Control Flow Graph` в верхнем правом углу редактора или выполните команду `KRL: Show Control Flow Graph`.
+
+---
+
+## Скриншот и анимация Flowchart в v1.9.32
+
+![Interactive Flowchart Viewer CELL.src](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
+![Flowchart Animation](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-flowchart-viewer)

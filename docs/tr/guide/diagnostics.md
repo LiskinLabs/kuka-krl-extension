@@ -17,3 +17,15 @@ Geçerli yordamda aktif `$TOOL` veya `$BASE` değerleri başlatılmadan önce ha
 Yürütülebilir satırların içindeki Kiril veya görünmeyen ASCII dışı karakterler KRC denetleyicilerinde sessiz derleme çökmelerine neden olur. Pro güvenlik denetimi bunları anında işaretler.
 
 ![Endüstriyel Teşhisler](/media/kuka_control_center.gif)
+
+---
+
+## v1.9.32 Stüdyo Kanıtları: Safety Lens, Otomatik Onarım ve Teşhis
+
+![Safety Lens Crimson Overlays](/media/v1932/pro/safety-lens/safety_lens.png)
+![Auto-Repair Side-by-Side Diff](/media/v1932/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
+![Full Workspace Problems Panel](/media/v1932/free/workspace-validation/workspace_problems_panel.png)
+![Inline Error Lens](/media/v1932/free/error-lens/error_lens_inline.gif)
+
+
+> [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-safety-lens)

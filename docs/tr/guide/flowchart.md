@@ -17,3 +17,13 @@ Karmaşık iç içe geçmiş mantıkları (`IF`, `SWITCH`, `LOOP`) manuel olarak
 
 ## Nasıl Kullanılır
 Herhangi bir `.src` dosyasını açın ve editörün sağ üst köşesindeki `Show Control Flow Graph` simgesine tıklayın veya Komut Paletinden `KRL: Show Control Flow Graph` komutunu çalıştırın.
+
+---
+
+## v1.9.32 Stüdyo Akış Şeması Çekimi
+
+![Interactive Flowchart Viewer CELL.src](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
+![Flowchart Animation](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
+
+
+> [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-flowchart-viewer)

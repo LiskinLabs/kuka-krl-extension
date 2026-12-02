@@ -8,7 +8,7 @@ const SECURITY_HEADERS = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.liskinlabs.com https://kuka-krl-support-gateway.redminotpro5.workers.dev https://checkout.dodopayments.com; frame-src 'self' https://sim.liskinlabs.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://checkout.dodopayments.com; object-src 'none';",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://api.liskinlabs.com https://kuka-krl-support-gateway.redminotpro5.workers.dev https://checkout.dodopayments.com; frame-src 'self' https://sim.liskinlabs.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://checkout.dodopayments.com; object-src 'none';",
 };
 
 function withSecurityHeaders(res) {

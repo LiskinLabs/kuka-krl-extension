@@ -33,3 +33,16 @@ Cursor ortamında çalıştırıldığında eklenti, sunucuyu `vscode.cursor.mcp
 
 ### 2. Tek Tıkla JSON Yapılandırma Dışa Aktarımı
 `KUKA KRL: Copy MCP Configuration` (`Ctrl+Shift+P`) komutunu kullanarak Claude Desktop, Cursor ve Windsurf için hazır yapılandırma bloklarını panoya kopyalayabilirsiniz.
+
+---
+
+## v1.9.32 Canlı MCP Köprüsü ve PRO Derin Denetim Çıktısı
+
+![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
+![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
+![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png)
+
+<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-mcp-bridge-status)

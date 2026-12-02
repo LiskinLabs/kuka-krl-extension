@@ -2,6 +2,9 @@
 
 KRL Engineering Toolkit eklentisinde bulunan 24 ücretsiz temel özelliğin ayrıntılı açıklaması.
 
+
+> **v1.9.32 Yeniliği:** Tüm **61 aktif ücretsiz komutun** HD videoları, GIF animasyonları, Önce/Sonra ekran görüntüleri ve saha örnekleri için [Eksiksiz 137 Komut Referansını](/tr/guide/command-reference) inceleyin.
+
 ---
 
 ### 1. KRL Sözdizimi Vurgulama (Syntax Highlighting)

@@ -53,3 +53,18 @@
 | KUKA KRL: Инспектор ячейки VCMX | `krl.inspectWorkcellLayout` | Извлечение логики из `.vcmx` |
 | KUKA KRL: Валидация симуляции VCMX | `krl.validateWorkcellSimulation` | Аудит и ремонт дедлоков симуляции |
 | KUKA KRL: Экспорт VCMX в KRL | `krl.exportWorkcellToKrl` | Пост-процессинг симуляции в KRL |
+
+---
+
+## Скриншоты и видео WorkVisual (.wvs) и KUKA.Sim (.vcmx) v1.9.32
+
+![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
+![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)
+![VCMX Simulation Audit & Repair](/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_audit.png)
+![VKRC VASS Industrial Suite](/media/v1932/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png)
+
+<video src="/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-workcell-simulator-vcmx)

@@ -48,3 +48,16 @@ canlı izleyici dayanıklı bir çift sürücülü iletişim mimarisi kullanır:
 - **SmartPAD mesaj penceresi**: panelde son üç mesaj gösterilir; tam geçmiş (en yeni önce, 200'e kadar) filtreler, arama ve canlı yenileme ile ayrı bir pencerede açılır (`krl.live.openMessages`).
 - **Hedef KSS compile gate**: iiQKA.OS kartı `SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos` çalıştırır ve gerçek modül sonucunu gösterir. KSS 9.3, açık `*.src` / `*.dat` desenleri gerektirir (yalnız `*` deseni `13 INTERNAL: BSCmdNA` döndürür).
 - **Doğrulanan taşıyıcılar**: KSS 8.6.2 (OfficeLite) ve KSS 8.7 (KR C5) üzerinde WCF 49002; KSS 9.2.3 (VRC) ve KSS 9.3.4 (KRC5) üzerinde iiQKA gRPC.
+
+---
+
+## v1.9.32 Görsel İnceleme: Canlı SCADA Paneli, SmartPAD ve Sanal Kontrolör
+
+![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
+![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
+![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
+
+<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-kuka-live-bridge)

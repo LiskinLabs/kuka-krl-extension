@@ -17,3 +17,15 @@ KRL Engineering Toolkit indexes your entire workspace (all `.src`, `.dat`, and `
 ## Code Quality Reports
 
 Generate a structured codebase health report to show your client or lead engineer that the code is optimized, clean, and safe. Run `KRL: Generate Analysis Report` from the Command Palette.
+
+---
+
+## Limpieza de Código Muerto, Ordenación e Higiene Git (v1.9.32)
+
+![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
+![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)
+![Declarations After Sorting](/media/v1932/free/sort-declarations/sort_after.png)
+![Acceptance Report ISO 10218](/media/v1932/pro/reports-and-acceptance/acceptance_report.png)
+
+
+> [Ver en la Referencia Completa de Comandos →](/es/guide/command-reference#suite-pro-safe-autorepair-and-cleanup)

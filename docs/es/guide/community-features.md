@@ -2,6 +2,9 @@
 
 Detailed walkthrough of the 15 core free features in KRL Engineering Toolkit.
 
+
+> **Novedad v1.9.32:** Explora los **61 comandos gratuitos activos** con vídeos, GIFs, capturas Antes/Después y casos reales en la [Referencia Completa de 137 Comandos](/es/guide/command-reference).
+
 ---
 
 ### 1. KRL Syntax Highlighting

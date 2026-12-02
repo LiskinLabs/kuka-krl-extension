@@ -21,3 +21,16 @@ Die KUKA KRL-Erweiterung stellt einen **lokalen MCP-Brückenserver** auf `127.0.
 | `krl_safe_auto_repair` | Code | Behebt Strukturfehler deterministisch mit Rollback-Sicherheit |
 | `krl_system_variable_spec` | Wissen | Dokumentation und Typinformationen zu 957+ KSS-Systemvariablen |
 | `krl_alarm_lookup` | Diagnose | Übersetzung und Erklärung von KSS-Meldungscodes in 6 Sprachen |
+
+---
+
+## v1.9.32 MCP-Bridge-Status & PRO Deep Audit
+
+![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
+![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
+![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png)
+
+<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+
+> [Zur vollständigen Befehlsreferenz →](/de/guide/command-reference#suite-pro-mcp-bridge-status)

@@ -1,5 +1,44 @@
 # Changelog
 
+## [1.9.32] - 2026-12-01
+- Sidebar UX: `KUKA Commands` (`krlCommands`) now opens expanded by default while `KUKA Snippets`, `I/O Signals`, and `Fleet & Robots` (`krlSnippets`, `krlIO`, `krlFleetExplorer`) default to `collapsed`.
+- Security: centralized KRL write guard enforces `&ACCESS R` and System/vendor path protection across fold tools, declaration sorter, unused-variable cleanup, CAM transforms, point sync, advanced engineering suite, KSS migration, G-code/SVG import, workcell export and generated VKRC modules.
+- KSS safety: `CollisionGuard` now requires KSS 8.5+ and a non-empty motion selection (no synthetic `SLIN` fallback); `SPLINE Block` requires KSS 8.3+ and rejects SPTP-incompatible 9.0; G-code spline mode is version-gated.
+- KSS 9.x: `Scale Velocities` now strips `VEL` from PDAT/LDAT for iiQKA.OS2 instead of scaling an obsolete field.
+- Data safety: `Clean Git Metadata` now uses Diff Review and skips `&ACCESS R`/System files; `Sync All to Backup ZIP` asks for confirmation and creates a `.bak`; `Split Program` validates generated AST and shows a Diff for the companion `.dat`.
+- Security: Safety Lens is now a PRO feature (decoration gate + command gate); the extension no longer auto-registers `npx -y kuka-krl-mcp` in Cursor with a bridge token.
+- Fixed `transformLegacyToSplinesInText` over-reporting conversions on already-modern demo modules; second pass now reports zero changes.
+- Added write-guard, VEL-removal and second-pass idempotency tests.
+- Live discovery now probes the documented local VRC endpoint `127.0.0.1:5018` first and labels it as `KUKA iiQKA.OS local VRC`.
+- OPC UA-only hosts (port 4840), Modbus-only, plain HTTP and SSH-only endpoints are no longer advertised as connectable controllers; this removes VMware adapter noise such as `10.242.224.194` and `192.168.147.1`.
+- The laptop's own non-loopback adapter IPs are excluded from discovery; loopback remains the intentional local-VRC exception.
+- Rejects unrelated captive/cloud auth portals whose action URL does not belong to the target controller, while accepting KUKA controller-internal `*.kuka.com` / `*.kuka.de` action hosts (a real KR C5 advertises `sysa.krc5.kuka.com` even when reached by IP).
+- Loopback connections automatically use port 5018 when the configured iiQKA port is the default 443, resolved per target host: a saved `127.0.0.1` no longer forces 5018 onto a live controller reached by IP, and the active port is retained for backup/compile-gate flows.
+- Live Monitor lists iiQKA endpoints as `host:port` and prefers the local VRC in the list.
+- Subnet discovery always sweeps TCP 443 in addition to WCF/KVP/Envoy ports, so additional KR C5 controllers are found even when the configured iiQKA port was customized.
+
+## [1.9.31] - 2026-11-30
+- Republished the 1.9.30 per-controller certificate trust fix under a new version: Open VSX reserves unpublished version identities permanently, so 1.9.30 could not be reactivated there after an asynchronous publish. No feature changes from 1.9.30; two security hardening fixes are included.
+- Marketplace and Open VSX now both serve the TOFU `Trust & Connect` flow: one-time SHA-256 confirmation on first contact, per-`host:port` pin, pin re-check before every HTTPS request and before the gRPC channel is opened, and `KRL: Clear Trusted Controller Certificates` to revoke pins.
+- Security: the pinned controller certificate is now verified during the TLS handshake, before request headers or credentials are written, so a changed certificate can no longer receive a login body.
+- Security: backup `Extract Here` now skips `.vscode`, `.git`, `.devcontainer` and `.husky` metadata and enforces the same 4 GiB extraction budget as the mount service.
+- Privacy: runtime-log and telemetry path redaction now covers Windows and user paths containing spaces instead of stopping at the first space.
+- Removed unreleased KSS 9.4 from the Production Motion Automation target picker, matching the documented KSS 5.4–8.7 / iiQKA.OS2 9.0–9.3 support matrix.
+- Removed unreleased KSS 9.4 from the ILF/Snippet filter choices and version labels; user-facing migration descriptions now document KSS 8.6/8.7 and iiQKA.OS2 9.2/9.3.
+- Corrected the documented KSS profile count in all localized READMEs from 14 to 15, and the command badge from 136 to 137 (70 Free | 67 Pro).
+- iiQKA.OS `CreateBackupRequest` now sends `include_logs` from `krl.liveController.backupIncludeLogs`; extension-created backups include controller logs by default.
+- Fixed false `Variable ... is not defined` errors in backup-vs-workspace diffs: `krc-archive:` virtual documents no longer derive a bogus controller root from `/KRC/` in their URI, so workspace-global declarations remain visible.
+
+## [1.9.30] - 2026-11-30
+- Fixed the 1.9.29 regression where iiQKA.OS controllers with the KUKA DeviceManager private CA (KR C5 / iiQKA.OS 9.x) could only be reached after manually editing `settings.json`: the first connection now shows the certificate subject, issuer and SHA-256 fingerprint with a one-click `Trust & Connect` action, then pins the leaf certificate per `host:port`.
+- The pinned fingerprint is re-checked before every HTTPS request and before the gRPC channel is opened; a changed controller certificate is blocked with old/new fingerprints until the operator explicitly re-confirms it. Added `KRL: Clear Trusted Controller Certificates` and six-language prompts (EN/RU/DE/ES/IT/TR). `krl.liveController.allowInsecureTls` remains an explicit global override for headless/legacy setups; loopback stays auto-trusted.
+
+## [1.9.29] - 2026-11-30
+- Security hardening from the pre-release audit: live-controller TLS verification is now relaxed automatically only for loopback; private LAN controllers with self-signed certificates require `krl.liveController.allowInsecureTls=true`.
+- Fixed `EXTFCTP` declaration indexing (F12/hover/call hierarchy/global collision), eliminated `CEILING()` false positives for workspace/global user functions, and stopped the unauthenticated MCP `/health` endpoint from disclosing license tier or workspace presence.
+- Hardened runtime log/telemetry path redaction for `C:/...`, `file:///...`, and UNC paths; removed third-party vendor labels from shipped bundles; local MCP bridge now reports the real extension version; packaged `PRIVACY.md`.
+- Verified `i += 1` is rejected by the live `VRC_KR50_934` (`iiQKA.OS2 9.3.4`) compiler; `++`/`--` remain valid only for 9.3+.
+
 ## [1.9.28] - 2026-11-29
 - Aligned KRL syntax diagnostics against live `iiQKA.OS2 9.3.4` (`VRC_KR50_934`) and `OfficeLite KSS 8.6.2` compilers: accepted standalone prefix/postfix `++`/`--` on user variables (`KSS 9.3+`) while rejecting `+=`, rvalue `++`/`--`, and `$VAR++`, and added explicit diagnostics for single-quoted `'A'` literals (`invalidSingleQuotedLiteral`), direct `$ANOUT[]`/`$ANIN[]` references in `ANOUT`/`ANIN` (`invalidAnalogDirectSignal`), and non-existent `CEILING()` (`unknownBuiltinFunction`).
 - Updated `krl.code-snippets` and `kssIlfCatalog.ts` (`$VAR` escaping, `STOP WHEN PATH = ... IF ...`, `DEFFCT`/`SLIN-ILF`/`SPTP-ILF` tabstops, and static `ANOUT` inline form emitting `$ANOUT[n]`), and updated `krl.tmLanguage.json` (`INTERRUPT WITH BRAKE F/FF`, `BRAKE FF`, `E3POS`/`E3AXIS`, removal of invalid `B_NAND`/`B_NOR`/`B_XNOR`/`CEILING`/`string.quoted.single.char.krl`, and `PRIO` keyword classification).

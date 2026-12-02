@@ -14,7 +14,7 @@ Mevcut çalışma alanı mantığını ve nokta koordinatlarını fiziksel robot
 
 ---
 
-## v1.9.32 Önizlemeler: Delta Tablosu, ZIP Gezgini, Olay Günlüğü ve Git Grafiği
+## v1.9.33 Önizlemeler: Delta Tablosu, ZIP Gezgini, Olay Günlüğü ve Git Grafiği
 
 ![KRC Backup 6D Point Delta Table](/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png)
 ![Backup ZIP Explorer UI](/media/v1932/pro/backup-zip-explorer/backup_zip_ui.png)

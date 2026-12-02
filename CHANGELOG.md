@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.9.33] - 2026-12-02
+- KSS capability flags & defaults (`kssVersionProfile.ts`): Added `supportsMsgLib` (`KSS 8.x/9.x`), `supportsTriggerWhenPath` (`KSS 5.5+/8.x/9.x`), `supportsTriggerSubprogramPrio` (`KSS 5.6+/8.x/9.x`), and `buildSwitchDefaultFallbackLines` for KSS-version-safe `SWITCH DEFAULT` handlers (`MsgNotify` single `%1` parameter + `P00(#EXT_PGNO, #PGNO_FAULT, ...)` on KSS 8+/9+, `HALT` on KSS 5.x/7.0).
+- Industrial Safety Linter (`industrialSafetyLinter.ts`):
+  - Fixed `validateDialogDryRunSemantics` scanning past `CASE`/`DEFAULT`/`ENDSWITCH` boundaries (eliminates false positive when `CASE 2` sets `DryRun = TRUE`).
+  - Extended `validateSwitchDefaultBranch` to detect empty `DEFAULT` branches (`krl-switch-missing-default`).
+  - Added `krl-wait-blocking-ioctl` (`WAIT FOR ... IOCTL(...)`), `krl-continue-useless` (`CONTINUE` before `END`/`ENDIF`/`TRIGGER`/`$FLAG`/`$CYCFLAG`/`$TIMER`/`$OV_PRO`), and `krl-submit-unconditional-in-manual` (unguarded `$OV_PRO`, actuator mirrors, or gripper/tool-changer calls inside `.sub` loops).
+- Safe Auto-Repair (`safeAutoRepairCore.ts`):
+  - Fixed `repairConvertContOutputsToTrigger` emitting invalid `TRIGGER WHEN PATH=0` before `SPTP`/`PTP` (now always emits `DISTANCE=0` on `PTP`/`SPTP` and `PATH=0` on CP `SLIN`/`SCIRC`).
+  - Expanded `repairDeadContinue` to strip redundant `CONTINUE` before block terminators (`END`/`ENDIF`/`ENDSWITCH`/etc.), `TRIGGER`, and internal controller flags (`$FLAG`/`$CYCFLAG`/`$TIMER`/`$OV_PRO`).
+  - Added `repairEmptySwitchDefault` and `repairGuardOverrideWrites`.
+- Code Actions & Motion Wizard (`codeActions.ts`, `productionMotionAutomation.ts`):
+  - Added QuickFixes for `krl-switch-missing-default`, `krl-continue-useless`, `krl-hardcoded-override` / `krl-submit-unconditional-in-manual` (`IF ($MODE_OP == #AUT) OR ($MODE_OP == #EX)` guard), and `krl-uninitialized-variable` (KRL-compliant post-`DECL` initialization).
+  - Added opt-in `Exit Zone Clear -> CONT + TRIGGER (DISTANCE = 0)` wizard step & `convertExitZoneClearToTrigger` verifying companion `.dat` `APO_DIST > 0`.
+- Live Controller SPOC Deployment (`iiqkaClient.ts`, `kukaLiveBridge.ts`, `liveSyncDeploy.ts`, `krlReviewService.ts`): Added safety-gated `deployFilesSafely` + `validateDeploySafetyPreflight` (`#T1/#T2` + `drives_on === false` + protected `TP/`/`MADA/` blocking) and two-way interactive **Sync ← Robot** (`krl.live.syncFromController`) & **Deploy → Robot** (`krl.live.deployToController`) workflows with changed-only Diff Review (`Accept` / `Reject` / `Accept All` / `Reject All`), explicit `VIRTUAL (VRC/OfficeLite)` vs `⚠️ PHYSICAL (REALTIME)` source/destination banners, and automatic post-deploy **KSS Compile Gate** delta error warnings.
+
 ## [1.9.32] - 2026-12-01
 - Sidebar UX: `KUKA Commands` (`krlCommands`) now opens expanded by default while `KUKA Snippets`, `I/O Signals`, and `Fleet & Robots` (`krlSnippets`, `krlIO`, `krlFleetExplorer`) default to `collapsed`.
 - Security: centralized KRL write guard enforces `&ACCESS R` and System/vendor path protection across fold tools, declaration sorter, unused-variable cleanup, CAM transforms, point sync, advanced engineering suite, KSS migration, G-code/SVG import, workcell export and generated VKRC modules.
@@ -43,6 +58,7 @@
 - Aligned KRL syntax diagnostics against live `iiQKA.OS2 9.3.4` (`VRC_KR50_934`) and `OfficeLite KSS 8.6.2` compilers: accepted standalone prefix/postfix `++`/`--` on user variables (`KSS 9.3+`) while rejecting `+=`, rvalue `++`/`--`, and `$VAR++`, and added explicit diagnostics for single-quoted `'A'` literals (`invalidSingleQuotedLiteral`), direct `$ANOUT[]`/`$ANIN[]` references in `ANOUT`/`ANIN` (`invalidAnalogDirectSignal`), and non-existent `CEILING()` (`unknownBuiltinFunction`).
 - Updated `krl.code-snippets` and `kssIlfCatalog.ts` (`$VAR` escaping, `STOP WHEN PATH = ... IF ...`, `DEFFCT`/`SLIN-ILF`/`SPTP-ILF` tabstops, and static `ANOUT` inline form emitting `$ANOUT[n]`), and updated `krl.tmLanguage.json` (`INTERRUPT WITH BRAKE F/FF`, `BRAKE FF`, `E3POS`/`E3AXIS`, removal of invalid `B_NAND`/`B_NOR`/`B_XNOR`/`CEILING`/`string.quoted.single.char.krl`, and `PRIO` keyword classification).
 - Fixed `FACTORY_DEFAULT_VALUES` orientation units (`°/s`, `°/s²`) and nested `$JERK.AX` aggregate, `StrCopy`/`StrClear` `:OUT` metadata in `krl-ref.json`, Hover user-variable/localized priority and case-insensitive lookup, and `SignatureHelp` `DEFFCT` detection.
+- Hardened live-controller transport: TLS verification is relaxed automatically only for loopback; self-signed plant controllers now require `krl.liveController.allowInsecureTls=true`. The local MCP bridge `/health` no longer discloses license tier or workspace presence, and `PRIVACY.md` ships with the package.
 - Synchronized public documentation across all 6 localized READMEs, `CHANGELOG.md`, `PRIVACY.md`, `SUPPORT.md`, `ROADMAP.md`, and VitePress guides (`liskinlabs.com`, `api.liskinlabs.com`, `sim.liskinlabs.com`).
 
 ## [1.9.27] - 2026-11-26

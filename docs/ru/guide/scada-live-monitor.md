@@ -74,7 +74,7 @@ Live-монитор выбирает нативный транспорт под 
 
 ---
 
-## Демонстрация v1.9.32: Live-монитор, SmartPAD и виртуальный контроллер
+## Демонстрация v1.9.33: Live-монитор, SmartPAD и виртуальный контроллер
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
 ![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)

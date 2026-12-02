@@ -14,7 +14,7 @@ Compare current workspace logic and point coordinates against physical robot Sma
 
 ---
 
-## Vistas Previas v1.9.32: Tabla Delta, Explorador ZIP, Event Log y Git Graph
+## Vistas Previas v1.9.33: Tabla Delta, Explorador ZIP, Event Log y Git Graph
 
 ![KRC Backup 6D Point Delta Table](/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png)
 ![Backup ZIP Explorer UI](/media/v1932/pro/backup-zip-explorer/backup_zip_ui.png)

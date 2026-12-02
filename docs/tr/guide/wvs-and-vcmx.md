@@ -41,7 +41,7 @@ Simülasyonda 4 kritik hata sınıfını tespit eder ve güvenli şekilde otomat
 
 ---
 
-## v1.9.32 WorkVisual (.wvs) ve KUKA.Sim (.vcmx) Görsel Örnekleri
+## v1.9.33 WorkVisual (.wvs) ve KUKA.Sim (.vcmx) Görsel Örnekleri
 
 ![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
 ![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)

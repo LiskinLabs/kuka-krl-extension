@@ -40,11 +40,11 @@
 
 ---
 
-## Работа локального моста MCP и PRO-аудита (v1.9.32)
+## Работа локального моста MCP и PRO-аудита (v1.9.33)
 
 ![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
 ![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
-![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png)
+![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.gif)
 
 <video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 

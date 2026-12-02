@@ -98,7 +98,7 @@ The live monitor selects the native transport for each controller generation (cr
 
 ---
 
-## v1.9.32 Studio Walkthrough & Virtual Controller Previews
+## v1.9.33 Studio Walkthrough & Virtual Controller Previews
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
 ![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)

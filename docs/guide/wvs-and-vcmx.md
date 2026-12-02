@@ -56,7 +56,7 @@ Detects and safely repairs four critical simulation flaws that cause 3D workcell
 
 ---
 
-## v1.9.32 Fieldbus Topology, VCMX Inspector & Auto-Repair Visuals
+## v1.9.33 Fieldbus Topology, VCMX Inspector & Auto-Repair Visuals
 
 ![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
 ![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)

@@ -14,7 +14,7 @@ Permite analizar archivos de proyecto **KUKA WorkVisual** (`.wvs`, `.wvps`) y mo
 
 ---
 
-## Capturas y Vídeos WorkVisual (.wvs) y KUKA.Sim (.vcmx) v1.9.32
+## Capturas y Vídeos WorkVisual (.wvs) y KUKA.Sim (.vcmx) v1.9.33
 
 ![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
 ![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)

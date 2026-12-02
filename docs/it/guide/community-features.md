@@ -3,7 +3,7 @@
 Detailed walkthrough of the 15 core free features in KRL Engineering Toolkit.
 
 
-> **Novità v1.9.32:** Esplora tutti i **61 comandi gratuiti attivi** con video, GIF, screenshot Prima/Dopo e casi d'uso reali nel [Riferimento Completo 137 Comandi](/it/guide/command-reference).
+> **Novità v1.9.33:** Esplora tutti i **61 comandi gratuiti attivi** con video, GIF, screenshot Prima/Dopo e casi d'uso reali nel [Riferimento Completo 137 Comandi](/it/guide/command-reference).
 
 ---
 

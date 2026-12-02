@@ -59,7 +59,7 @@
 
 ---
 
-## Скриншоты и видео v1.9.32: RSI, EKI, G-Code/SVG, LIN→CIRC и Vision
+## Скриншоты и видео v1.9.33: RSI, EKI, G-Code/SVG, LIN→CIRC и Vision
 
 ![KUKA.RSI Real-Time Driver Code](/media/v1932/pro/rsi-validator-and-codegen/rsi_driver_code.png)
 ![EthernetKRL XML Validator](/media/v1932/pro/eki-validator-and-codegen/eki_xml_check.png)

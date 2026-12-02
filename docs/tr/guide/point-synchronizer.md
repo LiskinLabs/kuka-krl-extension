@@ -36,7 +36,7 @@ Saha devreye alma süreçlerinde `.src` ve `.dat` arasındaki manuel senkronizas
 
 ---
 
-## v1.9.32 Ekran Görüntüleri ve Video Anlatım
+## v1.9.33 Ekran Görüntüleri ve Video Anlatım
 
 ![Point Table Editor with Live FK/IK](/media/v1932/pro/point-table-and-fk-ik/point_table_ui.png)
 ![SVD Kabsch Base Calibration RMS](/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png)

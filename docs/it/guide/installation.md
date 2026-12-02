@@ -13,7 +13,7 @@ Guida rapida per l'installazione, la configurazione e l'attivazione offline di K
 ---
 
 ## 2. Installazione da file VSIX (Installazione Offline Air-Gapped)
-1. Scarica il pacchetto `kuka-krl-extension-1.9.32.vsix` dal repository ufficiale dei rilasci.
+1. Scarica il pacchetto `kuka-krl-extension-1.9.33.vsix` dal repository ufficiale dei rilasci.
 2. Nel pannello Estensioni di VS Code (`Ctrl + Shift + X`), fai clic sul menu `...` in alto a destra.
 3. Seleziona **Installa da VSIX...** e scegli il file `.vsix`.
 4. Nessun riavvio dell'editor richiesto — tutti i parser e i language server si avviano immediatamente.
@@ -80,7 +80,7 @@ Per gli stabilimenti automobilistici e le reti industriali isolate prive di conn
 
 ---
 
-## Guide Visive Licenze e tutti i 137 Comandi (v1.9.32)
+## Guide Visive Licenze e tutti i 137 Comandi (v1.9.33)
 
 Consulta il [Riferimento Completo 137 Comandi](/it/guide/command-reference) con video, GIF ed esempi pratici per tutti i **61 comandi Free e 68 Pro**.
 

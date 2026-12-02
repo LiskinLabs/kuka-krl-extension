@@ -21,7 +21,7 @@ Integra telemetría de planta, retroalimentación de par de los 6 ejes, seguimie
 
 ---
 
-## Demostración v1.9.32: Monitor en Vivo, SmartPAD y Controlador Virtual
+## Demostración v1.9.33: Monitor en Vivo, SmartPAD y Controlador Virtual
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
 ![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)

@@ -20,7 +20,7 @@ Generate a structured codebase health report to show your client or lead enginee
 
 ---
 
-## Pulizia Codice Morto, Ordinamento e Igiene Git (v1.9.32)
+## Pulizia Codice Morto, Ordinamento e Igiene Git (v1.9.33)
 
 ![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 ![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)

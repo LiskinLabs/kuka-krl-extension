@@ -24,11 +24,11 @@ Die KUKA KRL-Erweiterung stellt einen **lokalen MCP-Brückenserver** auf `127.0.
 
 ---
 
-## v1.9.32 MCP-Bridge-Status & PRO Deep Audit
+## v1.9.33 MCP-Bridge-Status & PRO Deep Audit
 
 ![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
 ![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
-![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png)
+![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.gif)
 
 <video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 

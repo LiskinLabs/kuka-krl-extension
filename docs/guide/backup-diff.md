@@ -14,7 +14,7 @@ Compare current workspace logic and point coordinates against physical robot Sma
 
 ---
 
-## v1.9.32 Studio Previews: Delta Table, ZIP Explorer, Event Log & KRL Git Graph
+## v1.9.33 Studio Previews: Delta Table, ZIP Explorer, Event Log & KRL Git Graph
 
 ![KRC Backup 6D Point Delta Table](/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png)
 ![Backup ZIP Explorer UI](/media/v1932/pro/backup-zip-explorer/backup_zip_ui.png)

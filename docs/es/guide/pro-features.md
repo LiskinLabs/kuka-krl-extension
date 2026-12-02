@@ -3,7 +3,7 @@
 Advanced static code analysis, logic visualization, industrial safety compliance, and fleet maintenance suite.
 
 
-> **Novedad v1.9.32:** Consulta cada uno de los **68 comandos industriales PRO** con vídeos HD, GIFs, capturas Antes/Después y ejemplos reales en la [Referencia Completa de 137 Comandos](/es/guide/command-reference).
+> **Novedad v1.9.33:** Consulta cada uno de los **68 comandos industriales PRO** con vídeos HD, GIFs, capturas Antes/Después y ejemplos reales en la [Referencia Completa de 137 Comandos](/es/guide/command-reference).
 
 ---
 

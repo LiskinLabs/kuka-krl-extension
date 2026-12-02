@@ -20,7 +20,7 @@ Kodun optimize edilmiş, temiz ve güvenli olduğunu müşterinize veya baş mü
 
 ---
 
-## v1.9.32 Ölü Kod Temizliği, Sıralama ve Git Hijyeni
+## v1.9.33 Ölü Kod Temizliği, Sıralama ve Git Hijyeni
 
 ![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 ![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)

@@ -51,7 +51,7 @@ canlı izleyici dayanıklı bir çift sürücülü iletişim mimarisi kullanır:
 
 ---
 
-## v1.9.32 Görsel İnceleme: Canlı SCADA Paneli, SmartPAD ve Sanal Kontrolör
+## v1.9.33 Görsel İnceleme: Canlı SCADA Paneli, SmartPAD ve Sanal Kontrolör
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
 ![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)

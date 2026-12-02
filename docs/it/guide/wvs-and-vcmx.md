@@ -14,7 +14,7 @@ Consente l'analisi in memoria di progetti **KUKA WorkVisual** (`.wvs`, `.wvps`) 
 
 ---
 
-## Anteprime WorkVisual (.wvs) e KUKA.Sim (.vcmx) v1.9.32
+## Anteprime WorkVisual (.wvs) e KUKA.Sim (.vcmx) v1.9.33
 
 ![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
 ![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)

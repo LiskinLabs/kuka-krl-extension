@@ -3,7 +3,7 @@
 Detailed walkthrough of the 15 core free features in KRL Engineering Toolkit.
 
 
-> **Neu in v1.9.32:** Alle **61 aktiven Free-Befehle** mit Videos, GIFs, Vorher/Nachher-Screenshots und Praxisbeispielen finden Sie in der [Vollständigen 137-Befehle-Referenz](/de/guide/command-reference).
+> **Neu in v1.9.33:** Alle **61 aktiven Free-Befehle** mit Videos, GIFs, Vorher/Nachher-Screenshots und Praxisbeispielen finden Sie in der [Vollständigen 137-Befehle-Referenz](/de/guide/command-reference).
 
 ---
 

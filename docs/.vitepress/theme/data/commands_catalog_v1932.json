@@ -1,27 +1,27 @@
 {
   "summary": {
-    "version": "1.9.32",
+    "version": "1.9.33",
     "total": 137,
     "pro": 68,
     "free": 61,
     "portalOnly": 3,
     "removed": 5,
-    "scenariosCount": 53,
-    "mediaCount": 129
+    "scenariosCount": 54,
+    "mediaCount": 175
   },
   "scenarioMedia": {
     "free/airgap-offline-licensing": [
-      {
-        "file": "airgap_offline_activation.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/free/airgap-offline-licensing/airgap_offline_activation.mp4"
-      },
       {
         "file": "airgap_dialog.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/free/airgap-offline-licensing/airgap_dialog.png"
+      },
+      {
+        "file": "airgap_offline_activation.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/airgap-offline-licensing/airgap_offline_activation.mp4"
       }
     ],
     "free/b2b-invoices": [
@@ -32,6 +32,12 @@
         "url": "/media/v1932/free/b2b-invoices/b2b_invoices_flow.gif"
       },
       {
+        "file": "b2b_invoices_flow.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/b2b-invoices/b2b_invoices_flow.mp4"
+      },
+      {
         "file": "b2b_portal_entry.png",
         "type": "png",
         "role": "screenshot",
@@ -40,10 +46,10 @@
     ],
     "free/control-center": [
       {
-        "file": "control_center_walkthrough.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/free/control-center/control_center_walkthrough.mp4"
+        "file": "control_center_overview.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/control-center/control_center_overview.png"
       },
       {
         "file": "control_center_teaser.gif",
@@ -52,13 +58,19 @@
         "url": "/media/v1932/free/control-center/control_center_teaser.gif"
       },
       {
-        "file": "control_center_overview.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/free/control-center/control_center_overview.png"
+        "file": "control_center_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/control-center/control_center_walkthrough.mp4"
       }
     ],
     "free/error-lens": [
+      {
+        "file": "error_lens_actions.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/error-lens/error_lens_actions.png"
+      },
       {
         "file": "error_lens_inline.gif",
         "type": "gif",
@@ -66,13 +78,25 @@
         "url": "/media/v1932/free/error-lens/error_lens_inline.gif"
       },
       {
-        "file": "error_lens_actions.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/free/error-lens/error_lens_actions.png"
+        "file": "error_lens_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/error-lens/error_lens_walkthrough.mp4"
       }
     ],
     "free/file-icons-and-scaffold": [
+      {
+        "file": "file_icons_and_scaffold.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/file-icons-and-scaffold/file_icons_and_scaffold.mp4"
+      },
+      {
+        "file": "file_icons_explorer.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/file-icons-and-scaffold/file_icons_explorer.png"
+      },
       {
         "file": "scaffold_krc_project.gif",
         "type": "gif",
@@ -80,10 +104,10 @@
         "url": "/media/v1932/free/file-icons-and-scaffold/scaffold_krc_project.gif"
       },
       {
-        "file": "file_icons_explorer.png",
+        "file": "scaffold_krc_result.png",
         "type": "png",
         "role": "screenshot",
-        "url": "/media/v1932/free/file-icons-and-scaffold/file_icons_explorer.png"
+        "url": "/media/v1932/free/file-icons-and-scaffold/scaffold_krc_result.png"
       }
     ],
     "free/fleet-and-robot-catalog": [
@@ -92,6 +116,12 @@
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/fleet-and-robot-catalog/fleet_and_catalog.gif"
+      },
+      {
+        "file": "fleet_and_catalog.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/fleet-and-robot-catalog/fleet_and_catalog.mp4"
       },
       {
         "file": "fleet_explorer.png",
@@ -108,10 +138,22 @@
     ],
     "free/fold-tools": [
       {
+        "file": "fold_all_collapsed.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/fold-tools/fold_all_collapsed.png"
+      },
+      {
         "file": "fold_tools_demo.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/fold-tools/fold_tools_demo.gif"
+      },
+      {
+        "file": "fold_tools_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/fold-tools/fold_tools_walkthrough.mp4"
       },
       {
         "file": "protect_folds_notice.png",
@@ -128,6 +170,12 @@
         "url": "/media/v1932/free/frame-calculator/frame_calculator.gif"
       },
       {
+        "file": "frame_calculator.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/frame-calculator/frame_calculator.mp4"
+      },
+      {
         "file": "frame_calculator_ui.png",
         "type": "png",
         "role": "screenshot",
@@ -142,18 +190,24 @@
         "url": "/media/v1932/free/git-metadata-cleaner/git_metadata_cleaner.gif"
       },
       {
+        "file": "git_metadata_cleaner.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/git-metadata-cleaner/git_metadata_cleaner.mp4"
+      },
+      {
         "file": "git_metadata_diff.png",
         "type": "png",
-        "role": "after",
+        "role": "screenshot",
         "url": "/media/v1932/free/git-metadata-cleaner/git_metadata_diff.png"
       }
     ],
     "free/gitlens-krl": [
       {
-        "file": "gitlens_revisions.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/free/gitlens-krl/gitlens_revisions.mp4"
+        "file": "gitlens_inline_blame.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/gitlens-krl/gitlens_inline_blame.png"
       },
       {
         "file": "gitlens_krl_blame_diff.gif",
@@ -162,10 +216,10 @@
         "url": "/media/v1932/free/gitlens-krl/gitlens_krl_blame_diff.gif"
       },
       {
-        "file": "gitlens_inline_blame.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/free/gitlens-krl/gitlens_inline_blame.png"
+        "file": "gitlens_revisions.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/gitlens-krl/gitlens_revisions.mp4"
       }
     ],
     "free/inline-diff-review": [
@@ -174,6 +228,12 @@
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/inline-diff-review/inline_diff_review.gif"
+      },
+      {
+        "file": "inline_diff_review.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/inline-diff-review/inline_diff_review.mp4"
       },
       {
         "file": "review_panel.png",
@@ -190,6 +250,12 @@
         "url": "/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif"
       },
       {
+        "file": "io_panel_and_rename.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/io-panel-and-rename/io_panel_and_rename.mp4"
+      },
+      {
         "file": "io_tree_view.png",
         "type": "png",
         "role": "screenshot",
@@ -204,19 +270,25 @@
         "url": "/media/v1932/free/licensing-and-trial/licensing_flow.mp4"
       },
       {
-        "file": "start_trial_and_status.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/free/licensing-and-trial/start_trial_and_status.gif"
-      },
-      {
         "file": "pricing_plans_view.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/free/licensing-and-trial/pricing_plans_view.png"
+      },
+      {
+        "file": "start_trial_and_status.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/free/licensing-and-trial/start_trial_and_status.gif"
       }
     ],
     "free/live-certificate-trust": [
+      {
+        "file": "live_cert_trust.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/live-certificate-trust/live_cert_trust.mp4"
+      },
       {
         "file": "live_cert_trust_before_after.gif",
         "type": "gif",
@@ -226,17 +298,23 @@
       {
         "file": "live_cert_trust_confirm.png",
         "type": "png",
-        "role": "before",
+        "role": "screenshot",
         "url": "/media/v1932/free/live-certificate-trust/live_cert_trust_confirm.png"
       },
       {
         "file": "live_cert_trust_result.png",
         "type": "png",
-        "role": "after",
+        "role": "screenshot",
         "url": "/media/v1932/free/live-certificate-trust/live_cert_trust_result.png"
       }
     ],
     "free/mcp-config-copy": [
+      {
+        "file": "mcp_config_json.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/mcp-config-copy/mcp_config_json.png"
+      },
       {
         "file": "mcp_copy_config.gif",
         "type": "gif",
@@ -244,10 +322,10 @@
         "url": "/media/v1932/free/mcp-config-copy/mcp_copy_config.gif"
       },
       {
-        "file": "mcp_config_json.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/free/mcp-config-copy/mcp_config_json.png"
+        "file": "mcp_copy_config.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/mcp-config-copy/mcp_copy_config.mp4"
       }
     ],
     "free/smart-symbol-selection": [
@@ -256,20 +334,32 @@
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/smart-symbol-selection/smart_symbol_selection.gif"
+      },
+      {
+        "file": "smart_symbol_selection.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/smart-symbol-selection/smart_symbol_selection.mp4"
+      },
+      {
+        "file": "smart_symbol_selection.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/smart-symbol-selection/smart_symbol_selection.png"
       }
     ],
     "free/snippets-and-kfd": [
-      {
-        "file": "snippets_and_kfd_walkthrough.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4"
-      },
       {
         "file": "handwritten_to_ilf.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/snippets-and-kfd/handwritten_to_ilf.gif"
+      },
+      {
+        "file": "snippets_and_kfd_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4"
       },
       {
         "file": "snippets_sidebar.png",
@@ -280,31 +370,31 @@
     ],
     "free/sort-declarations": [
       {
+        "file": "sort_after.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/sort-declarations/sort_after.png"
+      },
+      {
+        "file": "sort_before.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/sort-declarations/sort_before.png"
+      },
+      {
         "file": "sort_declarations.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/sort-declarations/sort_declarations.gif"
       },
       {
-        "file": "sort_after.png",
-        "type": "png",
-        "role": "after",
-        "url": "/media/v1932/free/sort-declarations/sort_after.png"
-      },
-      {
-        "file": "sort_before.png",
-        "type": "png",
-        "role": "before",
-        "url": "/media/v1932/free/sort-declarations/sort_before.png"
+        "file": "sort_declarations_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/sort-declarations/sort_declarations_walkthrough.mp4"
       }
     ],
     "free/support-and-telegram": [
-      {
-        "file": "support_tools.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/free/support-and-telegram/support_tools.mp4"
-      },
       {
         "file": "send_selection_to_support.gif",
         "type": "gif",
@@ -312,10 +402,54 @@
         "url": "/media/v1932/free/support-and-telegram/send_selection_to_support.gif"
       },
       {
+        "file": "support_tools.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/support-and-telegram/support_tools.mp4"
+      },
+      {
         "file": "telegram_support_chat.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/free/support-and-telegram/telegram_support_chat.png"
+      }
+    ],
+    "free/syntax-and-lsp": [
+      {
+        "file": "lsp_autocomplete.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/syntax-and-lsp/lsp_autocomplete.png"
+      },
+      {
+        "file": "lsp_find_references.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/syntax-and-lsp/lsp_find_references.png"
+      },
+      {
+        "file": "lsp_hover_info.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/syntax-and-lsp/lsp_hover_info.png"
+      },
+      {
+        "file": "lsp_syntax_error_before.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/syntax-and-lsp/lsp_syntax_error_before.png"
+      },
+      {
+        "file": "syntax_and_lsp_demo.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif"
+      },
+      {
+        "file": "syntax_and_lsp_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/syntax-and-lsp/syntax_and_lsp_walkthrough.mp4"
       }
     ],
     "free/virtual-controller-setup": [
@@ -326,6 +460,12 @@
         "url": "/media/v1932/free/virtual-controller-setup/virtual_controller_setup.gif"
       },
       {
+        "file": "virtual_controller_setup.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/virtual-controller-setup/virtual_controller_setup.mp4"
+      },
+      {
         "file": "virtual_controller_status.png",
         "type": "png",
         "role": "screenshot",
@@ -334,16 +474,22 @@
     ],
     "free/workspace-validation": [
       {
+        "file": "workspace_problems_panel.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/free/workspace-validation/workspace_problems_panel.png"
+      },
+      {
         "file": "workspace_validation.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/free/workspace-validation/workspace_validation.gif"
       },
       {
-        "file": "workspace_problems_panel.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/free/workspace-validation/workspace_problems_panel.png"
+        "file": "workspace_validation.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/free/workspace-validation/workspace_validation.mp4"
       }
     ],
     "pro/backup-zip-explorer": [
@@ -354,19 +500,25 @@
         "url": "/media/v1932/pro/backup-zip-explorer/backup_zip_explorer.mp4"
       },
       {
-        "file": "mount_zip_project.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/pro/backup-zip-explorer/mount_zip_project.gif"
-      },
-      {
         "file": "backup_zip_ui.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/backup-zip-explorer/backup_zip_ui.png"
+      },
+      {
+        "file": "mount_zip_project.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/backup-zip-explorer/mount_zip_project.gif"
       }
     ],
     "pro/cam-program-optimization": [
+      {
+        "file": "cam_optimization.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/cam-program-optimization/cam_optimization.gif"
+      },
       {
         "file": "cam_optimization.mp4",
         "type": "mp4",
@@ -396,16 +548,22 @@
     ],
     "pro/collision-guard": [
       {
-        "file": "collision_guard_insert.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/pro/collision-guard/collision_guard_insert.gif"
+        "file": "collision_guard.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/collision-guard/collision_guard.mp4"
       },
       {
         "file": "collision_guard_code.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/collision-guard/collision_guard_code.png"
+      },
+      {
+        "file": "collision_guard_insert.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/collision-guard/collision_guard_insert.gif"
       }
     ],
     "pro/data-integrity-sync": [
@@ -416,6 +574,12 @@
         "url": "/media/v1932/pro/data-integrity-sync/data_integrity_3way.gif"
       },
       {
+        "file": "data_integrity_sync.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/data-integrity-sync/data_integrity_sync.mp4"
+      },
+      {
         "file": "sync_points_to_dat.png",
         "type": "png",
         "role": "screenshot",
@@ -424,16 +588,16 @@
     ],
     "pro/dynamic-analysis": [
       {
-        "file": "dynamic_analysis.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/pro/dynamic-analysis/dynamic_analysis.mp4"
-      },
-      {
         "file": "dynamic_analysis.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/dynamic-analysis/dynamic_analysis.gif"
+      },
+      {
+        "file": "dynamic_analysis.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/dynamic-analysis/dynamic_analysis.mp4"
       },
       {
         "file": "dynamic_analysis_chart.png",
@@ -450,6 +614,12 @@
         "url": "/media/v1932/pro/eki-validator-and-codegen/eki_validator_codegen.gif"
       },
       {
+        "file": "eki_validator_codegen.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/eki-validator-and-codegen/eki_validator_codegen.mp4"
+      },
+      {
         "file": "eki_xml_check.png",
         "type": "png",
         "role": "screenshot",
@@ -464,19 +634,25 @@
         "url": "/media/v1932/pro/event-log-inspector/event_log_inspector.mp4"
       },
       {
-        "file": "event_log_timeline.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/pro/event-log-inspector/event_log_timeline.gif"
-      },
-      {
         "file": "event_log_table.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/event-log-inspector/event_log_table.png"
+      },
+      {
+        "file": "event_log_timeline.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/event-log-inspector/event_log_timeline.gif"
       }
     ],
     "pro/fieldbus-topology-wvs": [
+      {
+        "file": "fieldbus_topology_wvs.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif"
+      },
       {
         "file": "fieldbus_topology_wvs.mp4",
         "type": "mp4",
@@ -492,16 +668,22 @@
     ],
     "pro/flowchart-viewer": [
       {
+        "file": "flowchart_cell_src.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png"
+      },
+      {
         "file": "flowchart_viewer.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif"
       },
       {
-        "file": "flowchart_cell_src.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png"
+        "file": "flowchart_viewer.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/flowchart-viewer/flowchart_viewer.mp4"
       }
     ],
     "pro/gcode-svg-import": [
@@ -516,9 +698,21 @@
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/gcode-svg-import/svg_import_preview.gif"
+      },
+      {
+        "file": "svg_import_result.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/gcode-svg-import/svg_import_result.png"
       }
     ],
     "pro/git-graph-and-blame": [
+      {
+        "file": "git_graph_krl.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/git-graph-and-blame/git_graph_krl.gif"
+      },
       {
         "file": "git_graph_krl.mp4",
         "type": "mp4",
@@ -534,12 +728,6 @@
     ],
     "pro/io-matrix": [
       {
-        "file": "io_matrix_walkthrough.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/pro/io-matrix/io_matrix_walkthrough.mp4"
-      },
-      {
         "file": "io_matrix.gif",
         "type": "gif",
         "role": "animation",
@@ -550,6 +738,12 @@
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/io-matrix/io_matrix_panel.png"
+      },
+      {
+        "file": "io_matrix_walkthrough.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/io-matrix/io_matrix_walkthrough.mp4"
       }
     ],
     "pro/kfd-command-dialog": [
@@ -560,6 +754,12 @@
         "url": "/media/v1932/pro/kfd-command-dialog/kfd_command_dialog.gif"
       },
       {
+        "file": "kfd_command_dialog.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/kfd-command-dialog/kfd_command_dialog.mp4"
+      },
+      {
         "file": "kfd_dialog_ui.png",
         "type": "png",
         "role": "screenshot",
@@ -568,16 +768,22 @@
     ],
     "pro/krc-backup-diff": [
       {
+        "file": "krc_backup_delta_table.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png"
+      },
+      {
         "file": "krc_backup_diff.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif"
       },
       {
-        "file": "krc_backup_delta_table.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png"
+        "file": "krc_backup_diff.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/krc-backup-diff/krc_backup_diff.mp4"
       }
     ],
     "pro/kss-migration-and-splines": [
@@ -588,16 +794,16 @@
         "url": "/media/v1932/pro/kss-migration-and-splines/kss_migration.mp4"
       },
       {
+        "file": "kss_migration_diff.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/kss-migration-and-splines/kss_migration_diff.png"
+      },
+      {
         "file": "legacy_to_spline.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/kss-migration-and-splines/legacy_to_spline.gif"
-      },
-      {
-        "file": "kss_migration_diff.png",
-        "type": "png",
-        "role": "after",
-        "url": "/media/v1932/pro/kss-migration-and-splines/kss_migration_diff.png"
       }
     ],
     "pro/kuka-live-bridge": [
@@ -606,12 +812,6 @@
         "type": "mp4",
         "role": "video",
         "url": "/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4"
-      },
-      {
-        "file": "live_telemetry.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/pro/kuka-live-bridge/live_telemetry.gif"
       },
       {
         "file": "live_dashboard.png",
@@ -624,9 +824,21 @@
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png"
+      },
+      {
+        "file": "live_telemetry.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/kuka-live-bridge/live_telemetry.gif"
       }
     ],
     "pro/mcp-bridge-status": [
+      {
+        "file": "mcp_bridge_status.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.gif"
+      },
       {
         "file": "mcp_bridge_status.mp4",
         "type": "mp4",
@@ -638,12 +850,6 @@
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png"
-      },
-      {
-        "file": "mcp_pro_deep_audit.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/pro/mcp-bridge-status/mcp_pro_deep_audit.png"
       }
     ],
     "pro/motion-stats": [
@@ -652,6 +858,12 @@
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/motion-stats/motion_stats.gif"
+      },
+      {
+        "file": "motion_stats.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/motion-stats/motion_stats.mp4"
       },
       {
         "file": "motion_stats_summary.png",
@@ -682,30 +894,42 @@
     ],
     "pro/production-motion-automation": [
       {
+        "file": "motion_automation_diff.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/production-motion-automation/motion_automation_diff.gif"
+      },
+      {
         "file": "production_motion_automation.mp4",
         "type": "mp4",
         "role": "video",
         "url": "/media/v1932/pro/production-motion-automation/production_motion_automation.mp4"
       },
       {
-        "file": "motion_automation_diff.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/pro/production-motion-automation/motion_automation_diff.gif"
+        "file": "production_motion_diff.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/production-motion-automation/production_motion_diff.png"
       }
     ],
     "pro/reports-and-acceptance": [
-      {
-        "file": "reports_generation.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/pro/reports-and-acceptance/reports_generation.mp4"
-      },
       {
         "file": "acceptance_report.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/reports-and-acceptance/acceptance_report.png"
+      },
+      {
+        "file": "reports_generation.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/reports-and-acceptance/reports_generation.gif"
+      },
+      {
+        "file": "reports_generation.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/reports-and-acceptance/reports_generation.mp4"
       },
       {
         "file": "setup_sheet.png",
@@ -722,6 +946,12 @@
         "url": "/media/v1932/pro/rsi-validator-and-codegen/rsi_codegen_and_validate.gif"
       },
       {
+        "file": "rsi_codegen_and_validate.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/rsi-validator-and-codegen/rsi_codegen_and_validate.mp4"
+      },
+      {
         "file": "rsi_driver_code.png",
         "type": "png",
         "role": "screenshot",
@@ -730,36 +960,48 @@
     ],
     "pro/safe-autorepair-and-cleanup": [
       {
+        "file": "autorepair_preview.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/safe-autorepair-and-cleanup/autorepair_preview.png"
+      },
+      {
         "file": "cleanup_unused_vars.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif"
       },
       {
+        "file": "safe_autorepair_and_cleanup.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_and_cleanup.mp4"
+      },
+      {
         "file": "safe_autorepair_diff.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif"
-      },
-      {
-        "file": "autorepair_preview.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/pro/safe-autorepair-and-cleanup/autorepair_preview.png"
       }
     ],
     "pro/safety-lens": [
       {
-        "file": "safety_lens_inline.gif",
-        "type": "gif",
-        "role": "animation",
-        "url": "/media/v1932/pro/safety-lens/safety_lens_inline.gif"
+        "file": "safety_lens.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/safety-lens/safety_lens.mp4"
       },
       {
         "file": "safety_lens.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/safety-lens/safety_lens.png"
+      },
+      {
+        "file": "safety_lens_inline.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/safety-lens/safety_lens_inline.gif"
       }
     ],
     "pro/smart-duplicate-and-path-point": [
@@ -770,6 +1012,12 @@
         "url": "/media/v1932/pro/smart-duplicate-and-path-point/point_deviations_analysis.mp4"
       },
       {
+        "file": "point_deviations_analysis.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/smart-duplicate-and-path-point/point_deviations_analysis.png"
+      },
+      {
         "file": "smart_duplicate_and_path.gif",
         "type": "gif",
         "role": "animation",
@@ -778,16 +1026,22 @@
     ],
     "pro/status-turn-and-arrays": [
       {
+        "file": "array_assistant.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/status-turn-and-arrays/array_assistant.png"
+      },
+      {
         "file": "status_turn_and_arrays.gif",
         "type": "gif",
         "role": "animation",
         "url": "/media/v1932/pro/status-turn-and-arrays/status_turn_and_arrays.gif"
       },
       {
-        "file": "array_assistant.png",
-        "type": "png",
-        "role": "screenshot",
-        "url": "/media/v1932/pro/status-turn-and-arrays/array_assistant.png"
+        "file": "status_turn_and_arrays.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/status-turn-and-arrays/status_turn_and_arrays.mp4"
       },
       {
         "file": "status_turn_editor.png",
@@ -798,6 +1052,12 @@
     ],
     "pro/tool-base-and-svd-calibration": [
       {
+        "file": "svd_calibration.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/tool-base-and-svd-calibration/svd_calibration.gif"
+      },
+      {
         "file": "svd_calibration.mp4",
         "type": "mp4",
         "role": "video",
@@ -806,7 +1066,7 @@
       {
         "file": "svd_rms_result.png",
         "type": "png",
-        "role": "after",
+        "role": "screenshot",
         "url": "/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png"
       },
       {
@@ -818,30 +1078,42 @@
     ],
     "pro/virtual-controller-run": [
       {
+        "file": "vc_deploy_result.png",
+        "type": "png",
+        "role": "screenshot",
+        "url": "/media/v1932/pro/virtual-controller-run/vc_deploy_result.png"
+      },
+      {
+        "file": "virtual_controller_deploy.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/virtual-controller-run/virtual_controller_deploy.gif"
+      },
+      {
         "file": "virtual_controller_deploy.mp4",
         "type": "mp4",
         "role": "video",
         "url": "/media/v1932/pro/virtual-controller-run/virtual_controller_deploy.mp4"
-      },
-      {
-        "file": "vc_deploy_result.png",
-        "type": "png",
-        "role": "after",
-        "url": "/media/v1932/pro/virtual-controller-run/vc_deploy_result.png"
       }
     ],
     "pro/vision-and-plc-export": [
-      {
-        "file": "vision_and_plc.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/pro/vision-and-plc-export/vision_and_plc.mp4"
-      },
       {
         "file": "plc_tags_export.png",
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/vision-and-plc-export/plc_tags_export.png"
+      },
+      {
+        "file": "vision_and_plc.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/vision-and-plc-export/vision_and_plc.gif"
+      },
+      {
+        "file": "vision_and_plc.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/vision-and-plc-export/vision_and_plc.mp4"
       },
       {
         "file": "vision_calibration_9pt.png",
@@ -851,12 +1123,6 @@
       }
     ],
     "pro/vkrc-and-vass-suite": [
-      {
-        "file": "vkrc_vass_suite.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/pro/vkrc-and-vass-suite/vkrc_vass_suite.mp4"
-      },
       {
         "file": "krc_vkrc_converter.gif",
         "type": "gif",
@@ -868,15 +1134,15 @@
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png"
+      },
+      {
+        "file": "vkrc_vass_suite.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/vkrc-and-vass-suite/vkrc_vass_suite.mp4"
       }
     ],
     "pro/workcell-simulator-vcmx": [
-      {
-        "file": "workcell_vcmx_suite.mp4",
-        "type": "mp4",
-        "role": "video",
-        "url": "/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4"
-      },
       {
         "file": "workcell_layout_inspector.png",
         "type": "png",
@@ -888,6 +1154,18 @@
         "type": "png",
         "role": "screenshot",
         "url": "/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_audit.png"
+      },
+      {
+        "file": "workcell_vcmx_suite.gif",
+        "type": "gif",
+        "role": "animation",
+        "url": "/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_suite.gif"
+      },
+      {
+        "file": "workcell_vcmx_suite.mp4",
+        "type": "mp4",
+        "role": "video",
+        "url": "/media/v1932/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4"
       }
     ]
   },

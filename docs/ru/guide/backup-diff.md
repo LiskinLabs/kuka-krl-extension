@@ -14,7 +14,7 @@
 
 ---
 
-## Скриншоты и видео v1.9.32: Дельты точек, ZIP-архивы, Event Log и Git Graph
+## Скриншоты и видео v1.9.33: Дельты точек, ZIP-архивы, Event Log и Git Graph
 
 ![KRC Backup 6D Point Delta Table](/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png)
 ![Backup ZIP Explorer UI](/media/v1932/pro/backup-zip-explorer/backup_zip_ui.png)

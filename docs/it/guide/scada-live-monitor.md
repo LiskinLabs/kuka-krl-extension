@@ -19,7 +19,7 @@ Il **Monitor Live Monitor in tempo reale** (`krl.live.connect`, `krl.live.openDa
 
 ---
 
-## Anteprima v1.9.32: Monitor SCADA Live, SmartPAD e Controllore Virtuale
+## Anteprima v1.9.33: Monitor SCADA Live, SmartPAD e Controllore Virtuale
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
 ![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)

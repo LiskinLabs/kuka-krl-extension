@@ -22,7 +22,7 @@ Der **Punkttabellen-Engine & Auto-Synchronisierer** (`krl.syncPointsToDat`, `krl
 
 ---
 
-## v1.9.32 Screenshots & Video-Walkthrough
+## v1.9.33 Screenshots & Video-Walkthrough
 
 ![Point Table Editor with Live FK/IK](/media/v1932/pro/point-table-and-fk-ik/point_table_ui.png)
 ![SVD Kabsch Base Calibration RMS](/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png)

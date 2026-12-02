@@ -3,7 +3,7 @@
 Advanced static code analysis, logic visualization, industrial safety compliance, and fleet maintenance suite.
 
 
-> **New in v1.9.32:** See every single one of the **68 Pro industrial commands** with recorded VS Code HD videos, GIFs, Before/After screenshots, and real shop-floor use cases in the [Complete 137-Command Reference](/guide/command-reference).
+> **New in v1.9.33:** See every single one of the **68 Pro industrial commands** with recorded VS Code HD videos, GIFs, Before/After screenshots, and real shop-floor use cases in the [Complete 137-Command Reference](/guide/command-reference).
 
 ---
 

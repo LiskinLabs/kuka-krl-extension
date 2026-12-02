@@ -29,7 +29,7 @@ Diese Suites analysieren Projektarchive direkt im Arbeitsspeicher, exportieren S
 
 ---
 
-## v1.9.32 WorkVisual (.wvs) & KUKA.Sim (.vcmx) Vorschau
+## v1.9.33 WorkVisual (.wvs) & KUKA.Sim (.vcmx) Vorschau
 
 ![WorkVisual Fieldbus Topology Panel](/media/v1932/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png)
 ![Workcell VCMX Layout Inspector](/media/v1932/pro/workcell-simulator-vcmx/workcell_layout_inspector.png)

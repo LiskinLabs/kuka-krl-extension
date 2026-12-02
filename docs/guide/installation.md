@@ -13,7 +13,7 @@ Quick start guide for installing, configuring, and offline-activating KRL Engine
 ---
 
 ## 2. Install from VSIX (Air-Gapped Offline Installation)
-1. Download the latest `kuka-krl-extension-1.9.32.vsix` package from the official release repository.
+1. Download the latest `kuka-krl-extension-1.9.33.vsix` package from the official release repository.
 2. In VS Code, open the Extensions panel (`Ctrl + Shift + X`) and click the `...` menu in the top-right corner.
 3. Select **Install from VSIX...** and select the `.vsix` file.
 4. No editor restart required — all grammar parsers and diagnostic language servers activate immediately.
@@ -84,7 +84,7 @@ For security-restricted automotive production plants and air-gapped OT networks 
 
 ---
 
-## Visual Licensing & Command Guides (v1.9.32)
+## Visual Licensing & Command Guides (v1.9.33)
 
 See the [Complete 137-Command Reference & Media Gallery](/guide/command-reference) for step-by-step videos, GIFs, and commissioning examples across all **61 Free + 68 Pro** active commands.
 

@@ -30,7 +30,7 @@ Er bringt Hallen-Telemetrie, 6-Achs-Drehmomentanzeigen, kartesische TCP-Verfolgu
 
 ---
 
-## v1.9.32 Live-Vorschau: SCADA Dashboard, SmartPAD & Virtuelle Steuerung
+## v1.9.33 Live-Vorschau: SCADA Dashboard, SmartPAD & Virtuelle Steuerung
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
 ![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)

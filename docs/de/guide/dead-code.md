@@ -20,7 +20,7 @@ Generate a structured codebase health report to show your client or lead enginee
 
 ---
 
-## v1.9.32 Totcode-Bereinigung, Sortierung & Git-Hygiene
+## v1.9.33 Totcode-Bereinigung, Sortierung & Git-Hygiene
 
 ![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 ![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)

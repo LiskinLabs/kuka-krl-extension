@@ -93,7 +93,7 @@
     <!-- MAIN CONTENT -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- MODE 1: DETAILED SUITE CARDS (53 SCENARIOS COVERING ALL 137 COMMANDS) -->
+      <!-- MODE 1: DETAILED SUITE CARDS (54 SCENARIOS COVERING ALL 137 COMMANDS) -->
       <div v-if="viewMode === 'cards'" class="space-y-8">
         <div v-if="filteredScenarios.length === 0" class="text-center py-16 bg-[#0a0d14] rounded-2xl border border-white/10">
           <p class="text-base font-bold text-white mb-2">{{ ui.emptyTitle }}</p>
@@ -376,7 +376,7 @@ const uiStrings: Record<LocaleKey, Record<string, string>> = {
     searchPlaceholder: 'Search command ID (krl.*), title, or practical use case...',
     filterAll: 'All Suites',
     videoOnly: 'Video',
-    viewCards: '53 Illustrated Guides',
+    viewCards: '54 Illustrated Guides',
     viewMatrix: '137-Command Index',
     allDomains: 'All Categories',
     includedCommands: 'Commands Covered',
@@ -411,7 +411,7 @@ const uiStrings: Record<LocaleKey, Record<string, string>> = {
     searchPlaceholder: 'Поиск по ID (krl.*), названию или задаче на объекте...',
     filterAll: 'Все сценарии',
     videoOnly: 'С видео',
-    viewCards: '53 подробных гайда',
+    viewCards: '54 подробных гайда',
     viewMatrix: 'Таблица 137 команд',
     allDomains: 'Все разделы',
     includedCommands: 'Входящие команды',
@@ -446,7 +446,7 @@ const uiStrings: Record<LocaleKey, Record<string, string>> = {
     searchPlaceholder: 'Nach Befehls-ID (krl.*), Titel oder Praxisfall suchen...',
     filterAll: 'Alle Suites',
     videoOnly: 'Mit Video',
-    viewCards: '53 Detail-Leitfäden',
+    viewCards: '54 Detail-Leitfäden',
     viewMatrix: '137-Befehle-Index',
     allDomains: 'Alle Kategorien',
     includedCommands: 'Enthaltene Befehle',
@@ -481,7 +481,7 @@ const uiStrings: Record<LocaleKey, Record<string, string>> = {
     searchPlaceholder: 'Buscar por ID (krl.*), título o caso práctico...',
     filterAll: 'Todas las guías',
     videoOnly: 'Con vídeo',
-    viewCards: '53 Guías Ilustradas',
+    viewCards: '54 Guías Ilustradas',
     viewMatrix: 'Índice 137 Comandos',
     allDomains: 'Todas las Categorías',
     includedCommands: 'Comandos Incluidos',
@@ -516,7 +516,7 @@ const uiStrings: Record<LocaleKey, Record<string, string>> = {
     searchPlaceholder: 'Cerca ID (krl.*), titolo o caso pratico...',
     filterAll: 'Tutte le guide',
     videoOnly: 'Con video',
-    viewCards: '53 Guide Illustrate',
+    viewCards: '54 Guide Illustrate',
     viewMatrix: 'Indice 137 Comandi',
     allDomains: 'Tutte le Categorie',
     includedCommands: 'Comandi Inclusi',
@@ -551,7 +551,7 @@ const uiStrings: Record<LocaleKey, Record<string, string>> = {
     searchPlaceholder: 'Komut ID (krl.*), ad veya saha senaryosu ara...',
     filterAll: 'Tüm Senaryolar',
     videoOnly: 'Videolu',
-    viewCards: '53 Resimli Rehber',
+    viewCards: '54 Resimli Rehber',
     viewMatrix: '137 Komut Tablosu',
     allDomains: 'Tüm Kategoriler',
     includedCommands: 'Kapsanan Komutlar',

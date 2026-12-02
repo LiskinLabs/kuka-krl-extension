@@ -1085,7 +1085,7 @@ const translations = {
   en: {
     backToLanding: 'Back to Main Landing',
     openFullCmdRef: 'Open Complete 137-Command Reference (Videos, GIFs & Before/After)',
-    heroBadge: 'v1.9.32 Industrial Suite • 137 Commands · 53 Commissioning Guides',
+    heroBadge: 'v1.9.33 Industrial Suite • 137 Commands · 54 Commissioning Guides',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Complete Industrial Tools Encyclopedia',
     heroSubtitle: 'Exhaustive technical reference for industrial features, field commissioning benefits, keyboard shortcuts, configuration parameters, and before/after code examples.',
@@ -1106,7 +1106,7 @@ const translations = {
   ru: {
     backToLanding: 'Вернуться на главную',
     openFullCmdRef: 'Открыть полный справочник 137 команд (Видео, GIF и До/После)',
-    heroBadge: 'v1.9.32 Industrial Suite • 137 команд · 53 сценария',
+    heroBadge: 'v1.9.33 Industrial Suite • 137 команд · 54 сценария',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Полная Энциклопедия Промышленных Инструментов',
     heroSubtitle: 'Исчерпывающий технический разбор функций расширения, пользы на пусконаладке, горячих клавиш, параметров settings.json и примеров кода «До / После».',
@@ -1127,7 +1127,7 @@ const translations = {
   de: {
     backToLanding: 'Zurück zur Startseite',
     openFullCmdRef: 'Vollständige 137-Befehle-Referenz öffnen (Videos, GIFs & Vorher/Nachher)',
-    heroBadge: 'v1.9.32 Industrial Suite • 137 Befehle · 53 Leitfäden',
+    heroBadge: 'v1.9.33 Industrial Suite • 137 Befehle · 54 Leitfäden',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Enzyklopädie aller Industrie-Werkzeuge',
     heroSubtitle: 'Umfassende technische Übersicht über Funktionen, Inbetriebnahme-Nutzen, Tastenkürzel, Konfigurationsparameter und Vorher/Nachher-Beispiele.',
@@ -1148,7 +1148,7 @@ const translations = {
   es: {
     backToLanding: 'Volver al inicio',
     openFullCmdRef: 'Abrir Referencia Completa de 137 Comandos (Vídeos, GIFs y Antes/Después)',
-    heroBadge: 'v1.9.32 Industrial Suite • 137 Comandos · 53 Guías',
+    heroBadge: 'v1.9.33 Industrial Suite • 137 Comandos · 54 Guías',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Enciclopedia Completa de Herramientas Industriales',
     heroSubtitle: 'Referencia técnica exhaustiva de utilidades, beneficios en planta, atajos de teclado, ajustes y ejemplos Antes/Después.',
@@ -1169,7 +1169,7 @@ const translations = {
   it: {
     backToLanding: 'Torna alla home',
     openFullCmdRef: 'Apri Riferimento Completo 137 Comandi (Video, GIF e Prima/Dopo)',
-    heroBadge: 'v1.9.32 Industrial Suite • 137 Comandi · 53 Guide',
+    heroBadge: 'v1.9.33 Industrial Suite • 137 Comandi · 54 Guide',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Enciclopedia Completa Strumenti Industriali',
     heroSubtitle: 'Riferimento tecnico dettagliato di funzionalità, vantaggi operativi, scorciatoie, parametri di configurazione ed esempi Prima/Dopo.',
@@ -1190,7 +1190,7 @@ const translations = {
   tr: {
     backToLanding: 'Ana Sayfaya Dön',
     openFullCmdRef: 'Eksiksiz 137 Komut Rehberini Aç (Video, GIF ve Önce/Sonra)',
-    heroBadge: 'v1.9.32 Endüstriyel Paket • 137 Komut · 53 Senaryo Rehberi',
+    heroBadge: 'v1.9.33 Endüstriyel Paket • 137 Komut · 54 Senaryo Rehberi',
     heroTitlePrefix: 'KRL Engineering Toolkit — ',
     heroTitleHighlight: 'Kapsamlı Endüstriyel Araç Ansiklopedisi',
     heroSubtitle: 'Tüm endüstriyel özelliklerin, saha devreye alma faydalarının, kısayolların, settings.json ayarlarının ve önce/sonra kod örneklerinin ayrıntılı teknik referansı.',

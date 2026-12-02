@@ -1577,5 +1577,86 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
         afterText: 'Her kontrolör için SHA-256 sertifika onayı ve temiz sıfırlama komutu.'
       }
     }
+  },
+  {
+    key: 'free/syntax-and-lsp',
+    domain: 'diagnostics',
+    tier: 'free',
+    codeBefore: 'DECL E6POS xP1\n$VEL.CP = 0.5\nIF ($IN[10] == TRUE) THEN\n; Unterminated IF & unclosed ;FOLD without autofix',
+    codeAfter: 'DECL E6POS xP1\n$VEL.CP = 0.5\nIF ($IN[10] == TRUE) THEN\n  WAIT SEC 0.1\nENDIF',
+    i18n: {
+      en: {
+        title: 'KRL Syntax Highlighting, KSS IntelliSense & Semantic Error Fix',
+        summary: 'Full KUKA KRL TextMate grammar, real-time KSS system variable IntelliSense, block folding, code formatter, and instant Quick-Fix diagnostics.',
+        howItWorks: 'The KRL Language Server analyzes control flow (IF/ENDIF, FOR/ENDFOR, ;FOLD/;ENDFOLD), offers context-aware $VEL/$TOOL/$BASE completion via Ctrl+Space, flags intentional syntax/compiler bugs inline, and formats/fixes code in one click.',
+        useCases: [
+          'Spotting missing ENDIF, ENDFOR, or unbalanced ;FOLD blocks before copying modules to KRC4 / KRC5.',
+          'Accelerating offline KRL coding with verified KSS $VEL, $ACC, $APO, and system subprogram completions.',
+          'Auto-formatting legacy shop-floor KRL indentation and repairing common syntax mistakes interactively.'
+        ],
+        beforeText: 'Hunting down missing ENDIF blocks or $VEL typos only when KSS rejects the module on the SmartPAD.',
+        afterText: 'Instant inline error diagnostics, KSS IntelliSense completions, structured folding, and 1-click Quick-Fix.'
+      },
+      ru: {
+        title: 'Подсветка синтаксиса KRL, IntelliSense и автоисправление ошибок',
+        summary: 'Подсветка KUKA KRL (KSS 8.x/9.3), автодополнение системных переменных, сворачивание блоков (;FOLD/IF), форматтер и живые семантические ошибки.',
+        howItWorks: 'Языковой сервер KRL проверяет баланс блоков (IF/ENDIF, ;FOLD/;ENDFOLD), подсказывает переменные $VEL/$TOOL/$BASE по Ctrl+Space, подсвечивает ошибки прямо в строке и исправляет их через Quick-Fix и Format Document.',
+        useCases: [
+          'Мгновенное выявление пропущенных ENDIF/ENDFOR и незакрытых ;FOLD ещё до загрузки на KRC4/KRC5.',
+          'Быстрый ввод системных структур ($VEL.CP, $APO, $TOOL) с документацией KSS.',
+          'Выравнивание форматирования и устранение синтаксических опечаток на реальном бэкапе контроллера.'
+        ],
+        beforeText: 'Поиск незакрытых блоков IF/ENDIF и опечаток только после ошибки компиляции на SmartPAD.',
+        afterText: 'Мгновенная подсветка проблем в редакторе, автодополнение KSS, корректный folding и Quick-Fix.'
+      },
+      de: {
+        title: 'KRL-Syntaxhervorhebung, KSS-IntelliSense & Fehlerbehebung',
+        summary: 'KUKA KRL TextMate-Grammatik, KSS-Systemvariablen-Autovervollständigung, FOLD/IF-Faltung, Formatter und Quick-Fix-Diagnose.',
+        howItWorks: 'Der KRL-Language-Server prüft IF/ENDIF- und ;FOLD-Strukturen in Echtzeit, liefert $VEL/$TOOL/$BASE-Vorschläge und bietet automatische Quick-Fixes sowie Code-Formatierung.',
+        useCases: [
+          'Fehlende ENDIF-/ENDFOR-Blöcke schon offline vor dem Einspielen auf die KRC erkennen.',
+          'Schnelleres Schreiben dank KSS-Systemvariablen-Vorschlägen und Typ-Dokumentation.',
+          'Einheitliche KRL-Einrückung und automatische Reparatur typischer Syntaxfehler.'
+        ],
+        beforeText: 'Fehlende ENDIF-Zeilen oder Tippfehler erst beim Compiler-Fehler auf dem smartPAD bemerken.',
+        afterText: 'Sofortige Inline-Fehlerdiagnose, KSS-IntelliSense, sauberes Folding und Quick-Fix.'
+      },
+      es: {
+        title: 'Resaltado KRL, IntelliSense KSS y Corrección Semántica',
+        summary: 'Gramática KUKA KRL, autocompletado de variables de sistema KSS, plegado de bloques (;FOLD/IF), formateador y Quick-Fix.',
+        howItWorks: 'El servidor de lenguaje KRL valida IF/ENDIF y ;FOLD en tiempo real, sugiere variables como $VEL/$TOOL/$BASE y aplica formato o correcciones rápidas al instante.',
+        useCases: [
+          'Detectar bloques ENDIF/ENDFOR o ;FOLD incompletos antes de cargar el módulo en KRC4/KRC5.',
+          'Programar más rápido con autocompletado y documentación KSS integrada.',
+          'Formatear código KRL heredado y reparar errores de sintaxis en segundos.'
+        ],
+        beforeText: 'Descubrir errores de sintaxis o bloques sin cerrar únicamente al compilar en el SmartPAD.',
+        afterText: 'Diagnóstico en vivo en el editor, autocompletado KSS, plegado limpio y Quick-Fix.'
+      },
+      it: {
+        title: 'Evidenziazione KRL, IntelliSense KSS e Correzione Semantica',
+        summary: 'Grammatica KUKA KRL, completamento automatico variabili di sistema KSS, folding (;FOLD/IF), formattazione e Quick-Fix.',
+        howItWorks: 'Il server LSP KRL controlla blocchi IF/ENDIF e ;FOLD in tempo reale, suggerisce variabili $VEL/$TOOL/$BASE e applica formattazione e correzioni rapide.',
+        useCases: [
+          'Individuare ENDIF/ENDFOR mancanti o ;FOLD non chiusi prima del caricamento su KRC4/KRC5.',
+          'Scrittura più rapida con suggerimenti KSS e documentazione contestuale.',
+          'Formattazione automatica del codice e correzione immediata degli errori di sintassi.'
+        ],
+        beforeText: 'Scoprire blocchi non chiusi o errori di battitura solo alla compilazione su SmartPAD.',
+        afterText: 'Diagnostica inline immediata, IntelliSense KSS, folding pulito e Quick-Fix.'
+      },
+      tr: {
+        title: 'KRL Sözdizimi Vurgulama, KSS IntelliSense ve Hata Düzeltme',
+        summary: 'KUKA KRL renklendirme, KSS sistem değişkeni otomatik tamamlama, ;FOLD/IF katlama, biçimlendirici ve anlık Quick-Fix.',
+        howItWorks: 'KRL Dil Sunucusu IF/ENDIF ve ;FOLD yapısını anlık kontrol eder, Ctrl+Space ile $VEL/$TOOL/$BASE önerileri sunar ve kod biçimlendirme ile hızlı düzeltme sağlar.',
+        useCases: [
+          'Eksik ENDIF/ENDFOR veya kapanmamış ;FOLD bloklarını KRC4/KRC5 yüklemesinden önce yakalamak.',
+          'KSS sistem değişkeni tamamlama ve yerleşik dokümantasyon ile hızlı KRL geliştirme.',
+          'Karmaşık saha kodlarını tek adımda biçimlendirmek ve sözdizimi hatalarını düzeltmek.'
+        ],
+        beforeText: 'Kapanmamış blokları ve yazım hatalarını yalnızca SmartPAD derleme hatasında fark etmek.',
+        afterText: 'Editörde anlık hata teşhisi, KSS IntelliSense tamamlama ve tek tıkla Quick-Fix.'
+      }
+    }
   }
 ]

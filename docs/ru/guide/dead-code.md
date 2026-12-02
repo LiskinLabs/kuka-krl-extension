@@ -20,7 +20,7 @@ KRL Engineering Toolkit индексирует все рабочее прост�
 
 ---
 
-## Очистка мёртвых переменных, сортировка и гигиена метаданных (v1.9.32)
+## Очистка мёртвых переменных, сортировка и гигиена метаданных (v1.9.33)
 
 ![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 ![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)

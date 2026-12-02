@@ -20,7 +20,7 @@ Herhangi bir `.src` dosyasını açın ve editörün sağ üst köşesindeki `Sh
 
 ---
 
-## v1.9.32 Stüdyo Akış Şeması Çekimi
+## v1.9.33 Stüdyo Akış Şeması Çekimi
 
 ![Interactive Flowchart Viewer CELL.src](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
 ![Flowchart Animation](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)

@@ -36,7 +36,7 @@ Lazer kesim, frezeleme, ark kaynağı ve mastik uygulama gibi yüksek hassasiyet
 
 ---
 
-## v1.9.32 Görsel Kanıtlar: RSI, EKI, G-Kodu/SVG, LIN→CIRC ve Kamera
+## v1.9.33 Görsel Kanıtlar: RSI, EKI, G-Kodu/SVG, LIN→CIRC ve Kamera
 
 ![KUKA.RSI Real-Time Driver Code](/media/v1932/pro/rsi-validator-and-codegen/rsi_driver_code.png)
 ![EthernetKRL XML Validator](/media/v1932/pro/eki-validator-and-codegen/eki_xml_check.png)

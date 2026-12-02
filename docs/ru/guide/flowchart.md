@@ -32,7 +32,7 @@
 
 ---
 
-## Скриншот и анимация Flowchart в v1.9.32
+## Скриншот и анимация Flowchart в v1.9.33
 
 ![Interactive Flowchart Viewer CELL.src](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
 ![Flowchart Animation](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)

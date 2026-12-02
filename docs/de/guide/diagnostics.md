@@ -20,8 +20,11 @@ Cyrillic comments or invisible non-ASCII characters inside executable lines caus
 
 ---
 
-## v1.9.32 Studio-Nachweise: Safety Lens, Auto-Repair-Diff & Diagnose
+## v1.9.33 Studio-Nachweise: Syntax & LSP, Safety Lens, Auto-Repair-Diff & Diagnose
 
+![KRL Smart Autocomplete & System Variables](/media/v1932/free/syntax-and-lsp/lsp_autocomplete.png)
+![KRL Echtzeit-Syntax- und Semantikdiagnose](/media/v1932/free/syntax-and-lsp/lsp_syntax_error_before.png)
+![KRL Syntax, Hover, Referenzen, Folding & Quick-Fix](/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif)
 ![Safety Lens Crimson Overlays](/media/v1932/pro/safety-lens/safety_lens.png)
 ![Auto-Repair Side-by-Side Diff](/media/v1932/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
 ![Full Workspace Problems Panel](/media/v1932/free/workspace-validation/workspace_problems_panel.png)
@@ -29,3 +32,4 @@ Cyrillic comments or invisible non-ASCII characters inside executable lines caus
 
 
 > [Zur vollständigen Befehlsreferenz →](/de/guide/command-reference#suite-pro-safety-lens)
+> [Syntax & LSP Video-Demo →](/de/guide/command-reference#suite-free-syntax-and-lsp)

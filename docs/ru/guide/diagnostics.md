@@ -17,8 +17,11 @@
 
 ---
 
-## Скриншоты и GIF диагностики v1.9.32: Safety Lens, Auto-Repair и Error Lens
+## Скриншоты и GIF диагностики v1.9.33: Синтаксис/LSP, Safety Lens, Auto-Repair и Error Lens
 
+![Умное автодополнение и системные переменные KRL](/media/v1932/free/syntax-and-lsp/lsp_autocomplete.png)
+![Подсветка синтаксических и семантических ошибок в реальном времени](/media/v1932/free/syntax-and-lsp/lsp_syntax_error_before.png)
+![Демонстрация синтаксиса, Hover, Find References, Folding и Quick-Fix](/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif)
 ![Safety Lens Crimson Overlays](/media/v1932/pro/safety-lens/safety_lens.png)
 ![Auto-Repair Side-by-Side Diff](/media/v1932/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
 ![Full Workspace Problems Panel](/media/v1932/free/workspace-validation/workspace_problems_panel.png)
@@ -26,3 +29,4 @@
 
 
 > [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-safety-lens)
+> [Смотреть раздел «Синтаксис и LSP» →](/ru/guide/command-reference#suite-free-syntax-and-lsp)

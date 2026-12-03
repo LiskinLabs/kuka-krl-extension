@@ -4,7 +4,7 @@
 
 Забудьте о ручном разборе сложных алгоритмов с десятками вложенных ветвлений `IF`, `SWITCH` и циклов `LOOP`. KRL Engineering Toolkit превращает программы `.src` в интерактивные блок-схемы Mermaid SVG.
 
-![Control Flow Graph Demo](/media/control_flow_graph.gif)
+![Control Flow Graph Demo](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
 
 ## Возможности
 
@@ -19,7 +19,7 @@
 * **Поддержка сенсорных устройств и смартфонов**: Полноценное управление масштабом двумя пальцами (Pinch-to-zoom), панорамирование (Touch Pan) и быстрый вызов блок-схемы прямо из плавающего тулбара над 3D-роботом.
 * **Экспорт в SVG**: Скачивание векторного изображения блок-схемы для включения в проектную документацию для заказчика.
 
-![Cell Flowchart SVG](/media/cell_flowchart.svg)
+![Cell Flowchart SVG](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
 
 ## Интеграция с 3D Digital Twin Platform
 

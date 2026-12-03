@@ -4,7 +4,7 @@
 
 Mevcut çalışma alanı mantığını ve nokta koordinatlarını fiziksel robot SmartPAD yedek ZIP arşivleri (KRC4 / KRC5) ile karşılaştırın.
 
-![KRC Backup Diff Demo](/media/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ## Yetenekler
 

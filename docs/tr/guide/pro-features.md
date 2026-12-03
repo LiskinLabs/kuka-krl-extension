@@ -10,7 +10,7 @@ Gelişmiş statik kod analizi, mantık görselleştirme, endüstriyel güvenlik 
 ### 16. KUKA Control Center Kontrol Paneli (`krl.openControlCenter`)
 Tüm Pro tanılarına, yedek analizlerine, yörünge oluşturucularına ve teknik desteğe tek tıkla erişim sağlayan Fluent UI kontrol paneli.
 
-![KUKA Control Center Demo](/media/kuka_control_center.gif)
+![KUKA Control Center Demo](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ---
 
@@ -22,7 +22,7 @@ Saha mühendislerinin doğrudan IDE içinden soru sormasını ve geri bildirim i
 ### 18. KRC Filo Yedekleri ve Nokta Delta İnceleyicisi (`krl.compareKrcBackup`)
 Fiziksel SmartPAD `.zip` arşivlerini doğrudan karşılaştırır. Nokta versiyonları arasındaki 6 eksenli uzamsal koordinat farklarını (ΔX, ΔY, ΔZ, ΔA, ΔB, ΔC) hesaplar ve güvenlik toleranslarını aşan tehlikeli kaymaları işaretler.
 
-![KRC Backup Diff Demo](/media/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ---
 
@@ -44,8 +44,8 @@ Standart klasik hareketler (`PTP`, `LIN`, `CIRC`) ile modern Spline kinematiği 
 ### 22. Etkileşimli Akış Şeması Görüntüleyici ve Kontrol Akış Grafiği (`krl.showFlowchart`)
 `.src` alt program mantığını gerçek zamanlı etkileşimli Mermaid SVG akış şemalarına dönüştürür. Çift yönlü gezinme (düğüme tıklandığında kod satırına atlama) ve müşteri belgeleri için 1 tıkla vektörel SVG dışa aktarma desteği sunar.
 
-![Control Flow Graph Demo](/media/control_flow_graph.gif)
-![Cell Flowchart SVG](/media/cell_flowchart.svg)
+![Control Flow Graph Demo](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
+![Cell Flowchart SVG](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
 
 ---
 

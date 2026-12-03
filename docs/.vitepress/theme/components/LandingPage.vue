@@ -1961,14 +1961,14 @@ const onBackdropClick = (e: MouseEvent, closeFn: () => void) => {
 
 const getToolMediaSrc = (tool: Partial<InventoryEntry>) => {
   const id = (tool.id || '').toLowerCase()
-  if (id.includes('inlay')) return '/media/inlay_hints.gif'
-  if (id.includes('backup') || id.includes('diff')) return '/media/krc_backup_diff.gif'
-  if (id.includes('definition')) return '/media/goto_definition.gif'
-  if (id.includes('signal') || id.includes('io') || id.includes('fieldbus')) return '/media/krl_io_signals.gif'
-  if (id.includes('fold')) return '/media/quick_fold_toolbar.gif'
-  if (id.includes('flowchart')) return '/media/control_flow_graph.gif'
-  if (id.includes('dead') || id.includes('cleanup')) return '/media/dead-code-demo.gif'
-  return '/media/smart_autocomplete.gif'
+  if (id.includes('inlay')) return '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif'
+  if (id.includes('backup') || id.includes('diff')) return '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif'
+  if (id.includes('definition')) return '/media/v1932/free/smart-symbol-selection/smart_symbol_selection.gif'
+  if (id.includes('signal') || id.includes('io') || id.includes('fieldbus')) return '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif'
+  if (id.includes('fold')) return '/media/v1932/free/fold-tools/fold_tools_demo.gif'
+  if (id.includes('flowchart')) return '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif'
+  if (id.includes('dead') || id.includes('cleanup')) return '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif'
+  return '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif'
 }
 
 const onMediaError = (e: Event) => {

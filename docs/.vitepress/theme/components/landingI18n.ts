@@ -302,28 +302,28 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           id: 'control-center',
           label: 'Control Center',
           caption: 'Панель управления KUKA KRL Control Center и диагностика рабочей области в VS Code',
-          src: '/media/kuka_control_center.gif',
+          src: '/media/v1932/free/control-center/control_center_teaser.gif',
           alt: 'Скриншот работы KUKA KRL Control Center внутри Visual Studio Code'
         },
         {
           id: 'backup-diff',
           label: 'Diff бэкапов .zip',
           caption: 'Сравнение архивов SmartPAD (.zip / KRCDiag) и подсчёт 6D-дельты точек E6POS без распаковки',
-          src: '/media/krc_backup_diff.gif',
+          src: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           alt: 'Сравнение бэкапов KRC и дельт координат E6POS в VS Code'
         },
         {
           id: 'io-signals',
           label: 'Сигналы I/O',
           caption: 'Инспектор сигналов $IN/$OUT и встроенные подсказки (Inlay Hints) для входов-выходов',
-          src: '/media/krl_io_signals.gif',
+          src: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           alt: 'Инспектор сигналов ввода-вывода KRL и встроенные подсказки в редакторе'
         },
         {
           id: 'autocomplete',
           label: 'LSP и типы',
           caption: 'Автодополнение 957 системных переменных KSS, функций и навигация F12 между .src и .dat',
-          src: '/media/smart_autocomplete.gif',
+          src: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           alt: 'Умное автодополнение системных переменных и функций KUKA KRL'
         }
       ]
@@ -342,7 +342,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Выявляет точечные коррекции E6POS в .dat-файлах и отличает правку траектории от служебных изменений.',
           'Встроенный декодер бинарных журналов событий .evt (EVTX) переводит коды ошибок KSS.'
         ],
-        mediaSrc: '/media/krc_backup_diff.gif',
+        mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
         mediaAlt: 'Сравнение архива бэкапа SmartPAD и расчёт дельт координат в VS Code',
         mediaCaption: 'Запись из VS Code: сравнение бэкапов KRC и просмотр дельт точек'
       },
@@ -356,7 +356,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Показывает техническую причину ошибки и конкретный участок траектории.'
         ],
         diffHeading: 'Примеры «До / После» с техническим пояснением',
-        mediaSrc: '/media/type-validation-demo.gif',
+        mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
         mediaAlt: 'Статическая диагностика KRL и проверка типов в VS Code',
         mediaCaption: 'Запись из VS Code: диагностика кода KRL и быстрые исправления',
         scenarios: [
@@ -404,7 +404,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Опрос до 4096 входов/выходов с фильтром CFG по KrcIoSignals.xml и подписями SmartPAD UserTexts.kxr и $config.dat.',
           'Пароли к контроллеру хранятся в защищённом VS Code SecretStorage, без значений по умолчанию в коде.'
         ],
-        mediaSrc: '/media/krl_io_signals.gif',
+        mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
         mediaAlt: 'Просмотр сигналов ввода-вывода и связей контроллера в VS Code',
         mediaCaption: 'Запись из VS Code: таблица сигналов I/O и подсказки из проекта'
       }
@@ -493,7 +493,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Монтирование .zip и .ibz без распаковки на диск, сравнение двух версий ячейки и расчёт 6D-дельт координат E6POS.',
           commandId: 'krl.compareKrcBackup',
-          mediaSrc: '/media/krc_backup_diff.gif',
+          mediaSrc: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           mediaAlt: 'Демонстрация сравнения бэкапов KRC в VS Code'
         },
         {
@@ -504,7 +504,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Поиск ошибок Advance Run, пропусков BRAKE перед RESUME, UTF-8 BOM и проверка стандарта VASS 26 / VKRC с предпросмотром изменений.',
           commandId: 'krl.fixAllSafeIssuesInFile',
-          mediaSrc: '/media/type-validation-demo.gif',
+          mediaSrc: '/media/v1932/free/error-lens/error_lens_inline.gif',
           mediaAlt: 'Демонстрация диагностики и проверки типов KRL'
         },
         {
@@ -515,7 +515,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Просмотр топологии EtherCAT/PROFINET, установленных KOP-пакетов и экспорт таблиц сигналов в TIA Portal, TwinCAT и EPLAN.',
           commandId: 'krl.inspectFieldbusTopology',
-          mediaSrc: '/media/krl_io_signals.gif',
+          mediaSrc: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           mediaAlt: 'Инспектор сигналов и топологии входов-выходов'
         },
         {
@@ -526,7 +526,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Прямое чтение фреймов $TOOL/$BASE, осей, токов и до 4096 пинов I/O через WCF (49002), KUKAVARPROXY (7000) и iiQKA gRPC (443).',
           commandId: 'krl.live.openDashboard',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
           mediaAlt: 'Панель управления и подключения к контроллеру KUKA'
         },
         {
@@ -537,7 +537,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Построение графа логики IF, SWITCH, LOOP и подпрограмм с переходом в строку кода по клику и экспортом в SVG.',
           commandId: 'krl.showFlowchart',
-          mediaSrc: '/media/control_flow_graph.gif',
+          mediaSrc: '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif',
           mediaAlt: 'Интерактивная блок-схема логики программы KRL'
         },
         {
@@ -548,7 +548,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Офлайн-разбор бинарных архивов событий контроллера и перевод системных сообщений KSS без сторонних утилит.',
           commandId: 'krl.openEventLog',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/free/control-center/control_center_teaser.gif',
           mediaAlt: 'Просмотр системных журналов KUKA в VS Code'
         },
         {
@@ -559,7 +559,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Бесплатное автодополнение 957 системных переменных и 116 функций, переход F12 между .src и .dat, форматирование и 6 тем.',
           commandId: 'krl.sortDeclarations',
-          mediaSrc: '/media/smart_autocomplete.gif',
+          mediaSrc: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           mediaAlt: 'Автодополнение и навигация по коду KRL'
         },
         {
@@ -570,7 +570,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Выявление недостижимых веток и неиспользуемых переменных в .src и .dat перед очисткой проекта.',
           commandId: 'krl.cleanupUnusedVariables',
-          mediaSrc: '/media/dead-code-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif',
           mediaAlt: 'Поиск неиспользуемых переменных и мёртвого кода KRL'
         }
       ],
@@ -867,28 +867,28 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           id: 'control-center',
           label: 'Control Center',
           caption: 'KUKA KRL Control Center and workspace diagnostics inside Visual Studio Code',
-          src: '/media/kuka_control_center.gif',
+          src: '/media/v1932/free/control-center/control_center_teaser.gif',
           alt: 'KUKA KRL Control Center running inside Visual Studio Code'
         },
         {
           id: 'backup-diff',
           label: '.zip Backup Diff',
           caption: 'Compare SmartPAD archives (.zip / KRCDiag) and compute 6D E6POS point deltas without unpacking',
-          src: '/media/krc_backup_diff.gif',
+          src: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           alt: 'KRC backup comparison and E6POS coordinate deltas in VS Code'
         },
         {
           id: 'io-signals',
           label: 'I/O Signals',
           caption: 'Hardware I/O inspector ($IN/$OUT) and inline Inlay Hints for signal comments',
-          src: '/media/krl_io_signals.gif',
+          src: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           alt: 'KRL I/O signal inspector and inline hints inside VS Code'
         },
         {
           id: 'autocomplete',
           label: 'LSP & Types',
           caption: 'Autocomplete for 957 KSS system variables, functions, and F12 navigation across .src and .dat',
-          src: '/media/smart_autocomplete.gif',
+          src: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           alt: 'Smart autocomplete for KUKA KRL system variables and functions'
         }
       ]
@@ -907,7 +907,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Highlights E6POS shifts inside .dat files and separates trajectory edits from generated headers.',
           'Includes an offline binary .evt (EVTX) event log decoder with KSS fault translation.'
         ],
-        mediaSrc: '/media/krc_backup_diff.gif',
+        mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
         mediaAlt: 'Comparing SmartPAD backup archives and point deltas in VS Code',
         mediaCaption: 'Recorded in VS Code: KRC backup diff and point delta view'
       },
@@ -921,7 +921,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Explains the exact controller behavior behind each diagnostic warning.'
         ],
         diffHeading: 'Before / After examples with technical impact',
-        mediaSrc: '/media/type-validation-demo.gif',
+        mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
         mediaAlt: 'Static KRL diagnostics and type checking in VS Code',
         mediaCaption: 'Recorded in VS Code: KRL static diagnostics and quick fixes',
         scenarios: [
@@ -969,7 +969,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Stream up to 4,096 I/O signals with the CFG filter (KrcIoSignals.xml) and SmartPAD UserTexts.kxr / $config.dat labels.',
           'Controller credentials are stored per-host in VS Code SecretStorage with zero hardcoded passwords.'
         ],
-        mediaSrc: '/media/krl_io_signals.gif',
+        mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
         mediaAlt: 'Inspecting I/O signals and project bindings in VS Code',
         mediaCaption: 'Recorded in VS Code: I/O signal table and inlay hints'
       }
@@ -1058,7 +1058,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Mount .zip and .ibz backups in memory without extracting to disk, compare two revisions, and inspect 6D E6POS point deltas.',
           commandId: 'krl.compareKrcBackup',
-          mediaSrc: '/media/krc_backup_diff.gif',
+          mediaSrc: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           mediaAlt: 'KRC backup diff demo in VS Code'
         },
         {
@@ -1069,7 +1069,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Detect Advance Run stops, missing BRAKE before RESUME, UTF-8 BOMs, and VASS 26 / VKRC issues with Diff review.',
           commandId: 'krl.fixAllSafeIssuesInFile',
-          mediaSrc: '/media/type-validation-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif',
           mediaAlt: 'Static KRL diagnostics and type validation demo'
         },
         {
@@ -1080,7 +1080,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Inspect EtherCAT/PROFINET topology, installed KOP packages, and export signal tables to TIA Portal, TwinCAT, and EPLAN.',
           commandId: 'krl.inspectFieldbusTopology',
-          mediaSrc: '/media/krl_io_signals.gif',
+          mediaSrc: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           mediaAlt: 'I/O signal inspector and fieldbus bindings'
         },
         {
@@ -1091,7 +1091,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Read live $TOOL/$BASE frames, axis torques, and 4,096 I/O pins over WCF (49002), KUKAVARPROXY (7000), or iiQKA gRPC (443).',
           commandId: 'krl.live.openDashboard',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
           mediaAlt: 'KUKA KRL Control Center and live controller bridge'
         },
         {
@@ -1102,7 +1102,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Generate interactive IF, SWITCH, LOOP, and subroutine graphs with click-to-source navigation and SVG export.',
           commandId: 'krl.showFlowchart',
-          mediaSrc: '/media/control_flow_graph.gif',
+          mediaSrc: '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif',
           mediaAlt: 'Interactive KRL control flow graph'
         },
         {
@@ -1113,7 +1113,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Decode controller binary .evt crash logs offline across 6 languages without external tools.',
           commandId: 'krl.openEventLog',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
           mediaAlt: 'KUKA event log inspection in VS Code'
         },
         {
@@ -1124,7 +1124,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Free autocomplete for 957 system variables and 116 functions, cross-file F12 navigation (.src/.dat), formatter, and 6 themes.',
           commandId: 'krl.sortDeclarations',
-          mediaSrc: '/media/smart_autocomplete.gif',
+          mediaSrc: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           mediaAlt: 'Smart KRL autocomplete and navigation'
         },
         {
@@ -1135,7 +1135,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           description:
             'Identify unreachable branches and unused declarations in .src and .dat files before commissioning sign-off.',
           commandId: 'krl.cleanupUnusedVariables',
-          mediaSrc: '/media/dead-code-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif',
           mediaAlt: 'Dead code detection demo in VS Code'
         }
       ],
@@ -1408,28 +1408,28 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           id: 'control-center',
           label: 'Control Center',
           caption: 'KUKA KRL Control Center und Workspace-Diagnose direkt in Visual Studio Code',
-          src: '/media/kuka_control_center.gif',
+          src: '/media/v1932/free/control-center/control_center_teaser.gif',
           alt: 'KUKA KRL Control Center in Visual Studio Code'
         },
         {
           id: 'backup-diff',
           label: '.zip Backup-Diff',
           caption: 'SmartPAD-Archive (.zip / KRCDiag) vergleichen und 6D-E6POS-Deltas ohne Entpacken berechnen',
-          src: '/media/krc_backup_diff.gif',
+          src: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           alt: 'KRC-Backup-Vergleich und E6POS-Koordinatendeltas in VS Code'
         },
         {
           id: 'io-signals',
           label: 'E/A-Signale',
           caption: 'Hardware-E/A-Inspektor ($IN/$OUT) und Inline-Inlay-Hints für Signalkommentare',
-          src: '/media/krl_io_signals.gif',
+          src: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           alt: 'KRL E/A-Signalinspektor und Inlay-Hints'
         },
         {
           id: 'autocomplete',
           label: 'LSP & Typen',
           caption: 'Autovervollständigung für 957 KSS-Systemvariablen und F12-Navigation zwischen .src und .dat',
-          src: '/media/smart_autocomplete.gif',
+          src: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           alt: 'Intelligente Autovervollständigung für KUKA KRL'
         }
       ]
@@ -1448,7 +1448,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Hebt E6POS-Änderungen in .dat-Dateien hervor und trennt Bahnanpassungen von Kopfdaten.',
           'Integrierter Offline-Decoder für binäre .evt-Ereignisprotokolle (EVTX).'
         ],
-        mediaSrc: '/media/krc_backup_diff.gif',
+        mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
         mediaAlt: 'Vergleich von SmartPAD-Backups in VS Code',
         mediaCaption: 'Aufnahme aus VS Code: KRC-Backup-Diff und Punktdeltas'
       },
@@ -1462,7 +1462,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Erklärt die konkrete Auswirkung auf der Robotersteuerung.'
         ],
         diffHeading: 'Vorher / Nachher-Beispiele mit technischer Auswirkung',
-        mediaSrc: '/media/type-validation-demo.gif',
+        mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
         mediaAlt: 'Statische KRL-Diagnose in VS Code',
         mediaCaption: 'Aufnahme aus VS Code: KRL-Diagnose und Quick-Fixes',
         scenarios: [
@@ -1510,7 +1510,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Auslesen von bis zu 4.096 E/A-Signalen mit CFG-Filter (KrcIoSignals.xml) und Texten aus UserTexts.kxr / $config.dat.',
           'Zugangsdaten liegen pro Host verschlüsselt im VS Code SecretStorage.'
         ],
-        mediaSrc: '/media/krl_io_signals.gif',
+        mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
         mediaAlt: 'E/A-Signalinspektor in VS Code',
         mediaCaption: 'Aufnahme aus VS Code: E/A-Signaltabelle und Projektkommentare'
       }
@@ -1598,7 +1598,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Archive ohne Entpacken vergleichen und 6D-E6POS-Deltas prüfen.',
           commandId: 'krl.compareKrcBackup',
-          mediaSrc: '/media/krc_backup_diff.gif',
+          mediaSrc: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           mediaAlt: 'KRC Backup-Diff in VS Code'
         },
         {
@@ -1608,7 +1608,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Vorlaufstopps, fehlendes BRAKE, UTF-8 BOM und VASS 26 per Diff beheben.',
           commandId: 'krl.fixAllSafeIssuesInFile',
-          mediaSrc: '/media/type-validation-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif',
           mediaAlt: 'Statische KRL-Diagnose in VS Code'
         },
         {
@@ -1618,7 +1618,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'EtherCAT/PROFINET-Topologie lesen und nach TIA Portal, TwinCAT und EPLAN exportieren.',
           commandId: 'krl.inspectFieldbusTopology',
-          mediaSrc: '/media/krl_io_signals.gif',
+          mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
           mediaAlt: 'E/A-Signalinspektor'
         },
         {
@@ -1628,7 +1628,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Live-Abfrage von $TOOL/$BASE, Achsmomenten und 4.096 E/As über WCF, KVP oder gRPC.',
           commandId: 'krl.live.openDashboard',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
           mediaAlt: 'Control Center in VS Code'
         },
         {
@@ -1638,7 +1638,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Programmfluss für IF, SWITCH, LOOP mit Klick-Navigation und SVG-Export.',
           commandId: 'krl.showFlowchart',
-          mediaSrc: '/media/control_flow_graph.gif',
+          mediaSrc: '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif',
           mediaAlt: 'Interaktiver Ablaufplan'
         },
         {
@@ -1648,7 +1648,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Offline-Analyse von KUKA .evt-Ereignisprotokollen in 6 Sprachen.',
           commandId: 'krl.openEventLog',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
           mediaAlt: 'Ereignisprotokoll-Analyse'
         },
         {
@@ -1658,7 +1658,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Free',
           description: 'Kostenlose Vervollständigung für 957 Systemvariablen, F12-Sprünge und 6 Themes.',
           commandId: 'krl.sortDeclarations',
-          mediaSrc: '/media/smart_autocomplete.gif',
+          mediaSrc: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           mediaAlt: 'KRL Autovervollständigung'
         },
         {
@@ -1668,7 +1668,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Ungenutzte Variablen und nicht erreichbare Zweige vor Abnahme bereinigen.',
           commandId: 'krl.cleanupUnusedVariables',
-          mediaSrc: '/media/dead-code-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif',
           mediaAlt: 'Totcode-Analyse in VS Code'
         }
       ],
@@ -1929,28 +1929,28 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           id: 'control-center',
           label: 'Control Center',
           caption: 'Visual Studio Code içinde KUKA KRL Control Center ve çalışma alanı teşhisi',
-          src: '/media/kuka_control_center.gif',
+          src: '/media/v1932/free/control-center/control_center_teaser.gif',
           alt: 'VS Code içinde KUKA KRL Control Center'
         },
         {
           id: 'backup-diff',
           label: '.zip Yedek Diff',
           caption: 'SmartPAD arşivlerini (.zip / KRCDiag) açmadan karşılaştırma ve 6D E6POS nokta deltası',
-          src: '/media/krc_backup_diff.gif',
+          src: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           alt: 'VS Code içinde KRC yedek karşılaştırması'
         },
         {
           id: 'io-signals',
           label: 'I/O Sinyalleri',
           caption: '$IN/$OUT sinyal denetçisi ve satır içi sinyal ipuçları (Inlay Hints)',
-          src: '/media/krl_io_signals.gif',
+          src: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           alt: 'KRL I/O sinyal denetçisi'
         },
         {
           id: 'autocomplete',
           label: 'LSP ve Tipler',
           caption: '957 KSS sistem değişkeni için otomatik tamamlama ve .src/.dat arası F12 geçişi',
-          src: '/media/smart_autocomplete.gif',
+          src: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           alt: 'KUKA KRL akıllı otomatik tamamlama'
         }
       ]
@@ -1969,7 +1969,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           '.dat dosyalarındaki E6POS kaymalarını başlık değişikliklerinden ayırır.',
           'İkili .evt (EVTX) olay günlüklerini çevrimdışı çözer ve KSS kodlarını açıklar.'
         ],
-        mediaSrc: '/media/krc_backup_diff.gif',
+        mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
         mediaAlt: 'VS Code içinde SmartPAD yedek karşılaştırması',
         mediaCaption: 'VS Code kaydı: KRC yedek farkı ve nokta deltaları'
       },
@@ -1983,7 +1983,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Her uyarının kontrolör üzerindeki teknik etkisini açıklar.'
         ],
         diffHeading: 'Teknik açıklamalı Önce / Sonra örnekleri',
-        mediaSrc: '/media/type-validation-demo.gif',
+        mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
         mediaAlt: 'VS Code içinde statik KRL doğrulama',
         mediaCaption: 'VS Code kaydı: KRL statik teşhis ve hızlı düzeltmeler',
         scenarios: [
@@ -2031,7 +2031,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'KrcIoSignals.xml (CFG filtresi) ve SmartPAD UserTexts.kxr / $config.dat açıklamalarıyla 4.096 I/O pinini okuyun.',
           'Kontrolör parolaları varsayılan şifre olmadan VS Code SecretStorage içinde saklanır.'
         ],
-        mediaSrc: '/media/krl_io_signals.gif',
+        mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
         mediaAlt: 'VS Code içinde I/O sinyal inceleme',
         mediaCaption: 'VS Code kaydı: I/O sinyal tablosu ve açıklamalar'
       }
@@ -2119,7 +2119,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Arşivleri açmadan karşılaştırın ve 6D E6POS nokta deltalarını görün.',
           commandId: 'krl.compareKrcBackup',
-          mediaSrc: '/media/krc_backup_diff.gif',
+          mediaSrc: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           mediaAlt: 'KRC yedek karşılaştırma demosu'
         },
         {
@@ -2129,7 +2129,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Advance Run, BRAKE, UTF-8 BOM ve VASS 26 hatalarını Diff ile düzeltin.',
           commandId: 'krl.fixAllSafeIssuesInFile',
-          mediaSrc: '/media/type-validation-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif',
           mediaAlt: 'KRL statik doğrulama demosu'
         },
         {
@@ -2139,7 +2139,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'EtherCAT/PROFINET topolojisini okuyun ve TIA Portal, TwinCAT, EPLAN’a aktarın.',
           commandId: 'krl.inspectFieldbusTopology',
-          mediaSrc: '/media/krl_io_signals.gif',
+          mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
           mediaAlt: 'I/O sinyal denetçisi'
         },
         {
@@ -2149,7 +2149,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'WCF (49002), KVP (7000) veya gRPC (443) üzerinden $TOOL/$BASE ve 4.096 I/O izleyin.',
           commandId: 'krl.live.openDashboard',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
           mediaAlt: 'Control Center paneli'
         },
         {
@@ -2159,7 +2159,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'IF, SWITCH, LOOP akışını tıklanabilir grafik ve SVG olarak oluşturun.',
           commandId: 'krl.showFlowchart',
-          mediaSrc: '/media/control_flow_graph.gif',
+          mediaSrc: '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif',
           mediaAlt: 'Etkileşimli KRL akış şeması'
         },
         {
@@ -2169,7 +2169,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'KUKA .evt günlüklerini 6 dilde çevrimdışı çözün.',
           commandId: 'krl.openEventLog',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
           mediaAlt: 'Olay günlüğü inceleyici'
         },
         {
@@ -2179,7 +2179,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Free',
           description: '957 değişken tamamlama, .src/.dat F12 geçişi, biçimlendirici ve 6 tema.',
           commandId: 'krl.sortDeclarations',
-          mediaSrc: '/media/smart_autocomplete.gif',
+          mediaSrc: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           mediaAlt: 'Akıllı tamamlama demosu'
         },
         {
@@ -2189,7 +2189,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Ulaşılamayan dalları ve kullanılmayan bildirimleri teslim öncesi temizleyin.',
           commandId: 'krl.cleanupUnusedVariables',
-          mediaSrc: '/media/dead-code-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif',
           mediaAlt: 'Kullanılmayan kod analizi'
         }
       ],
@@ -2450,28 +2450,28 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           id: 'control-center',
           label: 'Control Center',
           caption: 'Panel KUKA KRL Control Center y diagnóstico del proyecto en Visual Studio Code',
-          src: '/media/kuka_control_center.gif',
+          src: '/media/v1932/free/control-center/control_center_teaser.gif',
           alt: 'KUKA KRL Control Center en Visual Studio Code'
         },
         {
           id: 'backup-diff',
           label: 'Diff de .zip',
           caption: 'Comparación de backups SmartPAD (.zip / KRCDiag) y deltas 6D E6POS sin descomprimir',
-          src: '/media/krc_backup_diff.gif',
+          src: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           alt: 'Comparación de backups KRC en VS Code'
         },
         {
           id: 'io-signals',
           label: 'Señales I/O',
           caption: 'Inspector de señales $IN/$OUT y pistas en línea (Inlay Hints)',
-          src: '/media/krl_io_signals.gif',
+          src: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           alt: 'Inspector de señales I/O en VS Code'
         },
         {
           id: 'autocomplete',
           label: 'LSP y tipos',
           caption: 'Autocompletado de 957 variables KSS y navegación F12 entre .src y .dat',
-          src: '/media/smart_autocomplete.gif',
+          src: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           alt: 'Autocompletado inteligente para KUKA KRL'
         }
       ]
@@ -2490,7 +2490,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Destaca cambios E6POS en .dat separando ajustes de trayectoria de cabeceras.',
           'Decodificador sin conexión para registros binarios .evt (EVTX).'
         ],
-        mediaSrc: '/media/krc_backup_diff.gif',
+        mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
         mediaAlt: 'Comparación de archivos de backup SmartPAD en VS Code',
         mediaCaption: 'Grabado en VS Code: comparación KRC y deltas de puntos'
       },
@@ -2504,7 +2504,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Explica la consecuencia técnica exacta en el controlador.'
         ],
         diffHeading: 'Ejemplos Antes / Después con impacto técnico',
-        mediaSrc: '/media/type-validation-demo.gif',
+        mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
         mediaAlt: 'Diagnóstico estático KRL en VS Code',
         mediaCaption: 'Grabado en VS Code: diagnóstico KRL y correcciones rápidas',
         scenarios: [
@@ -2552,7 +2552,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Consulte hasta 4.096 pines I/O con filtro CFG (KrcIoSignals.xml) y textos SmartPAD UserTexts.kxr / $config.dat.',
           'Credenciales guardadas por controlador en VS Code SecretStorage.'
         ],
-        mediaSrc: '/media/krl_io_signals.gif',
+        mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
         mediaAlt: 'Inspector de señales I/O en VS Code',
         mediaCaption: 'Grabado en VS Code: tabla I/O y comentarios del proyecto'
       }
@@ -2640,7 +2640,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Monte archivos .zip/.ibz en memoria y calcule deltas 6D E6POS sin descomprimir.',
           commandId: 'krl.compareKrcBackup',
-          mediaSrc: '/media/krc_backup_diff.gif',
+          mediaSrc: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           mediaAlt: 'Demo de diff de backups KRC'
         },
         {
@@ -2650,7 +2650,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Detecte Advance Run, falta de BRAKE, UTF-8 BOM y VASS 26 con vista previa Diff.',
           commandId: 'krl.fixAllSafeIssuesInFile',
-          mediaSrc: '/media/type-validation-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif',
           mediaAlt: 'Diagnóstico estático KRL'
         },
         {
@@ -2660,7 +2660,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Inspeccione EtherCAT/PROFINET y exporte señales a TIA Portal, TwinCAT y EPLAN.',
           commandId: 'krl.inspectFieldbusTopology',
-          mediaSrc: '/media/krl_io_signals.gif',
+          mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
           mediaAlt: 'Inspector de señales I/O'
         },
         {
@@ -2670,7 +2670,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Lea $TOOL/$BASE, pares de ejes y 4.096 pines I/O por WCF, KVP o gRPC.',
           commandId: 'krl.live.openDashboard',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
           mediaAlt: 'Panel Control Center'
         },
         {
@@ -2680,7 +2680,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Grafos interactivos IF, SWITCH y LOOP con salto al código y exportación SVG.',
           commandId: 'krl.showFlowchart',
-          mediaSrc: '/media/control_flow_graph.gif',
+          mediaSrc: '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif',
           mediaAlt: 'Diagrama de flujo interactivo'
         },
         {
@@ -2690,7 +2690,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Lectura sin conexión de archivos binarios .evt del controlador en 6 idiomas.',
           commandId: 'krl.openEventLog',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
           mediaAlt: 'Inspector de registros .evt'
         },
         {
@@ -2700,7 +2700,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Free',
           description: 'Autocompletado de 957 variables, F12 entre .src/.dat, formateador y 6 temas.',
           commandId: 'krl.sortDeclarations',
-          mediaSrc: '/media/smart_autocomplete.gif',
+          mediaSrc: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           mediaAlt: 'Autocompletado inteligente KRL'
         },
         {
@@ -2710,7 +2710,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Localice ramas inalcanzables y declaraciones sin uso antes de entregar la celda.',
           commandId: 'krl.cleanupUnusedVariables',
-          mediaSrc: '/media/dead-code-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif',
           mediaAlt: 'Detección de código muerto'
         }
       ],
@@ -2971,28 +2971,28 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           id: 'control-center',
           label: 'Control Center',
           caption: 'KUKA KRL Control Center e diagnostica del progetto in Visual Studio Code',
-          src: '/media/kuka_control_center.gif',
+          src: '/media/v1932/free/control-center/control_center_teaser.gif',
           alt: 'KUKA KRL Control Center in Visual Studio Code'
         },
         {
           id: 'backup-diff',
           label: 'Diff backup .zip',
           caption: 'Confronto archivi SmartPAD (.zip / KRCDiag) e calcolo delta 6D E6POS senza estrazione',
-          src: '/media/krc_backup_diff.gif',
+          src: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           alt: 'Confronto backup KRC in VS Code'
         },
         {
           id: 'io-signals',
           label: 'Segnali I/O',
           caption: 'Ispettore segnali $IN/$OUT e suggerimenti inline (Inlay Hints)',
-          src: '/media/krl_io_signals.gif',
+          src: '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif',
           alt: 'Ispettore segnali I/O KRL'
         },
         {
           id: 'autocomplete',
           label: 'LSP e tipi',
           caption: 'Completamento per 957 variabili di sistema KSS e navigazione F12 tra .src e .dat',
-          src: '/media/smart_autocomplete.gif',
+          src: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           alt: 'Completamento intelligente per KUKA KRL'
         }
       ]
@@ -3011,7 +3011,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Evidenzia le variazioni E6POS nei file .dat distinguendole dalle intestazioni.',
           'Decodifica offline dei log binari di sistema .evt (EVTX).'
         ],
-        mediaSrc: '/media/krc_backup_diff.gif',
+        mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
         mediaAlt: 'Confronto backup SmartPAD in VS Code',
         mediaCaption: 'Registrato in VS Code: diff backup KRC e delta coordinate'
       },
@@ -3025,7 +3025,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Spiega la conseguenza tecnica esatta sul controllore.'
         ],
         diffHeading: 'Esempi Prima / Dopo con impatto tecnico',
-        mediaSrc: '/media/type-validation-demo.gif',
+        mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
         mediaAlt: 'Diagnostica statica KRL in VS Code',
         mediaCaption: 'Registrato in VS Code: diagnostica KRL e correzioni rapide',
         scenarios: [
@@ -3073,7 +3073,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           'Legge fino a 4.096 segnali I/O con filtro CFG (KrcIoSignals.xml) e descrizioni SmartPAD UserTexts.kxr / $config.dat.',
           'Credenziali salvate per host in VS Code SecretStorage.'
         ],
-        mediaSrc: '/media/krl_io_signals.gif',
+        mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
         mediaAlt: 'Ispettore segnali I/O in VS Code',
         mediaCaption: 'Registrato in VS Code: tabella I/O e commenti di progetto'
       }
@@ -3161,7 +3161,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Confronta archivi .zip/.ibz in memoria e calcola delta 6D E6POS senza estrarre.',
           commandId: 'krl.compareKrcBackup',
-          mediaSrc: '/media/krc_backup_diff.gif',
+          mediaSrc: '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif',
           mediaAlt: 'Demo diff backup KRC'
         },
         {
@@ -3171,7 +3171,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Individua Advance Run, BRAKE mancanti, UTF-8 BOM e VASS 26 con anteprima Diff.',
           commandId: 'krl.fixAllSafeIssuesInFile',
-          mediaSrc: '/media/type-validation-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif',
           mediaAlt: 'Diagnostica statica KRL'
         },
         {
@@ -3181,7 +3181,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Leggi topologia EtherCAT/PROFINET ed esporta segnali in TIA Portal, TwinCAT ed EPLAN.',
           commandId: 'krl.inspectFieldbusTopology',
-          mediaSrc: '/media/krl_io_signals.gif',
+          mediaSrc: '/media/v1932/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif',
           mediaAlt: 'Ispettore segnali I/O'
         },
         {
@@ -3191,7 +3191,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Leggi $TOOL/$BASE, coppie assi e 4.096 I/O via WCF, KVP o gRPC.',
           commandId: 'krl.live.openDashboard',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/kuka-live-bridge/live_telemetry.gif',
           mediaAlt: 'Pannello Control Center'
         },
         {
@@ -3201,7 +3201,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Grafi IF, SWITCH e LOOP con salto al codice ed esportazione SVG.',
           commandId: 'krl.showFlowchart',
-          mediaSrc: '/media/control_flow_graph.gif',
+          mediaSrc: '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif',
           mediaAlt: 'Diagramma di flusso KRL'
         },
         {
@@ -3211,7 +3211,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Ispezione offline dei log eventi .evt del controllore in 6 lingue.',
           commandId: 'krl.openEventLog',
-          mediaSrc: '/media/kuka_control_center.gif',
+          mediaSrc: '/media/v1932/pro/event-log-inspector/event_log_timeline.gif',
           mediaAlt: 'Lettore log .evt'
         },
         {
@@ -3221,7 +3221,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Free',
           description: 'Completamento di 957 variabili, F12 tra .src/.dat, formattazione e 6 temi.',
           commandId: 'krl.sortDeclarations',
-          mediaSrc: '/media/smart_autocomplete.gif',
+          mediaSrc: '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif',
           mediaAlt: 'Completamento intelligente KRL'
         },
         {
@@ -3231,7 +3231,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           tier: 'Pro',
           description: 'Individua rami irraggiungibili e dichiarazioni inutilizzate prima della consegna.',
           commandId: 'krl.cleanupUnusedVariables',
-          mediaSrc: '/media/dead-code-demo.gif',
+          mediaSrc: '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif',
           mediaAlt: 'Analisi codice morto'
         }
       ],

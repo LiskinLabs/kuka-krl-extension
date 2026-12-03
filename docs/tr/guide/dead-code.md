@@ -4,7 +4,7 @@
 
 Kod tabanınızın otomotiv üreticilerinin (VASS, BMW, Stellantis) yüksek standartlarını karşıladığından emin olun. Endüstriyel standartlar, sıfır kullanılmayan değişken içeren temiz ve optimize edilmiş kod tabanları gerektirir.
 
-![Kullanılmayan Kod Analizi Gösterimi](/media/kuka_commands.gif)
+![Kullanılmayan Kod Analizi Gösterimi](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ## Nasıl Çalışır
 

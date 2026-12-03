@@ -4,7 +4,7 @@
 
 Сравнение локального проекта с ZIP-архивами бэкапов SmartPAD (KRC4 / KRC5).
 
-![KRC Backup Diff Demo](/media/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ## Возможности
 

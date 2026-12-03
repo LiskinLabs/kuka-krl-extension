@@ -22,7 +22,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.9.33-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.9.33" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ líneas" /></a>
-  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(69%20Free%20%7C%2068%20Pro)-0EA5E9?style=flat-square" alt="136 comandos" /></a>
+  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 comandos" /></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 > **Prueba Pro de 14 días sin tarjeta:** pulsa `Ctrl+Shift+P` en VS Code y ejecuta **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) o compara planes con **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/kuka_control_center.gif" width="780" alt="Centro de Control y Telemetría en Vivo KRL Engineering Toolkit" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="Centro de Control y Telemetría en Vivo KRL Engineering Toolkit" />
 </p>
 
 ---
@@ -49,7 +49,7 @@
 | **Falta `BRAKE` antes de `RESUME`** | Llamar a `RESUME` sin `BRAKE` provoca una parada de lectura anticipada (el robot completa el segmento activo en vez de frenar al instante) y dispara `KSS 1584` si falla la pila / `$ADVANCE=0` | El analizador detecta la ausencia de `BRAKE` (o `INTERRUPT WITH BRAKE`) y `Ctrl+.` lo inserta con vista previa Diff |
 | **Parada de Advance Run (`$OUT` / `WAIT`)** | Escribir `$OUT` en movimientos `C_DIS` / spline genera un Vorlaufstopp | Señala las líneas conflictivas y sugiere `TRIGGER WHEN DISTANCE=0 DELAY=0 DO $OUT[...] = TRUE` |
 | **Deriva de puntos en SmartPAD** | Retoques de `E6POS` entre turnos sin control de diferencias | Monta `.zip` / `.ibz` / `KRCDiag` en memoria (`< 80 ms`) y calcula deltas 6D (`ΔX, ΔY, ΔZ, A, B, C`) en Diff |
-| **Desincronización `;FOLD` / `.dat` / KSS** | `;Params` obsoletos, `PDAT.VEL` en KSS 9.x o movimiento en `DRYRUN ... ENDDRYRUN` | Valida `14` perfiles KSS (`5.4–9.3`), `SVEL_CP2`/`PDAT`/`LDAT`, `;FOLD` y prohíbe movimientos dentro de `DRYRUN` |
+| **Desincronización `;FOLD` / `.dat` / KSS** | `;Params` obsoletos, `PDAT.VEL` en KSS 9.x o movimiento en `DRYRUN ... ENDDRYRUN` | Valida `15` perfiles KSS (`5.4–9.3`), `SVEL_CP2`/`PDAT`/`LDAT`, `;FOLD` y prohíbe movimientos dentro de `DRYRUN` |
 | **UTF-8 BOM y codificación** | El BOM `\xEF\xBB\xBF` falla en `iiQKA.OS2`; una codificación incorrecta rompe comentarios | Conserva UTF-8 sin BOM (`iiQKA.OS2`), `CP1251`, `Windows-1252` y `UTF-16LE` sin pérdida de datos |
 | **Revisión `.wvs` e I/O sin WorkVisual** | Abrir suites pesadas en Windows solo para ver buses o señales | Abre `.wvs` / `.vcmx` en Windows, macOS y Linux o conecta por puertos oficiales (`49002`, `443`, `4840`, `7000`) |
 
@@ -58,7 +58,7 @@
 ## Base verificada y seguridad
 
 - **Auditado en 108 backups reales**: `4,136,829` líneas de código KRL analizadas en `25.4 s`.
-- **Referencia KSS integrada**: `957` variables de sistema (`127` guardas de solo lectura y gating por versión), `116+` funciones KRL / EKI 6.x / RSI 6.x, `111` estructuras, `112` enums, `183` perfiles de robot y `136` comandos (`69` Free + `67` Pro).
+- **Referencia KSS integrada**: `957` variables de sistema (`127` guardas de solo lectura y gating por versión), `116+` funciones KRL / EKI 6.x / RSI 6.x, `111` estructuras, `112` enums, `183` perfiles de robot y `137` comandos (`70` Free + `67` Pro).
 - **Validado en controlador**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` y `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Seguridad y Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), procesamiento `100%` local en RAM, cero subidas de código y activación offline Ed25519 `.lic`.
 
@@ -67,7 +67,7 @@
 ## Módulos principales
 
 1. **Puente Live e I/O de bus `[PRO]`**: Transporte Node.js nativo para `WCF` (`49002`), `iiQKA.OS2` gRPC (`443`), sonda `OPC UA` (`4840`) y `KUKAVARPROXY` (`7000`) sin WorkVisual ni DLLs externas; autodescubrimiento, Cross-Subnet Scout, credenciales en `SecretStorage` (`krl.live.changeCredentials`), I/O de 4096 pines con filtro `CFG` (`KrcIoSignals.xml`), `UserTexts.kxr`, tendencias SVG Watch, pestaña Health (7 comprobaciones) y Compile Gate.
-2. **Auditoría estática, reparación segura y VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` con rollback AST, migración `KSS 5.4–9.3` (`14` perfiles), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), singularidad de muñeca (`|A5| <= 5°`), `SPS.SUB`, linter **Volkswagen VASS 26 / `VW_USER 101..501`** y limpieza de variables no usadas (`krl.cleanupUnusedVariables`).
+2. **Auditoría estática, reparación segura y VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` con rollback AST, migración `KSS 5.4–9.3` (`15` perfiles), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), singularidad de muñeca (`|A5| <= 5°`), `SPS.SUB`, linter **Volkswagen VASS 26 / `VW_USER 101..501`** y limpieza de variables no usadas (`krl.cleanupUnusedVariables`).
 3. **Diff sin descomprimir, `.wvs` y `.vcmx` `[PRO]`**: Montaje en RAM de `.zip`/`.ibz`/`KRCDiag`, deltas 6D, decodificador EVTX `.evt`/`krc.log`, exportación `.wvs` a **TIA Portal**, **TwinCAT 3** y **EPLAN** (`krl.inspectFieldbusTopology`), validación `.vcmx` (`VCMX001–VCMX004`) e informes **ISO 10218-1/-2**.
 4. **Diagramas SVG, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM y MCP `[PRO]`**: Grafo interactivo (`krl.showFlowchart`), generación y validación clásica e `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`), importador CNC G-Code / SVG y puente local MCP (`127.0.0.1`).
 5. **Servidor de lenguaje KRL `[FREE CORE]`**: Navegación `F12` (`.src` <-> `.dat`), referencias, renombrado aislado al módulo, `957` variables, formateo que respeta `;%{PE}` y 6 temas (`69` comandos gratuitos).

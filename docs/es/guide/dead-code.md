@@ -4,7 +4,7 @@
 
 Ensure your code meets the high standards of automotive manufacturers (VASS, BMW, Stellantis). Industrial standards require clean, optimized codebases with zero unused variables.
 
-![Dead Code Analysis Demo](/media/kuka_commands.gif)
+![Dead Code Analysis Demo](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ## How It Works
 

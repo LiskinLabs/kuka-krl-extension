@@ -10,7 +10,7 @@
 ### 16. Панель управления KUKA Control Center (`krl.openControlCenter`)
 Нативный Fluent UI дашборд для быстрого вызова всех Pro-инструментов, статического анализа проекта, генерации траекторий и связи со службой поддержки.
 
-![KUKA Control Center Demo](/media/kuka_control_center.gif)
+![KUKA Control Center Demo](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ---
 
@@ -22,7 +22,7 @@
 ### 18. KRC Fleet Backups & 6-Осевой расчет дельты точек (`krl.compareKrcBackup`)
 Прямое сравнение ZIP-бэкапов KRC4/KRC5 без предварительной распаковки. Автоматический расчёт пространственных дельт координат (ΔX, ΔY, ΔZ, ΔA, ΔB, ΔC) точек `E6POS` и выявление опасных смещений операторов, превышающих допуски безопасности.
 
-![KRC Backup Diff Demo](/media/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ---
 
@@ -44,8 +44,8 @@
 ### 22. Интерактивный просмотрщик блок-схем и Control Flow Graph (`krl.showFlowchart`)
 Превращает логику `.src` в наглядные векторные блок-схемы Mermaid SVG в реальном времени. Двунаправленная навигация (клик по блоку схемы переносит курсор на строку кода) и экспорт векторных SVG-диаграмм для проектной документации.
 
-![Control Flow Graph Demo](/media/control_flow_graph.gif)
-![Cell Flowchart SVG](/media/cell_flowchart.svg)
+![Control Flow Graph Demo](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
+![Cell Flowchart SVG](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
 
 ---
 

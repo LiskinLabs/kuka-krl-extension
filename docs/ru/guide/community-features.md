@@ -11,10 +11,10 @@
 Полный парсинг синтаксиса `.src`, `.dat`, `.sub`. Подсветка ключевых слов, типов данных (`INT`, `REAL`, `BOOL`, `E6POS`), системных переменных KSS 8.7 и FOLD-метаданных WorkVisual.
 
 #### До установки (стандартный монотонный текст):
-![Syntax Highlighting До](/media/syntax_before.png)
+![Syntax Highlighting До](/media/v1932/free/syntax-and-lsp/lsp_syntax_error_before.png)
 
 #### После установки (Контрастная инженерная подсветка):
-![Syntax Highlighting После](/media/syntax_after.png)
+![Syntax Highlighting После](/media/v1932/free/syntax-and-lsp/lsp_autocomplete.png)
 
 ---
 
@@ -29,17 +29,17 @@
 
 *Переключение:* `Ctrl + K` `Ctrl + T`
 
-![Theme 1](/media/kuka_theme_1.png)
-![Theme 2](/media/kuka_theme_2.png)
-![Theme 3](/media/kuka_theme_3.png)
-![Theme 4](/media/kuka_theme_4.png)
+![Theme 1](/media/v1932/free/control-center/control_center_overview.png)
+![Theme 2](/media/v1932/free/file-icons-and-scaffold/file_icons_explorer.png)
+![Theme 3](/media/v1932/free/fleet-and-robot-catalog/fleet_explorer.png)
+![Theme 4](/media/v1932/free/syntax-and-lsp/lsp_hover_info.png)
 
 ---
 
 ### 3. Умное автодополнение (Smart Autocomplete & 957+ KSS Variables)
 Мгновенное выпадающее меню при вводе `$` с подсказками по 957+ системным переменным (`$POS_ACT`, `$VEL.CP`, `$BASE`, `$TOOL`, `$IN`, `$OUT`, `$TORQMON`).
 
-![Smart Autocomplete Demo](/media/smart_autocomplete.gif)
+![Smart Autocomplete Demo](/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif)
 
 ---
 
@@ -51,56 +51,56 @@
 ### 5. Inlay Hints для сигналов (`$IN` / `$OUT` / `$ANIN` / `$ANOUT`)
 Виртуальные полупрозрачные подсказки имен сигналов прямо в коде (например, `$IN[1]` `: diPartReady`).
 
-![Inlay Hints Demo](/media/inlay_hints.gif)
+![Inlay Hints Demo](/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif)
 
 ---
 
 ### 6. Всплывающая информация (Hover Info & Read/Write Status)
 При наведении курсора на системную переменную отображается описание из руководств KSS 8.7, тип данных и права доступа (**Read-Only / Read-Write**).
 
-![Hover Info Demo](/media/hover_info.gif)
+![Hover Info Demo](/media/v1932/free/syntax-and-lsp/lsp_hover_info.png)
 
 ---
 
 ### 7. Кросс-файловая навигация (.src ↔ .dat Go-to-Definition)
 Быстрый переход по `F12` / `Ctrl+Click` от использования точки/переменной в файле алгоритма `.src` к ее объявлению в `.dat`.
 
-![Go-to-Definition Demo](/media/goto_definition.gif)
+![Go-to-Definition Demo](/media/v1932/free/smart-symbol-selection/smart_symbol_selection.gif)
 
 ---
 
 ### 8. Поиск всех ссылок (Find All References — `Shift+Alt+F12`)
 Показывает все места использования функции, точки или сигналов во всем проекте.
 
-![Find All References Demo](/media/find_all_references.gif)
+![Find All References Demo](/media/v1932/free/syntax-and-lsp/lsp_find_references.png)
 
 ---
 
 ### 9. Глобальный форматировщик KRL (Code Formatter)
 Автоматическое выравнивание знаков `=` и вложенности блоков `IF/FOR/WHILE` по нажатию `Shift + Alt + F`.
 
-![Code Formatter Demo](/media/code_formatter.gif)
+![Code Formatter Demo](/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif)
 
 ---
 
 ### 10. Быстрое сворачивание / разворачивание FOLD (Quick Fold Toolbar)
 Иконки [Fold All] (`krl.foldAll`) и [Unfold All] (`krl.unfoldAll`) в тулбаре для сжатия и разворачивания всех блоков FOLD.
 
-![Quick Fold Toolbar Demo](/media/quick_fold_toolbar.gif)
+![Quick Fold Toolbar Demo](/media/v1932/free/fold-tools/fold_tools_demo.gif)
 
 ---
 
 ### 11. Полное дерево команд KUKA COMMANDS
 Удобная боковая панель с категоризированным деревом всех команд расширения.
 
-![KUKA COMMANDS Demo](/media/kuka_commands.gif)
+![KUKA COMMANDS Demo](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ---
 
 ### 12. Панель сигналов KRL I/O Signals
 Панель сигналов входов/выходов с быстрой фильтрацией и поиском.
 
-![KRL I/O Signals Demo](/media/krl_io_signals.gif)
+![KRL I/O Signals Demo](/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif)
 
 ---
 
@@ -112,14 +112,14 @@
 ### 14. Очиститель Git-метаданных WorkVisual (Git Metadata Cleaner)
 Срезает заголовки `&ACCESS`, `&REL`, `&PARAM` для создания чистых коммитов в Git.
 
-![Git Metadata Cleaner Demo](/media/git_metadata_cleaner.gif)
+![Git Metadata Cleaner Demo](/media/v1932/free/git-metadata-cleaner/git_metadata_cleaner.gif)
 
 ---
 
 ### 15. Сортировка объявлений (Sort Declarations)
 Сортировка типов переменных (`INT`, `REAL`, `BOOL`, `E6POS`) в `.dat` файлах.
 
-![Sort Declarations Demo](/media/sort_declarations.gif)
+![Sort Declarations Demo](/media/v1932/free/sort-declarations/sort_declarations.gif)
 
 ---
 

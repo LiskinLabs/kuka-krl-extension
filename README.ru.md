@@ -22,7 +22,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.9.33-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.9.33" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Проверено 4.13M+ строк" /></a>
-  <a href="https://liskinlabs.com/ru/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(69%20Free%20%7C%2068%20Pro)-0EA5E9?style=flat-square" alt="136 команд" /></a>
+  <a href="https://liskinlabs.com/ru/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 команд" /></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 > **14-дневный триал Pro без привязки карты:** нажмите `Ctrl+Shift+P` в VS Code и выполните **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) или откройте сравнение тарифов через **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/kuka_control_center.gif" width="780" alt="Панель управления KRL Engineering Toolkit и живая телеметрия контроллера" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="Панель управления KRL Engineering Toolkit и живая телеметрия контроллера" />
 </p>
 
 ---
@@ -49,7 +49,7 @@
 | **Пропуск `BRAKE` перед `RESUME`** | `RESUME` в прерывании без `BRAKE` вызывает останов предпросмотра (робот доезжает активный сегмент вместо немедленного торможения) и приводит к `KSS 1584` при несовпадении стека / `$ADVANCE=0` | Анализатор выявляет отсутствие `BRAKE` (или `INTERRUPT WITH BRAKE`), а `Ctrl+.` вставляет `BRAKE` с предпросмотром Diff |
 | **Срыв Advance Run (`$OUT` / `WAIT`)** | Прямая запись `$OUT` внутри сглаживания `C_DIS` или сплайна вызывает Vorlaufstopp | Подсвечивает строки срыва предпросмотра и предлагает `TRIGGER WHEN DISTANCE=0 DELAY=0 DO $OUT[...] = TRUE` |
 | **Смещение точек после смены** | Операторы правят `E6POS` на SmartPAD без фиксации отличий | Монтирует `.zip` / `.ibz` / `KRCDiag` в памяти (`< 80 мс`) и считает 6D-дельты (`ΔX, ΔY, ΔZ, A, B, C`) в стандартном Diff |
-| **Рассинхрон `;FOLD`, `.dat` и версий** | Ручные правки меняют `;Params`, оставляют `PDAT.VEL` на KSS 9.x или ставят движение внутри `DRYRUN ... ENDDRYRUN` | Синхронизирует `;FOLD`, `.dat`, `SVEL_CP2` / `PDAT` / `LDAT` (`14` профилей `KSS 5.4–9.3`) и запрещает движение внутри `DRYRUN` |
+| **Рассинхрон `;FOLD`, `.dat` и версий** | Ручные правки меняют `;Params`, оставляют `PDAT.VEL` на KSS 9.x или ставят движение внутри `DRYRUN ... ENDDRYRUN` | Синхронизирует `;FOLD`, `.dat`, `SVEL_CP2` / `PDAT` / `LDAT` (`15` профилей `KSS 5.4–9.3`) и запрещает движение внутри `DRYRUN` |
 | **UTF-8 BOM и кодировки файлов** | Невидимый BOM `\xEF\xBB\xBF` отклоняется `iiQKA.OS2`, а неверная кодировка ломает кириллицу / умлауты | Корректно работает с UTF-8 без BOM (`iiQKA.OS2`), `CP1251`, `Windows-1252` и `UTF-16LE` с обратной записью в `.dat` |
 | **Разбор `.wvs` и I/O без тяжёлых IDE** | Нужен WorkVisual под Windows только для просмотра топологии шины или сигналов | Читает `.wvs` / `.vcmx` на Windows, macOS и Linux и работает по официальным портам KUKA (`49002`, `443`, `4840`, `7000`) |
 
@@ -58,7 +58,7 @@
 ## Проверенная база и безопасность
 
 - **Проверено на 108 реальных бэкапах KUKA**: проанализировано `4,136,829` строк рабочего кода за `25.4 с`.
-- **Справочник KSS**: `957` системных переменных (`127` точных правил защиты от записи и ограничения по версиям), `116+` функций KRL / EKI 6.x / RSI 6.x, `111` структур, `112` перечислений, `183` профиля роботов KUKA и `136` команд (`69` Free + `67` Pro).
+- **Справочник KSS**: `957` системных переменных (`127` точных правил защиты от записи и ограничения по версиям), `116+` функций KRL / EKI 6.x / RSI 6.x, `111` структур, `112` перечислений, `183` профиля роботов KUKA и `137` команд (`70` Free + `67` Pro).
 - **Проверка на контроллерах**: протестировано на `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` и `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Безопасность и Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` локальная обработка в RAM, без выгрузки кода в облако, офлайн-лицензии Ed25519 `.lic`.
 
@@ -73,16 +73,16 @@
 - **4096 пинов I/O, фильтр `CFG` (`KrcIoSignals.xml`) и `UserTexts.kxr`**: загрузка `$config.dat`, `$machine.dat`, меток PROFINET/iiQWorks и описаний SmartPAD `UserTexts.kxr`; банки по 128 пинов, переход к `$IN[n]`, Watch SVG-тренды, журнал сообщений SmartPAD (`krl.live.openMessages`), вкладка Health (7 проверок) и Compile Gate с автоповтором.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/krl_io_signals.gif" width="760" alt="Инспектор сигналов ввода-вывода и встроенные подсказки" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Инспектор сигналов ввода-вывода и встроенные подсказки" />
 </p>
 
 ### 2. Статический аудит, безопасный авторемонт и миграция `[PRO]`
 - **Детерминированный Diff-ремонт (`krl.fixAllSafeIssuesInFile`)**: исправляет пропуск `BRAKE` перед `RESUME`, BOM/не-ASCII, `$LOAD` без `BAS(#TOOL)`, рассинхрон `;FOLD`/`;ENDFOLD`, `FOR STEP 0`, дубли сглаживания (`C_DIS`, `C_PTP`) и ;Params через VS Code Diff с откатом по AST и очисткой неиспользуемых переменных (`krl.cleanupUnusedVariables`).
 - **Соответствие правилам KRL и `iiQKA.OS2`**: матрица аппроксимаций `KSS 5.4–8.7` / `iiQKA.OS2 9.0–9.3` (`C_APX`, `C_SPL`), `TRIGGER WHEN DISTANCE/PATH`, `SPLINE ... ENDSPLINE`, лимиты прерываний (`32/16` vs `64/32`), запрет движений в `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), сингулярность запястья (`|A5| <= 5°`), полная диагностика `SPS.SUB` и проверка зоны досягаемости `183` роботов.
-- **Двунаправленная миграция `KSS 5.4–9.3` (`krl.convertToIiqkaFold`)**: `14` профилей KSS (`PDAT`/`LDAT` без `VEL`, `SVEL_CP2`/`SACC_CP2`, `MotionParamSets.dat`), сохранение VKRC VASS-фолдов и линтер **Volkswagen VASS 26 / VKRC** (`Folge`, `UP`, `MakroSps`, `VW_USER 101..501`).
+- **Двунаправленная миграция `KSS 5.4–9.3` (`krl.convertToIiqkaFold`)**: `15` профилей KSS (`PDAT`/`LDAT` без `VEL`, `SVEL_CP2`/`SACC_CP2`, `MotionParamSets.dat`), сохранение VKRC VASS-фолдов и линтер **Volkswagen VASS 26 / VKRC** (`Folge`, `UP`, `MakroSps`, `VW_USER 101..501`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/type-validation-demo.gif" width="760" alt="Статическая проверка безопасности и типов KRL" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif" width="760" alt="Статическая проверка безопасности и типов KRL" />
 </p>
 
 ### 3. Работа с архивами без распаковки, `.wvs` и `.vcmx` `[PRO]`
@@ -91,7 +91,7 @@
 - **Валидатор `.vcmx` и акты ISO**: проверка взаимоблокировок симуляции `VCMX001–VCMX004` (`krl.inspectWorkcellLayout`, `krl.validateWorkcellSimulation`) и формирование печатных **актов приёмки ISO 10218-1/-2** (`krl.generateReport`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/krc_backup_diff.gif" width="760" alt="Сравнение бэкапов SmartPAD и дельта координат" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="Сравнение бэкапов SmartPAD и дельта координат" />
 </p>
 
 ### 4. Блок-схемы, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM G-Code и MCP `[PRO]`
@@ -101,7 +101,7 @@
 - **Локальный MCP-шлюз (`127.0.0.1`)**: чтение диагностики, телеметрии и справочника переменных для Cursor, Claude Code и Windsurf.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/control_flow_graph.gif" width="760" alt="Генератор интерактивных блок-схем KUKA KRL" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif" width="760" alt="Генератор интерактивных блок-схем KUKA KRL" />
 </p>
 
 ### 5. Языковой сервер KRL — бесплатно для обучения и некоммерческих задач `[FREE CORE]`
@@ -110,7 +110,7 @@
 - Сворачивание `;FOLD`, точное сохранение `;%{PE}` при форматировании, декодирование `CP1251`/`Windows-1252`, сортировка деклараций, баланс блоков и 6 цеховых цветовых тем.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/smart_autocomplete.gif" width="760" alt="Умное автодополнение KRL и документация системных переменных" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif" width="760" alt="Умное автодополнение KRL и документация системных переменных" />
 </p>
 
 > **Честная граница:** KRL Engineering Toolkit дополняет, но **не заменяет** KUKA WorkVisual или iiQWorks.Sim при настройке полевых шин, SafeOperation и финальной заливке проекта на контроллер. Продукт **не является сертифицированным ПО безопасности (Non-SIL / Non-PL)**.

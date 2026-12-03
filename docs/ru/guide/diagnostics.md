@@ -13,7 +13,7 @@
 ## 3. Блокировщик скрытых ошибок (Кириллица)
 Компилятор KRC падает без указания причины, если в исполняемом коде присутствуют невидимые символы кириллицы. Наш инспектор подсвечивает их в реальном времени.
 
-![KUKA Control Center Demo](/media/kuka_control_center.gif)
+![KUKA Control Center Demo](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ---
 

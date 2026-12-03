@@ -22,7 +22,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.9.33-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.9.33" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ Satır" /></a>
-  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(69%20Free%20%7C%2068%20Pro)-0EA5E9?style=flat-square" alt="136 Komut" /></a>
+  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 Komut" /></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 > **Kart gerektirmeyen 14 günlük Pro deneme:** VS Code'da `Ctrl+Shift+P` tuşlarına basın ve **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) komutunu çalıştırın veya **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`) ile planları görüntüleyin.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/kuka_control_center.gif" width="780" alt="KRL Engineering Toolkit Kontrol Merkezi ve Canlı Telemetri" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Kontrol Merkezi ve Canlı Telemetri" />
 </p>
 
 ---
@@ -49,7 +49,7 @@
 | **`RESUME` öncesi eksik `BRAKE`** | Kesme içinde `BRAKE` olmadan `RESUME` ön okuma duruşunu tetikler (robot anında frenlemek yerine aktif segmenti tamamlar) ve yığın / `$ADVANCE=0` uyumsuzluğunda `KSS 1584` oluşturur | Statik analiz eksik `BRAKE` (veya `INTERRUPT WITH BRAKE`) durumunu yakalar ve `Ctrl+.` ile Diff önizlemeli `BRAKE` ekler |
 | **Advance Run Duruşları (`$OUT` / `WAIT`)** | `C_DIS` / spline geçişlerinde doğrudan `$OUT` yazımı Vorlaufstopp yaratır | Ön okumayı kesen satırları işaretler ve `TRIGGER WHEN DISTANCE=0 DELAY=0 DO $OUT[...] = TRUE` önerir |
 | **SmartPAD Vardiya Nokta Sapması** | `E6POS` noktaları izlenmeden güncellenir | `.zip` / `.ibz` / `KRCDiag` arşivlerini RAM'de (`< 80 ms`) bağlar ve 6D farkları (`ΔX, ΔY, ΔZ, A, B, C`) gösterir |
-| **`;FOLD`, `.dat` ve Sürüm Uyumsuzluğu** | XML `;Params` kayması, KSS 9.x'te `PDAT.VEL` veya `DRYRUN ... ENDDRYRUN` içi hareket | `14` KSS profilini (`5.4–9.3`), `SVEL_CP2`/`PDAT`/`LDAT` kurallarını, `;FOLD` senkronunu ve `DRYRUN` yasağını denetler |
+| **`;FOLD`, `.dat` ve Sürüm Uyumsuzluğu** | XML `;Params` kayması, KSS 9.x'te `PDAT.VEL` veya `DRYRUN ... ENDDRYRUN` içi hareket | `15` KSS profilini (`5.4–9.3`), `SVEL_CP2`/`PDAT`/`LDAT` kurallarını, `;FOLD` senkronunu ve `DRYRUN` yasağını denetler |
 | **UTF-8 BOM ve Kodlama Hataları** | Gizli BOM `\xEF\xBB\xBF` `iiQKA.OS2` tarafından reddedilir; yanlış kodlama metinleri bozar | BOM olmadan UTF-8 (`iiQKA.OS2`), `CP1251`, `Windows-1252` ve `UTF-16LE` kodlamalarını kayıpsız işler |
 | **`.wvs` ve I/O İncelemesi** | Sadece I/O veya veri yolu topolojisi için ağır yazılımlar açmak | Windows, macOS, Linux'ta `.wvs`/`.vcmx` açar veya resmi portlardan (`49002`, `443`, `4840`, `7000`) bağlanır |
 
@@ -58,7 +58,7 @@
 ## Doğrulanmış Temel ve Güvenlik
 
 - **108 gerçek fabrika KUKA yedeğiyle test edildi**: `4,136,829` satır KRL kodu `25.4 sn` içinde tarandı.
-- **KSS bilgi tabanı**: `957` sistem değişkeni (`127` kılavuza uygun salt-okunur kural + sürüm kapısı), `116+` KRL / EKI 6.x / RSI 6.x fonksiyonu, `111` yapı, `112` enum, `183` robot profili ve `136` komut (`69` Free + `67` Pro).
+- **KSS bilgi tabanı**: `957` sistem değişkeni (`127` kılavuza uygun salt-okunur kural + sürüm kapısı), `116+` KRL / EKI 6.x / RSI 6.x fonksiyonu, `111` yapı, `112` enum, `183` robot profili ve `137` komut (`70` Free + `67` Pro).
 - **Kontrolör testleri**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` ve `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Güvenlik ve Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `%100` yerel RAM işleme, buluta kod aktarımı yok, çevrimdışı Ed25519 `.lic`.
 
@@ -67,7 +67,7 @@
 ## Temel Mühendislik Modülleri
 
 1. **Canlı Kontrolör Köprüsü ve I/O `[PRO]`**: WorkVisual veya üçüncü taraf DLL olmadan `WCF` (`49002`), `iiQKA.OS2` gRPC (`443`), `OPC UA` probe (`4840`) ve `KUKAVARPROXY` (`7000`); sıfır yapılandırmalı keşif, Cross-Subnet Scout, `SecretStorage` kimlik bilgileri (`krl.live.changeCredentials`), `CFG` filtreli 4096-pin I/O (`KrcIoSignals.xml`), `UserTexts.kxr`, Watch SVG, 7-noktalı Health sekmesi ve Compile Gate.
-2. **Statik Güvenlik, Güvenli Onarım ve VASS 26 / VKRC `[PRO]`**: AST geri alma korumalı `krl.fixAllSafeIssuesInFile`, `KSS 5.4–9.3` (`14` profil) geçişi, `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), IK tekillik kontrolü (`|A5| <= 5°`), `SPS.SUB`, **Volkswagen VASS 26 / `VW_USER 101..501`** ve kullanılmayan değişken temizliği (`krl.cleanupUnusedVariables`).
+2. **Statik Güvenlik, Güvenli Onarım ve VASS 26 / VKRC `[PRO]`**: AST geri alma korumalı `krl.fixAllSafeIssuesInFile`, `KSS 5.4–9.3` (`15` profil) geçişi, `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), IK tekillik kontrolü (`|A5| <= 5°`), `SPS.SUB`, **Volkswagen VASS 26 / `VW_USER 101..501`** ve kullanılmayan değişken temizliği (`krl.cleanupUnusedVariables`).
 3. **Arşiv Diff, `.wvs` ve `.vcmx` `[PRO]`**: `.zip`/`.ibz`/`KRCDiag` bellek içi açma, 6D nokta deltaları, `.evt` (EVTX) / `krc.log` çözücü, **TIA Portal**, **TwinCAT 3** ve **EPLAN**'a `.wvs` dışa aktarımı (`krl.inspectFieldbusTopology`), `.vcmx` doğrulama (`VCMX001–VCMX004`) ve **ISO 10218-1/-2** kabul raporları.
 4. **Akış Şemaları, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM ve MCP `[PRO]`**: Tıklanabilir SVG akış şeması (`krl.showFlowchart`), klasik ve `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`) kod üretimi, CNC G-Code / SVG içe aktarma ve yerel MCP (`127.0.0.1`).
 5. **KRL Dil Sunucusu `[FREE CORE]`**: `F12` gezinme (`.src` <-> `.dat`), referans bulma, modül-izole yeniden adlandırma, `957` sistem değişkeni, `;%{PE}` koruyan biçimlendirme ve 6 tema (`69` ücretsiz komut).

@@ -4,7 +4,7 @@
 
 Belirli bir G/Ç sinyal kanalının ne anlama geldiğini hatırlamak için `.src` ve `.dat` dosyaları arasında sürekli sekme değiştirmeye son.
 
-![Inlay Hints Demo](/media/inlay_hints.gif)
+![Inlay Hints Demo](/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif)
 
 ## Nasıl Çalışır
 

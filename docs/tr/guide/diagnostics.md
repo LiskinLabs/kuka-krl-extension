@@ -16,7 +16,7 @@ Geçerli yordamda aktif `$TOOL` veya `$BASE` değerleri başlatılmadan önce ha
 
 Yürütülebilir satırların içindeki Kiril veya görünmeyen ASCII dışı karakterler KRC denetleyicilerinde sessiz derleme çökmelerine neden olur. Pro güvenlik denetimi bunları anında işaretler.
 
-![Endüstriyel Teşhisler](/media/kuka_control_center.gif)
+![Endüstriyel Teşhisler](/media/v1932/free/control-center/control_center_teaser.gif)
 
 ---
 

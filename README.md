@@ -22,7 +22,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.9.33-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.9.33" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Fleet Audited 4.13M+ LoC" /></a>
-  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(69%20Free%20%7C%2068%20Pro)-0EA5E9?style=flat-square" alt="137 Commands" /></a>
+  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 Commands" /></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 > **14-day Pro trial with no card required:** press `Ctrl+Shift+P` in VS Code and run **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`), or compare plans with **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/kuka_control_center.gif" width="780" alt="KRL Engineering Toolkit Control Center and Live Controller Telemetry" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Control Center and Live Controller Telemetry" />
 </p>
 
 ---
@@ -49,7 +49,7 @@
 | **Missing `BRAKE` before `RESUME`** | `RESUME` in an interrupt without preceding `BRAKE` triggers an advance-run stop so the robot completes the active segment instead of braking immediately, and fails with `KSS 1584` on stack / `$ADVANCE=0` mismatch | Static analyzer flags missing `BRAKE` (or `INTERRUPT WITH BRAKE`), and `Ctrl+.` inserts `BRAKE` cleanly with Diff preview |
 | **Advance Run Stops (`$OUT` / `WAIT`)** | Direct `$OUT` writes inside `C_DIS` / spline blending trigger a Vorlaufstopp | Detects advance-breaking statements and suggests `TRIGGER WHEN DISTANCE=0 DELAY=0 DO $OUT[...] = TRUE` |
 | **SmartPAD Shift Point Drift** | Taught `E6POS` tweaks overwritten across shifts without change tracking | Mounts `.zip` / `.ibz` / `KRCDiag` archives in memory (`< 80 ms`) and computes 6D deltas (`ΔX, ΔY, ΔZ, A, B, C`) in standard Diff |
-| **`;FOLD` / `.dat` / Version Mismatches** | Manual edits desync XML `;Params`, leave `PDAT.VEL` in KSS 9.x, or place motion inside `DRYRUN ... ENDDRYRUN` | Synchronizes `;FOLD`, `.dat`, `SVEL_CP2` / `PDAT` / `LDAT` across `KSS 5.4–9.3` (`14` profiles) and flags motion inside `DRYRUN` |
+| **`;FOLD` / `.dat` / Version Mismatches** | Manual edits desync XML `;Params`, leave `PDAT.VEL` in KSS 9.x, or place motion inside `DRYRUN ... ENDDRYRUN` | Synchronizes `;FOLD`, `.dat`, `SVEL_CP2` / `PDAT` / `LDAT` across `KSS 5.4–9.3` (`15` profiles) and flags motion inside `DRYRUN` |
 | **Encoding & UTF-8 BOM Corruption** | Stray `\xEF\xBB\xBF` breaks `iiQKA.OS2`, or wrong encoding corrupts Cyrillic / German comments | Preserves UTF-8 without BOM (`iiQKA.OS2`), `CP1251`, `Windows-1252`, and `UTF-16LE` with round-trip `.dat` sync |
 | **Offline `.wvs` & I/O Inspection** | Booting heavy vendor suites on Windows just to inspect bus topology or signals | Opens `.wvs` / `.vcmx` on Windows, macOS, and Linux, or connects over official KUKA ports (`49002`, `443`, `4840`, `7000`) |
 
@@ -58,7 +58,7 @@
 ## Measured Scope & Security Baseline
 
 - **Tested on 108 factory KUKA backups**: `4,136,829` lines of production KRL scanned end-to-end in `25.4 s`.
-- **Built-in KSS reference**: `957` system variables (`127` manual-accurate read-only guards + version gating), `116+` KRL / EKI 6.x / RSI 6.x functions, `111` structs, `112` enums, `183` KUKA robot reach/kinematic profiles, and `136` commands (`69` Free + `67` Pro).
+- **Built-in KSS reference**: `957` system variables (`127` manual-accurate read-only guards + version gating), `116+` KRL / EKI 6.x / RSI 6.x functions, `111` structs, `112` enums, `183` KUKA robot reach/kinematic profiles, and `137` commands (`70` Free + `67` Pro).
 - **Controller-tested protocols**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)`, and `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Security & Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` local RAM processing, zero cloud source uploads, offline Ed25519 `.lic` activation.
 
@@ -73,16 +73,16 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **4096-Pin I/O, `KrcIoSignals.xml` `CFG` Filter & `UserTexts.kxr`**: Reads `$config.dat`, `$machine.dat`, PROFINET/iiQWorks module labels, and SmartPAD `UserTexts.kxr` descriptions; supports 128-pin paging, direct `$IN[n]` jump, Watch SVG sparkline trends, Logbook / SmartPAD Messages (`krl.live.openMessages`), 7-check Health tab, and target Compile Gate with retry.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/krl_io_signals.gif" width="760" alt="Real-Time I/O Signal Inspector and Inlay Hints" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Real-Time I/O Signal Inspector and Inlay Hints" />
 </p>
 
 ### 2. Static Safety Diagnostics, Safe Auto-Repair & Migration `[PRO]`
 - **Deterministic Diff Auto-Repair (`krl.fixAllSafeIssuesInFile`)**: Fixes missing `BRAKE` before `RESUME`, BOM / non-ASCII artifacts, uncommitted `$LOAD` / `BAS(#TOOL)`, `;FOLD`/`;ENDFOLD` mismatches, `FOR STEP 0`, duplicate blending modifiers (`C_DIS`, `C_PTP`), and Inline-Form `;Params` drift inside VS Code Diff with AST rollback guard and unused variable cleanup (`krl.cleanupUnusedVariables`).
 - **Documentation-Aligned KRL & `iiQKA.OS2` Parity**: Enforces `KSS 5.4–8.7` / `iiQKA.OS2 9.0–9.3` approximation matrix (`C_APX`, `C_SPL`), `TRIGGER WHEN DISTANCE/PATH`, `SPLINE ... ENDSPLINE`, interrupt limits (`32/16` vs `64/32`), `DRYRUN ... ENDDRYRUN` motion prohibition (`krl-dryrun-motion`), analytical wrist singularity (`|A5| <= 5°`), `SPS.SUB` diagnostics, and reach checks across `183` KUKA robots.
-- **Bidirectional `KSS 5.4–9.3` Migration (`krl.convertToIiqkaFold`)**: `14` KSS profiles covering `PDAT`/`LDAT` rules (`VEL` removal, `SVEL_CP2`/`SACC_CP2`, `MotionParamSets.dat`), VKRC VASS preservation, and **Volkswagen VASS 26 / VKRC** linting (`Folge`, `UP`, `MakroSps`, `VW_USER 101..501`).
+- **Bidirectional `KSS 5.4–9.3` Migration (`krl.convertToIiqkaFold`)**: `15` KSS profiles covering `PDAT`/`LDAT` rules (`VEL` removal, `SVEL_CP2`/`SACC_CP2`, `MotionParamSets.dat`), VKRC VASS preservation, and **Volkswagen VASS 26 / VKRC** linting (`Folge`, `UP`, `MakroSps`, `VW_USER 101..501`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/type-validation-demo.gif" width="760" alt="KRL Static Safety Validation and Type Checking" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif" width="760" alt="KRL Static Safety Validation and Type Checking" />
 </p>
 
 ### 3. Zero-Unpack Archives, `.wvs` Fieldbus Export & `.vcmx` `[PRO]`
@@ -91,7 +91,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **`.vcmx` Validator & ISO Acceptance Protocols**: Checks `VCMX001–VCMX004` simulation deadlocks (`krl.inspectWorkcellLayout`, `krl.validateWorkcellSimulation`) and generates printable **ISO 10218-1/-2 Commissioning Acceptance Reports** (`krl.generateReport`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/krc_backup_diff.gif" width="760" alt="KRC SmartPAD Backup Diff and Point Delta Inspector" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="KRC SmartPAD Backup Diff and Point Delta Inspector" />
 </p>
 
 ### 4. Flowcharts, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM G-Code & MCP `[PRO]`
@@ -101,7 +101,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **Local MCP Bridge (`127.0.0.1`)**: Exposes read-only diagnostics, telemetry, and variable lookups locally to Cursor, Claude Code, and Windsurf.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/control_flow_graph.gif" width="760" alt="KUKA Interactive Control Flow Graph Generator" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif" width="760" alt="KUKA Interactive Control Flow Graph Generator" />
 </p>
 
 ### 5. KRL Language Server — Free for Personal & Academic Use `[FREE CORE]`
@@ -110,7 +110,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - `;FOLD` folding, verbatim `;%{PE}` ILF formatting, `CP1251`/`Windows-1252` decoding, declaration sorter, block balance checks, and 6 shop-floor color themes.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/smart_autocomplete.gif" width="760" alt="Smart KRL Autocomplete and System Variable Documentation" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif" width="760" alt="Smart KRL Autocomplete and System Variable Documentation" />
 </p>
 
 > **Engineering Boundary:** KRL Engineering Toolkit complements — and does not replace — **KUKA WorkVisual** or **iiQWorks.Sim** for fieldbus hardware configuration, SafeOperation setup, and final controller deployment. It is **not safety-certified software (Non-SIL / Non-PL)**.

@@ -1,5 +1,44 @@
 # Changelog
 
+## [1.10.2] - 2026-12-04
+- **Live Deploy diff correctness:** iiQKA `FileHandling/GetFileNames` returns KRC-root-relative paths (`ROBOTER\KRC\R1\...`), not paths relative to the queried directory. They are now canonicalized to `R1/...` before diffing and download. A full backup that matches the controller is no longer shown as `261 Deploy (new)` files with an empty controller pane.
+- **Sync correctness:** the same path bug silently reduced the sync comparison to `sps.sub` only; `Workspace is already in sync` is no longer reported when the controller inventory could not be read completely.
+- **Deploy integrity gate:** deploy aborts when the controller lists files but none can be read, when a listing pattern (`*.src/*.dat/*.sub`) fails and local files of that type exist, or when ≥25% of listed controller files are unreadable. Listed-but-unreadable files are skipped and are never treated as new.
+- **Silent empty inventory guard:** `GetFileNames` returns `[]` (not an error) for a missing or unreadable path on KSS 9.x; an empty controller inventory with a non-empty workspace now aborts deploy instead of producing a mass `Deploy (new)` plan. Covered by `test_v1102_deploy_snapshot_paths.js`.
+
+## [1.10.1] - 2026-12-04
+- **Deploy safety:** cross-project deploy to a controller that lacks the backup's KOP packages is now blocked with an explicit `Info.xml` inventory check (`iiQKA.GripperControl`, etc.).
+- **SPS protection:** `sps.sub` / `TOOL_CHANGER` that depend on `R1/TP/GripperControl` (`Sio_Plc_*`, `Gripper_*_Active`) are detected before upload; `R1/TP` remains protected and is never deployed.
+- **Rollback:** every remote file is snapshotted before upload. Upload/interpreter failures restore the previous files and restart SPS automatically; Compile Gate errors offer a one-click `Rollback deploy`.
+- **UX:** removed codicon prefixes from the post-backup notification buttons (`Open Here`, `Open in New Window`, `Mount ZIP`, `Show in Explorer`).
+- **Diagnostics:** the raw `13 INTERNAL: /R1/SPS not correct` failure now includes the KOP/tech-package cause and rollback status.
+
+## [1.10.0] - 2026-12-03
+- **Documentation-aligned diagnostics (KSS 5.x–9.3 / iiQKA.OS2):**
+  - `krl-micro-apo-dist` now flags only sub-millimetre blending; `APO_DIST = 5/10 mm` is valid (`PB14656` p.458).
+  - `krl-turn-unwind-risk` is limited to inline PTP in `.src/.sub` and downgraded to `Hint` (`PB14656` p.444–447).
+  - CP-CP `C_DIS C_DIS` is preserved and no longer diagnosed; `C_PTP C_PTP` remains an error (`PB14656` p.562–563).
+  - `DEFDAT` without `PUBLIC` is valid; the rule, migration and Fix-All rewrite were removed (`PB14656` p.550, `SS9705` p.14).
+  - `$VEL_PTP` removed; PTP speed is checked through `BAS(#VEL_PTP, 1..100)`, `$VEL.CP` against 2.0 m/s.
+  - BOM is no longer an error and is not removed by Fix-All (`SE149303`, `CS771`).
+  - `$WORKSPACE` is reported as machine protection, not SafeOperation.
+  - `VARSTATE("name")` references protect variables from unused-declaration cleanup (`PB14656` p.672–673).
+  - VASS `firstPointSpeed` and `klinGenau` are opt-in; the VW documentation does not define them as unconditional rules (`PB14658` p.320, `PB19951` p.27).
+- **Reports:** zero-inertia tools are `WARN_INCOMPLETE_DYNAMICS`, superior bundles read `Instance.info` and the sibling `Info.xml` (correct KSS version, serial and instance name), and no fabricated default application is emitted.
+- **Kinematics / robots:** added `KR20R1820-2 E`; unknown `$TRAFONAME` reach is parsed from `R(\d+)`; reach checks are skipped for non-zero BASE frames and `.dat` point tables.
+- **Live/security:** certificate pins moved to VS Code `SecretStorage` with legacy `globalState` migration; `/24` discovery is opt-in; ports 7000/5018 are labelled as third-party/local VRC endpoints.
+- **Quality:** removed the dead `buildProcessSubflows` customer-specific block; unified `kssSystemFiles`; anti-debug is bypassed in Development/Test ExtensionHost; CI uses Node 24.
+
+## [1.9.34] - 2026-12-03
+- **100% Factual Engineering & Acceptance Reports (`superiorReportEngine.ts`, `acceptanceReport.ts`, `acceptanceReportI18n.ts`, `reportGenerator.ts`):**
+  - Removed all fabricated defaults (`ROBOT_01`, `V8.3.x`, `192.168.0.1`, hardcoded `~240 mm / 0.22s` stopping distance, pre-filled `PASSED` punch-list items, hardcoded Farplas/TRB `$OUT[41..80]` collision zones, and hardcoded TRB Mermaid flowchart).
+  - Restricted collision zone detection to non-vendor modules, VKRC, or declared `SIGNAL` names matching collision/interlock semantics with real `WAIT FOR` lookback verification.
+  - Excluded vendor `/TP/BrakeTest/` from false `BrakeTest` pass; separated `$SOFTN_END`/`$SOFTP_END` (`Machine Protection Only`) from `SafeOperation` / `SCTLCRC` / `active_safety_configuration.yml`; marked stopping distance as requiring on-site `EN ISO 10218-1 Annex B` measurement.
+  - Added real backup telemetry extraction & rendering: `Info.xml`, `PNIODriver.xml` / `pndev1.xml` (Profinet I/O bytes, WorkVisual version without trailing dot), `SCTLCRC.XML` (`Safety CRC`), `active_safety_configuration.yml`, `$config.dat` (`XHOME*`, `LOAD_A1..A6_DATA`, `$DEF_ADVANCE`), and `$custom.dat` (`$WORKSPACE[1..8]`).
+  - Filtered `A1..A6`/`E1..E6`/`T1`/`T2` axis/mode identifiers out of Signal Cross-Reference on non-VKRC projects unless declared via `SIGNAL`.
+  - Upgraded UI/UX: fixed dark-on-dark contrast bugs in Acceptance HTML, added sticky quick-jump navigation (`.toc-nav`), one-click copy buttons (`Serial`, `IP`, `Safety CRC`), collapsible modules/I-O sections, tool/base search filter, interactive punch-list status cycling, and clickable TOC + localized KRCDiag section in the Engineer Markdown report.
+- **CI & Dependency Security:** Fixed `minimatch` high-severity vulnerability in `extension/package-lock.json` (`npm audit --omit=dev --audit-level=high` passes with 0 vulnerabilities) and included `docs/public/media/` for VitePress Pages build.
+
 ## [1.9.33] - 2026-12-02
 - KSS capability flags & defaults (`kssVersionProfile.ts`): Added `supportsMsgLib` (`KSS 8.x/9.x`), `supportsTriggerWhenPath` (`KSS 5.5+/8.x/9.x`), `supportsTriggerSubprogramPrio` (`KSS 5.6+/8.x/9.x`), and `buildSwitchDefaultFallbackLines` for KSS-version-safe `SWITCH DEFAULT` handlers (`MsgNotify` single `%1` parameter + `P00(#EXT_PGNO, #PGNO_FAULT, ...)` on KSS 8+/9+, `HALT` on KSS 5.x/7.0).
 - Industrial Safety Linter (`industrialSafetyLinter.ts`):

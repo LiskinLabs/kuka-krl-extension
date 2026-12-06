@@ -30,4 +30,17 @@ Integra telemetría de planta, retroalimentación de par de los 6 ejes, seguimie
 <video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
+## Tutorial v1.10.x: Conexión online, Backup, Deploy y Sincronización bidireccional
+
+Recorrido completo en un controlador virtual **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** directamente desde VS Code:
+
+1. **Conexión online** mediante `KUKA Live Controller Monitor` (`127.0.0.1:5018`) con telemetría en vivo, enclavamientos de seguridad, `SPS.SUB` y mensajes de SmartPAD.
+2. **Online Backup** (`2,824` archivos vía `iiQKA_InstanceBackup_gRPC`) y apertura inmediata del proyecto limpio en VS Code.
+3. **Editar y `Deploy → Robot`**: protegido por Workspace Trust, diálogo de confirmación (`T1, drives OFF`, mapeo `R1/cell.src → KRC:/R1/cell.src`), verificación **SHA-256** y confirmación **SPOC**.
+4. **Editar en el controlador (`iiQKA.UI`)** y usar **`Sync ← Robot`** para revisar los cambios en VS Code mediante una vista Diff interactiva con **Accept / Reject**.
+
+<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+---
+
 > [Ver en la Referencia Completa de Comandos →](/es/guide/command-reference#suite-pro-kuka-live-bridge)

@@ -39,4 +39,17 @@ Er bringt Hallen-Telemetrie, 6-Achs-Drehmomentanzeigen, kartesische TCP-Verfolgu
 <video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
+## v1.10.x Tutorial: Online-Verbindung, Backup, Deploy & Zwei-Wege-Sync
+
+Durchgehendes Praxisbeispiel auf einem virtuellen **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** direkt aus VS Code:
+
+1. **Online verbinden** über den `KUKA Live Controller Monitor` (`127.0.0.1:5018`) mit Live-Telemetrie, Safety-Interlocks, `SPS.SUB` und SmartPAD-Meldungen.
+2. **Online Backup abrufen** (`2.824` Dateien via `iiQKA_InstanceBackup_gRPC`) und das saubere Projekt direkt in VS Code öffnen.
+3. **Bearbeiten & `Deploy → Robot`**: geschützt durch Workspace Trust, Bestätigungsdialog (`T1, drives OFF`, Dateizuordnung `R1/cell.src → KRC:/R1/cell.src`), **SHA-256-Prüfung** und **SPOC**-Bestätigung.
+4. **Direkt auf der Steuerung (`iiQKA.UI`) ändern** und anschließend mit **`Sync ← Robot`** über eine interaktive **Accept / Reject**-Diff-Ansicht sicher zurück in VS Code übernehmen.
+
+<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+---
+
 > [Zur vollständigen Befehlsreferenz →](/de/guide/command-reference#suite-pro-kuka-live-bridge)

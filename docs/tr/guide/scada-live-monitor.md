@@ -60,4 +60,17 @@ canlı izleyici dayanıklı bir çift sürücülü iletişim mimarisi kullanır:
 <video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
+## v1.10.x Eğitimi: Çevrimiçi Bağlantı, Yedekleme, Deploy ve Çift Yönlü Senkronizasyon
+
+Sanal **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** kontrolörü üzerinde doğrudan VS Code içinden uçtan uca kullanım örneği:
+
+1. **Çevrimiçi bağlantı**: `KUKA Live Controller Monitor` (`127.0.0.1:5018`) ile canlı sürücü telemetrisi, güvenlik kilitleri, `SPS.SUB` ve SmartPAD mesajları.
+2. **Online Backup**: `iiQKA_InstanceBackup_gRPC` üzerinden tam kontrolör yedeği (`2.824` dosya) alma ve temiz projeyi VS Code'da açma.
+3. **Düzenle ve `Deploy → Robot`**: Workspace Trust koruması, onay penceresi (`T1, drives OFF`, `R1/cell.src → KRC:/R1/cell.src`), **SHA-256 doğrulaması** ve SmartPAD üzerinde **SPOC** onayı.
+4. **Kontrolör üzerinde düzenleme (`iiQKA.UI`)** ve **`Sync ← Robot`** ile değişiklikleri **Accept / Reject** destekli etkileşimli Diff görünümünden VS Code'a geri alma.
+
+<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+---
+
 > [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-kuka-live-bridge)

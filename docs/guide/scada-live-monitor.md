@@ -98,6 +98,20 @@ The live monitor selects the native transport for each controller generation (cr
 
 ---
 
+## v1.10.x Tutorial: Online Connect, Backup, Deploy & Two-Way Sync
+
+A full end-to-end walkthrough on a virtual **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** controller showing the complete commissioning loop directly from VS Code:
+
+1. **Connect online** via `KUKA Live Controller Monitor` (`127.0.0.1:5018`) to view live drives, safety interlocks, `SPS.SUB`, and SmartPAD messages.
+2. **Pull an Online Backup** (`2,824` files via `iiQKA_InstanceBackup_gRPC`) and open the clean controller project in VS Code.
+3. **Edit & `Deploy → Robot`**: guarded by Workspace Trust, a pre-deploy confirmation dialog (`T1, drives OFF`, exact file mapping `R1/cell.src → KRC:/R1/cell.src`), **SHA-256 verification**, and **SPOC** confirmation on the SmartPAD.
+4. **Edit on the controller (`iiQKA.UI`)**: verify the deployed code on the virtual SmartPAD and make a change directly on the controller.
+5. **`Sync ← Robot` with Diff review**: pull controller changes back into VS Code via an interactive **Accept / Reject** Diff view without blindly overwriting local files.
+
+<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+---
+
 ## v1.9.33 Studio Walkthrough & Virtual Controller Previews
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)

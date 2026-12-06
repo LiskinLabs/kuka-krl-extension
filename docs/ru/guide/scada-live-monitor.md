@@ -74,6 +74,20 @@ Live-монитор выбирает нативный транспорт под 
 
 ---
 
+## Видеоурок v1.10.x: Подключение, Online Backup, деплой на контроллер и двусторонняя синхронизация
+
+Полный сквозной пример работы на виртуальном контроллере **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** прямо из VS Code:
+
+1. **Онлайн-подключение** через `KUKA Live Controller Monitor` (`127.0.0.1:5018`) с телеметрией приводов, safety-блокировок, `SPS.SUB` и сообщений SmartPAD.
+2. **Снятие Online Backup с контроллера** (`2824` файла через `iiQKA_InstanceBackup_gRPC`) и мгновенное открытие чистого проекта в VS Code.
+3. **Правка и `Deploy → Robot`**: встроенная защита Workspace Trust, окно подтверждения с картой файлов (`R1/cell.src → KRC:/R1/cell.src`) и режимом (`T1, drives OFF`), **SHA-256 проверка** после загрузки и подтверждение **SPOC** на SmartPAD.
+4. **Изменение программы на контроллере (`iiQKA.UI`)**: проверка задеплоенного кода на виртуальном пульте и внесение правки прямо со стороны контроллера.
+5. **`Sync ← Robot` с интерактивным Diff**: подтягивание изменений обратно в VS Code через окно сравнения с кнопками **Accept / Reject** — без слепой перезаписи локальных файлов.
+
+<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+---
+
 ## Демонстрация v1.9.33: Live-монитор, SmartPAD и виртуальный контроллер
 
 ![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)

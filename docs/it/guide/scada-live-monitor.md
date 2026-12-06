@@ -28,4 +28,17 @@ Il **Monitor Live Monitor in tempo reale** (`krl.live.connect`, `krl.live.openDa
 <video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
+## Tutorial v1.10.x: Connessione online, Backup, Deploy e Sync bidirezionale
+
+Esempio completo su un controllore virtuale **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** direttamente da VS Code:
+
+1. **Connessione online** tramite `KUKA Live Controller Monitor` (`127.0.0.1:5018`) con telemetria in tempo reale, interlock di sicurezza, `SPS.SUB` e messaggi SmartPAD.
+2. **Online Backup** (`2.824` file via `iiQKA_InstanceBackup_gRPC`) e apertura immediata del progetto pulito in VS Code.
+3. **Modifica e `Deploy → Robot`**: protetto da Workspace Trust, finestra di conferma (`T1, drives OFF`, mappatura `R1/cell.src → KRC:/R1/cell.src`), verifica **SHA-256** e conferma **SPOC**.
+4. **Modifica sul controllore (`iiQKA.UI`)** e **`Sync ← Robot`** per importare le modifiche in VS Code tramite una vista Diff interattiva **Accept / Reject**.
+
+<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+
+---
+
 > [Apri nel Riferimento Completo Comandi →](/it/guide/command-reference#suite-pro-kuka-live-bridge)

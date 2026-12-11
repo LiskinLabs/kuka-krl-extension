@@ -36,13 +36,13 @@ Cursor ortamında çalıştırıldığında eklenti, sunucuyu `vscode.cursor.mcp
 
 ---
 
-## v1.9.33 Canlı MCP Köprüsü ve PRO Derin Denetim Çıktısı
+## v1.10.3 Canlı MCP Köprüsü ve PRO Derin Denetim Çıktısı
 
-![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
-![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
-![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.gif)
+![Copy MCP Client Config JSON](/media/v1103/free/mcp-config-copy/mcp_config_json.png)
+![MCP Bridge Status Notification](/media/v1103/pro/mcp-bridge-status/mcp_bridge_status.png)
+![PRO Deep Safety Audit JSON Response](/media/v1103/pro/mcp-bridge-status/mcp_bridge_status.gif)
 
-<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
 > [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-mcp-bridge-status)

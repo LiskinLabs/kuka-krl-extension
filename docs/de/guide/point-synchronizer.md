@@ -22,15 +22,15 @@ Der **Punkttabellen-Engine & Auto-Synchronisierer** (`krl.syncPointsToDat`, `krl
 
 ---
 
-## v1.9.33 Screenshots & Video-Walkthrough
+## v1.10.3 Screenshots & Video-Walkthrough
 
-![Point Table Editor with Live FK/IK](/media/v1932/pro/point-table-and-fk-ik/point_table_ui.png)
-![SVD Kabsch Base Calibration RMS](/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png)
-![Auto-Sync Missing Points to .DAT](/media/v1932/pro/data-integrity-sync/sync_points_to_dat.png)
-![3D Frame Calculator](/media/v1932/free/frame-calculator/frame_calculator_ui.png)
+![Point Table Editor with Live FK/IK](/media/v1103/pro/point-table-and-fk-ik/point_table_ui.png)
+![SVD Kabsch Base Calibration RMS](/media/v1103/pro/tool-base-and-svd-calibration/svd_rms_result.png)
+![Auto-Sync Missing Points to .DAT](/media/v1103/pro/data-integrity-sync/sync_points_to_dat.png)
+![3D Frame Calculator](/media/v1103/free/frame-calculator/frame_calculator_ui.png)
 
-<video src="/media/v1932/pro/point-table-and-fk-ik/point_table_editor.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-<video src="/media/v1932/pro/tool-base-and-svd-calibration/svd_calibration.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/point-table-and-fk-ik/point_table_editor.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/tool-base-and-svd-calibration/svd_calibration.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
 > [Zur vollständigen Befehlsreferenz →](/de/guide/command-reference#suite-pro-point-table-and-fk-ik)

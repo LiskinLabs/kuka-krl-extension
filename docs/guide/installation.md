@@ -1,94 +1,60 @@
+---
+title: "Installation & Setup — KRL Engineering Toolkit v1.10.3"
+description: "Install KRL Engineering Toolkit from VS Code Marketplace or VSIX, switch between 6 languages, activate 14-day Pro Trial or Air-Gap (.lic) offline licensing, and access the B2B Portal."
+---
+
 # Installation & Setup Guide
 
-Quick start guide for installing, configuring, and offline-activating KRL Engineering Toolkit.
+Quickstart guide for installing, configuring, and activating **KRL Engineering Toolkit v1.10.3** on engineering laptops and air-gapped factory workstations.
 
----
+<DocSteps>
 
-## 1. Install via VS Code Marketplace
-1. Open VS Code.
-2. Go to the Extensions view (`Ctrl + Shift + X`).
-3. Search for `KRL Engineering Toolkit` (Liskin Labs).
-4. Click **Install**.
+### Install via VS Code Marketplace or Open VSX
+1. Open VS Code (`Ctrl + Shift + X` for Extensions).
+2. Search for **`KRL Engineering Toolkit`** (Liskin Labs) and click **Install**.
+3. For offline stations, download `kuka-krl-extension-1.10.3.vsix` and run **Extensions `...` → Install from VSIX...** (zero restart required).
 
----
+### Open KUKA Control Center & Choose Language
+Click **Quick Actions** in the left **KUKA Commands** tree or run **`KRL: Open Control Center`** (`krl.openControlCenter`). Switch live across **6 languages** (`EN`, `RU`, `DE`, `ES`, `IT`, `TR`) using the header selector or `krl.switchLanguage`.
 
-## 2. Install from VSIX (Air-Gapped Offline Installation)
-1. Download the latest `kuka-krl-extension-1.10.2.vsix` package from the official release repository.
-2. In VS Code, open the Extensions panel (`Ctrl + Shift + X`) and click the `...` menu in the top-right corner.
-3. Select **Install from VSIX...** and select the `.vsix` file.
-4. No editor restart required — all grammar parsers and diagnostic language servers activate immediately.
+<ScenarioMediaViewer scenario="free/control-center" initialTab="gif" />
 
----
+### Start 14-Day Free Pro Trial or Activate License
+Run **`KRL: Start 14-Day Free Pro Trial`** (`krl.startTrial`) to unlock all **71 active PRO tools** for 14 days without a credit card, or paste your Dodo Payments key in **Account & Support**.
 
-## 3. Selecting a KUKA Theme
-1. Press `Ctrl + K`, then `Ctrl + T`.
-2. Select one of the 6 signature engineering themes:
-   * **Industrial Dark** (high-contrast theme optimized for factory lighting)
-   * **WorkVisual Dark** (matches KUKA WorkVisual interface palette)
-   * **WorkVisual Light** (clean daytime WorkVisual light palette)
-   * **Midnight OLED** (deep black palette for maximum OLED power saving)
-   * **Blueprint** (technical CAD schematic styling)
-   * **Industrial Light** (classic high-readability daylight theme)
+<ScenarioMediaViewer scenario="free/licensing-and-trial" />
 
----
+</DocSteps>
 
-## 4. Online Pro License Activation
-1. Open the **KUKA Control Center** by clicking the KUKA icon in the Activity Bar or executing `KRL: Open Control Center` (`Ctrl + Shift + P`).
-2. In the license header card, click **Enter License Key**.
-3. Paste your license key from Dodo Payments and confirm. The extension validates with the licensing gateway and enables PRO mode instantly.
-4. **Need to evaluate first?** Run `KRL: Start 14-Day Free Pro Trial` (`krl.startTrial`) — unlocks all **68 Pro tools** for 14 days with zero credit card required.
+## Air-Gap Offline Activation (`.lic` Ed25519 Exchange)
 
----
+For automotive production networks without internet access, KRL Engineering Toolkit supports deterministic Ed25519 `.lic` file activation:
 
-## 5. Air-Gapped Factory Offline Activation (.lic File Exchange)
+1. On the air-gapped laptop, run **`krl.exportHardwareIdFile`** (`KRL: Export Hardware ID Request (.lic)`) to save `liskin-hardware-id.lic`.
+2. On an internet-connected PC, upload it to [api.liskinlabs.com/airgap](https://api.liskinlabs.com/airgap) with your License Key and download the signed `liskin-krl-license.lic`.
+3. Back on the factory workstation, run **`krl.importOfflineLicenseFile`** (`KRL: Import Offline License File (.lic)`). The Ed25519 signature verifies offline with zero network polling.
 
-For security-restricted automotive production plants and air-gapped OT networks without internet connectivity, the extension supports deterministic Ed25519 asymmetric cryptographic license exchange using `.lic` files:
+<ScenarioMediaViewer scenario="free/airgap-offline-licensing" initialTab="png" />
 
-### Step 1: Export Hardware ID Request File (.lic)
-1. On your air-gapped engineering laptop, open **KUKA Control Center** -> **Settings & Account** tab.
-2. Under the **Air-Gapped Offline Activation** section, click **[Export Hardware ID Request (.lic)]** or execute `krl.exportHardwareIdFile` via the Command Palette (`Ctrl + Shift + P`).
-3. Save the generated `liskin-hardware-id.lic` file onto a secure USB drive or approved portable media.
+## B2B Corporate Invoices & Customer Portal (`Portal-Only`)
 
-### Step 2: Generate Signed License on the Web Gateway
-1. Connect the USB drive to an internet-connected workstation.
-2. Navigate to the secure Liskin Labs activation gateway:  
-**[Air-Gap Offline Licensing Portal](https://api.liskinlabs.com/airgap)**
-3. Drag and drop your `liskin-hardware-id.lic` file into the upload zone — the hardware fingerprint is verified and filled in automatically.
-4. Enter your License Key and click **Generate Offline License**.
-5. Download the cryptographically signed `liskin-krl-license.lic` file to your USB drive.
+<DocCallout type="note" title="Portal-Only Billing Operations">
 
-### Step 3: Import License File into VS Code
-1. Return to your air-gapped factory workstation.
-2. In KUKA Control Center, click **[Load Offline License File (.lic)]** or execute `krl.importOfflineLicenseFile`.
-3. Select your `liskin-krl-license.lic` file.
-4. The extension validates the Ed25519 signature instantly offline (zero network polling) and permanently unlocks all **68 Pro engineering tools**.
+Corporate quote requests (`krl.requestCorporateInvoice`), invoice downloads (`krl.downloadLatestInvoice`), and billing management (`krl.manageInvoices`) are **portal-only** (`PORTAL_ONLY_COMMAND_IDS`) and live exclusively on the authenticated Dodo Payments web portal — accessible via **`krl.openCustomerPortal`** in Control Center (**Account & Support → Open Customer Portal**).
 
----
+</DocCallout>
 
-## 6. Licensing Plans & Architecture
+<ScenarioMediaViewer scenario="free/b2b-invoices" initialTab="png" />
 
-| Tier | Price | Workstation Activations | Key Differentiator |
-| :--- | :--- | :--- | :--- |
-| **Engineer Pro (Monthly)** | $19 / mo | 1 Workstation | KRC2/KRC4/KRC5 support, short commissioning sprints, 30-day offline cache |
-| **Engineer Pro (Annual)** | $149 / yr | 1 Workstation | Save 35%, 1-Year Air-Gapped offline certificate, 68 Pro tools & KRC backup diff |
-| **Engineer Pro (Lifetime)** | $699 once | 1 Workstation | Perpetual license, zero subscriptions, permanent Air-Gapped certificate |
-| **Team Edition** | $499 / yr | Up to 5 Workstations | Centralized B2B invoicing, 5 plant/office devices, KRC2–KRC5 |
-| **Department / Integrator** | $1,499 / yr | Up to 20 Workstations | Up to 20 workstations, unlimited integration projects, dedicated engineering support |
-| **Enterprise Plant Site** | $4,999 / yr | Up to 100 Workstations | 100 plant workstations, Priority Support Gateway, offline Air-Gap license, comprehensive robotics toolset |
+## Licensing Plans
 
-### Why Pro Lifetime (USD 699) vs Enterprise Site (USD 4,999/yr)?
-- **Pro Lifetime ($699 once)** provides a perpetual standalone license for **1 workstation** with zero recurring subscription fees and lifetime updates. Includes personalized cryptographic Air-Gapped certificate generation for isolated OT factory networks.
-- **Enterprise Site ($4,999/yr)** provides **up to 100 workstation activations** for the entire manufacturing plant or robotics system integrator. It covers all plant computers, engineering laptops, and diagnostic stations, plus priority direct developer assistance via Telegram Support Gateway, centralized automated KUKA Fleet Backup Hub, and custom robotics linting. Order via corporate Quote / PO (`krl.requestCorporateInvoice`).
+| Tier | Price | Activations | Key Differentiator |
+|---|---|---|---|
+| **Engineer Pro (Monthly)** | `$19 / mo` | 1 Workstation | KRC2–KRC5 & iiQKA.OS2, 30-day offline cache |
+| **Engineer Pro (Annual)** | `$149 / yr` | 1 Workstation | Save 35%, 1-Year Air-Gap `.lic`, all 71 PRO tools |
+| **Engineer Pro (Lifetime)** | `$699 once` | 1 Workstation | Perpetual standalone license + permanent Air-Gap `.lic` |
+| **Team Edition** | `$499 / yr` | Up to 5 Workstations | Centralized B2B invoicing, 5 devices |
+| **Department / Integrator** | `$1,499 / yr` | Up to 20 Workstations | 20 workstations, unlimited integration projects |
+| **Enterprise Plant Site** | `$4,999 / yr` | Up to 100 Workstations | 100 plant stations, Priority Support Gateway, Air-Gap |
 
-> **Launch Discount (`LAUNCH30`):** Apply promo code **`LAUNCH30`** at Dodo Payments checkout for **30% OFF** Engineer Pro, Team, and Department / Integrator plans. EU/UK/global companies automatically receive VAT-exempt B2B invoices via Tax ID / VIES validation.
-
----
-
-## Visual Licensing & Command Guides (v1.9.33)
-
-See the [Complete 137-Command Reference & Media Gallery](/guide/command-reference) for step-by-step videos, GIFs, and commissioning examples across all **61 Free + 68 Pro** active commands.
-
-![Pro Pricing Plans & Trial](/media/v1932/free/licensing-and-trial/pricing_plans_view.png)
-![Air-Gap Offline Activation](/media/v1932/free/airgap-offline-licensing/airgap_dialog.png)
-
-<video src="/media/v1932/free/licensing-and-trial/licensing_flow.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;"></video>
+> **Launch Discount (`LAUNCH30`):** Apply promo code **`LAUNCH30`** at Dodo Payments checkout for **30% OFF** Engineer Pro, Team, and Department plans. See all licensing commands in [Licensing, Air-Gap & Support](/guide/commands/licensing-support).

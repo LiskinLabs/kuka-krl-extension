@@ -1,73 +1,34 @@
-# KUKA.RSI Real-Time Suite & CAM CNC/SVG Importer
-
-Hard real-time sensor control (4ms IPO) and automated toolpath generation from CNC G-Code and 2D vector drawings.
-
+---
+title: "EthernetKRL (EKI), KUKA.RSI, G-Code/SVG & VKRC — KRL Engineering Toolkit"
+description: "Validate and generate EthernetKRL XML, KUKA.RSI 4ms/12ms real-time drivers, import CNC G-Code and SVG contours, and manage VW VKRC / VASS 5 & 6 interlocks."
 ---
 
-## Overview
+# `EthernetKRL`, `KUKA.RSI`, G-Code/SVG & `VKRC / VASS`
 
-High-precision industrial applications require tight sensor integration (seam tracking, force-torque grinding) and complex motion paths (milling, dispensing, deburring).
+Complete protocol code generation, CNC/vector CAM conversion, and Volkswagen Group VKRC / VASS 5 & 6 tooling.
 
-The **KUKA.RSI Real-Time Suite** (`krl.validateRsiXml`, `krl.generateRsiCode`) provides tools for KUKA RobotSensorInterface 4ms/12ms sensor loops, while the **CAM Tooling Suite** (`krl.importGcodeToKrl`, `krl.generateVisionCalibration`, `krl.exportPlcTags`) bridges CNC CAD/CAM programs directly into KRL trajectories.
+## 1. `EthernetKRL` (EKI) XML Validator & Codegen
 
----
+- **`krl.validateEkiXml` & `krl.generateEkiCode`**: Validates `EKI` XML channel configs (`BYTE`/`STREAM`, optional `Type` on `<SEND>`) and generates `iiQKA.EthernetKRL 6.x` / `KSS 8.x` KRL clients with `EKI_Init` `RET.Msg_No <> 0` status checks.
 
-## KUKA.RSI (RobotSensorInterface) Real-Time Suite
+<ScenarioMediaViewer scenario="pro/eki-validator-and-codegen" />
 
-* **RSI Control-Loop Code Generation**: Supports high-frequency `#IPO_FAST` (4ms / 250 Hz) and `#IPO` (12ms / 83 Hz) sensor correction cycles.
-* **SensorInterface XML Schema Validator (`krl.validateRsiXml`)**: Validates `SensorInterface/*.xml` descriptors, checking `<ROOT>`, `<CONFIG>`, `<IP_NUMBER>`, `<PORT>`, element data types (`BOOL`, `LONG`, `DOUBLE`), and index continuity (`INDX="1..N"`).
-* **Real-Time Driver Generator (`krl.generateRsiCode`)**: Generates synchronized KRL driver routines (`RSI_CREATE`, `RSI_ON`, `RSI_MOVECORR`, `RSI_OFF`, `RSI_DELETE`) and XML socket configurations for:
-  - **Cartesian Correction (`#POSCORR`)**: External optical and laser seam tracker feedback.
-  - **Axis Correction (`#AXISCORR`)**: Real-time multi-axis joint control for ROS 2 (`kuka_rsi_driver`).
+## 2. `KUKA.RSI` (4 ms / 12 ms) Real-Time Sensor Suite
 
----
+- **`krl.validateRsiXml` & `krl.generateRsiCode`**: Validates `SensorInterface/*.xml` (`<ROOT>`, `<CONFIG>`, `<SENTYPE>`, `INDX` continuity) and generates `#IPO_FAST` (4 ms) / `#IPO` (12 ms) drivers checking `RSI_ACTIVATE` status before `RSI_PROCESS_ON()`.
 
-## CAM CNC G-Code & Vector SVG Importer (`krl.importGcodeToKrl`)
+<ScenarioMediaViewer scenario="pro/rsi-validator-and-codegen" />
 
-Direct conversion of CNC machining programs and 2D vector contours into synchronized KRL `.src` and `.dat` modules:
+## 3. CNC G-Code (`.nc`) & Vector `.svg` Importer
 
-### 1. ISO CNC G-Code Parsing
-* **Linear Moves**: `G0`/`G00` -> `PTP` / `SPTP`, `G1`/`G01` -> `LIN` / `SLIN`.
-* **Circular Arc Interpolation**: `G2`/`G3` circular blocks converted to KRL `CIRC` / `SCIRC` with exact 3D midpoint (`XAUX`) calculation from arc parameters `I, J, K` or radius `R`.
-* **Feedrate Conversion**: Translates CNC feedrates `F` (mm/min) into KUKA continuous-path velocities `$VEL.CP` (m/s).
-* **M-Code Mapping**: Maps auxiliary codes (`M3`, `M5`, `M8`, `M9`) to digital output signals `$OUT[...]`.
+- **`krl.importGcodeToKrl`**: Converts `G0`/`G1`/`G2`/`G3` CNC toolpaths (including `I, J, K` / `R` arc centers to `CIRC`/`SCIRC`) and SVG `<path>`/`<rect>`/`<circle>` geometry into `.src` + `.dat` modules with `Z_Safe` approach/retract.
 
-### 2. 2D Vector SVG Toolpath Generation
-* **Vector Elements**: Parses `<path>`, `<polyline>`, `<polygon>`, `<rect>`, and `<circle>` SVG geometry.
-* **Bezier Curve Approximation**: High-density spline approximation for complex curves.
-* **Safe Height Transitions**: Automatically inserts `Z_Safe` approach and retract motions between contours.
+<ScenarioMediaViewer scenario="pro/gcode-svg-import" />
 
----
+## 4. VW `VKRC / VASS 5 & 6` Industrial Suite
 
-## Vision Hand-Eye Calibration Wizard (`krl.generateVisionCalibration`)
+- **`krl.checkVkrcStatus`, `krl.convertKrcVkrc`, `krl.semanticInterlockDiff`, `krl.vkrcIndustrialSuite`**: Bidirectional KRC ↔ VKRC syntax translation, `Folge` / `UP` sequence checks, and semantic interlock diffing (`VASS 5 & 6`).
 
-* **9-Pose Calibration Pyramid**: Generates a standard calibration grid for both `Eye-in-Hand` and `Eye-to-Hand` 2D/3D camera setups.
-* **Euler Angles Calculation**: Computes 3D camera Look-At rotation matrices converted into KUKA Euler angles (A, B, C).
-* **Pre-Grasp Approach Pattern**: Generates safe approach vectors along the tool Z axis (`$TOOL`) before part pick-up.
+<ScenarioMediaViewer scenario="pro/vkrc-and-vass-suite" />
 
----
-
-## Commands
-
-| Command | Identifier | Description |
-|---|---|---|
-| KUKA KRL: Validate RSI XML Configuration | `krl.validateRsiXml` | Validate `SensorInterface/*.xml` schemas |
-| KUKA KRL: Generate Real-Time RSI Driver | `krl.generateRsiCode` | Generate 4ms/12ms RSI control loops |
-| KUKA KRL: Import CNC G-Code / SVG to KRL | `krl.importGcodeToKrl` | Convert G-Code / SVG into `.src` + `.dat` |
-| KUKA KRL: Vision Hand-Eye Calibration Wizard | `krl.generateVisionCalibration` | 9-pose camera calibration generator |
-| KUKA KRL: Export PLC Fieldbus Tags | `krl.exportPlcTags` | Export I/O to TIA Portal, TwinCAT, EPLAN |
-
----
-
-## v1.9.33 Visual Proofs: RSI, EKI, G-Code/SVG, LIN→CIRC & Vision Calibration
-
-![KUKA.RSI Real-Time Driver Code](/media/v1932/pro/rsi-validator-and-codegen/rsi_driver_code.png)
-![EthernetKRL XML Validator](/media/v1932/pro/eki-validator-and-codegen/eki_xml_check.png)
-![LIN to CIRC 3D Arc Fitting](/media/v1932/pro/cam-program-optimization/lin_to_circ_fitting.png)
-![9-Pose Vision Hand-Eye Calibration](/media/v1932/pro/vision-and-plc-export/vision_calibration_9pt.png)
-
-<video src="/media/v1932/pro/gcode-svg-import/gcode_svg_to_krl.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-<video src="/media/v1932/pro/cam-program-optimization/cam_optimization.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-
-
-> [Full Command Reference & Step-by-Step Guide →](/guide/command-reference#suite-pro-cam-program-optimization)
+> See all 8 protocol & VKRC commands in [EKI, RSI & VKRC Reference](/guide/commands/eki-rsi-vkrc).

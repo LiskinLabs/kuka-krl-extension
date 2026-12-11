@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "startedAt": "2026-11-03T20:17:15.579Z",
+  "finishedAt": "2026-11-03T20:17:22.802Z",
+  "mode": "vsix",
+  "workspace": "<scratch-workspace>",
+  "notes": {
+    "offlineLicenseAudit": {
+      "tamperedRejected": true,
+      "validAccepted": true,
+      "proUnlocked": true
+    },
+    "extensionPath": "<installed-extension>"
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "name": "offline license rejects tampered certificate and accepts a worker-signed certificate",
+      "ok": true,
+      "ms": 7222
+    }
+  ]
+}

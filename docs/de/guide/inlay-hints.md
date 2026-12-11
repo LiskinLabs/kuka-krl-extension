@@ -4,7 +4,7 @@
 
 No more constantly switching tabs between `.src` and `.dat` files to remember what a specific I/O signal channel means.
 
-![Inlay Hints Demo](/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif)
+![Inlay Hints Demo](/media/v1103/free/io-panel-and-rename/io_panel_and_rename.gif)
 
 ## How It Works
 

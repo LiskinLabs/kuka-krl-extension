@@ -13,7 +13,7 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 ---
 
 ## 2. VSIX Dosyası İle Kurulum (Air-Gapped Çevrimdışı Kurulum)
-1. Resmi yayın deposundan en güncel `kuka-krl-extension-1.10.2.vsix` paketini indirin.
+1. Resmi yayın deposundan en güncel `kuka-krl-extension-1.10.3.vsix` paketini indirin.
 2. VS Code'da Eklentiler panelinin (`Ctrl + Shift + X`) sağ üst köşesindeki `...` menüsünü tıklayın.
 3. **Install from VSIX...** seçeneğini seçip indirilen `.vsix` dosyasını belirleyin.
 4. Yeniden başlatma gerektirmez — tüm ayrıştırıcılar ve dil sunucuları derhal devreye girer.
@@ -36,7 +36,7 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 1. Activity Bar'daki KUKA simgesine tıklayarak veya `KRL: Open Control Center` (`Ctrl + Shift + P`) komutunu çalıştırarak **KUKA Control Center**'ı açın.
 2. Başlıktaki **Enter License Key** düğmesine tıklayın.
 3. Dodo Payments lisans anahtarınızı yapıştırın ve onaylayın. Eklenti ağ üzerinden doğrulamayı tamamlayıp PRO modunu etkinleştirir.
-4. **Satın almadan önce test etmek ister misiniz?** Kredi kartı gerekmeden tüm **68 Pro aracı** 14 gün boyunca açmak için `krl.startTrial` komutunu çalıştırın.
+4. **Satın almadan önce test etmek ister misiniz?** Kredi kartı gerekmeden tüm **71 Pro aracı** 14 gün boyunca açmak için `krl.startTrial` komutunu çalıştırın.
 
 ---
 
@@ -61,7 +61,7 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 1. Fabrikadaki çevrimdışı iş istasyonunuza geri dönün.
 2. KUKA Control Center'da **[Çevrimdışı Lisans Dosyası Yükle (.lic)]** düğmesine tıklayın veya `krl.importOfflineLicenseFile` komutunu çalıştırın.
 3. `liskin-krl-license.lic` dosyasını seçin.
-4. Eklenti Ed25519 asimetrik imzasını ağ gereksinimi olmadan derhal doğrular ve tüm **68 Pro mühendislik aracını** kalıcı olarak açar.
+4. Eklenti Ed25519 asimetrik imzasını ağ gereksinimi olmadan derhal doğrular ve tüm **71 Pro mühendislik aracını** kalıcı olarak açar.
 
 ---
 
@@ -70,7 +70,7 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 | Plan | Fiyat | Cihaz Aktivasyonu | Temel Farklılaştırıcı |
 | :--- | :--- | :--- | :--- |
 | **Engineer Pro (Aylık)** | $19 / ay | 1 İş İstasyonu | KRC2/KRC4/KRC5 desteği, kısa vadeli devreye alma projeleri |
-| **Engineer Pro (Yıllık)** | $149 / yıl | 1 İş İstasyonu | %35 tasarruf, 1 Yıllık Air-Gapped çevrimdışı sertifika, 68 Pro araç ve KRC yedek diff |
+| **Engineer Pro (Yıllık)** | $149 / yıl | 1 İş İstasyonu | %35 tasarruf, 1 Yıllık Air-Gapped çevrimdışı sertifika, 71 Pro araç ve KRC yedek diff |
 | **Engineer Pro (Ömür Boyu)** | $699 tek seferlik | 1 İş İstasyonu | Kalıcı lisans, ömür boyu güncellemeler, kalıcı Air-Gapped sertifika |
 | **Team Edition** | $499 / yıl | 5 İş İstasyonuna Kadar | Merkezi B2B fatura, 5 fabrika/ofis cihazı, KRC2–KRC5 |
 | **Department / Integrator** | $1,499 / yıl | 20 İş İstasyonuna Kadar | 20 iş istasyonuna kadar, sınırsız entegrasyon projesi |
@@ -84,11 +84,11 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 
 ---
 
-## Görsel Lisanslama ve 137 Komut Rehberi (v1.9.33)
+## Görsel Lisanslama ve 140 Komut Rehberi (v1.10.3)
 
-Tüm **61 Ücretsiz + 68 Pro** komutun adım adım videolarını, GIF animasyonlarını ve saha örneklerini [Eksiksiz 137 Komut Referansı](/tr/guide/command-reference) sayfasında inceleyin.
+Tüm **60 Ücretsiz + 71 Pro** komutun adım adım videolarını, GIF animasyonlarını ve saha örneklerini [Eksiksiz 140 Komut Referansı](/tr/guide/command-reference) sayfasında inceleyin.
 
-![Pro Paketler ve Deneme Sürümü](/media/v1932/free/licensing-and-trial/pricing_plans_view.png)
-![Air-Gap Çevrimdışı Etkinleştirme](/media/v1932/free/airgap-offline-licensing/airgap_dialog.png)
+![Pro Paketler ve Deneme Sürümü](/media/v1103/free/licensing-and-trial/pricing_plans_view.png)
+![Air-Gap Çevrimdışı Etkinleştirme](/media/v1103/free/airgap-offline-licensing/airgap_dialog.png)
 
-<video src="/media/v1932/free/licensing-and-trial/licensing_flow.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;"></video>
+<video src="/media/v1103/free/licensing-and-trial/licensing_flow.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;"></video>

@@ -1,0 +1,1714 @@
+{
+  "ok": true,
+  "startedAt": "2026-11-03T20:16:28.607Z",
+  "finishedAt": "2026-11-03T20:17:00.236Z",
+  "mode": "vsix",
+  "workspace": "<scratch-workspace>",
+  "notes": {
+    "vscode": "1.139.1",
+    "node": "24.20.0",
+    "electron": "43.6.0",
+    "platform": "win32-x64",
+    "mode": "vsix",
+    "bundlesFresh": true,
+    "extensionVersion": "1.9.9",
+    "extensionPath": "<installed-extension>",
+    "extensionLanguage": "KUKA KRL Extension",
+    "activationMs": 0,
+    "inputBoxCalls": 1,
+    "uiStubInputBox": "async () => {\n    dialogState.inputCalls = (dialogState.inputCalls || 0) + 1;\n    note('inputBoxCalls', dialogState.inpu",
+    "integrityAssets": {
+      "count": 8,
+      "bad": []
+    },
+    "freeCommandSurface": [
+      {
+        "command": "krl.validateWorkspace",
+        "status": "executed",
+        "ms": 507
+      },
+      {
+        "command": "krl.foldAll",
+        "status": "executed",
+        "ms": 506
+      },
+      {
+        "command": "krl.unfoldAll",
+        "status": "executed",
+        "ms": 513
+      },
+      {
+        "command": "krl.sortDeclarations",
+        "status": "executed",
+        "ms": 519
+      },
+      {
+        "command": "krl.cleanGitMetadata",
+        "status": "executed",
+        "ms": 519
+      },
+      {
+        "command": "krl.unwrapFold",
+        "status": "executed",
+        "ms": 514
+      },
+      {
+        "command": "krl.refreshIOView",
+        "status": "executed",
+        "ms": 514
+      },
+      {
+        "command": "krl.fleetExplorer.refresh",
+        "status": "executed",
+        "ms": 514
+      },
+      {
+        "command": "krl.openControlCenter",
+        "status": "executed",
+        "ms": 504
+      },
+      {
+        "command": "krl.showCalculator",
+        "status": "executed",
+        "ms": 543
+      },
+      {
+        "command": "krl.mcp.status",
+        "status": "executed",
+        "ms": 517
+      },
+      {
+        "command": "krl.review.accept",
+        "status": "executed",
+        "ms": 515
+      },
+      {
+        "command": "krl.review.reject",
+        "status": "executed",
+        "ms": 518
+      },
+      {
+        "command": "krl.review.rejectAll",
+        "status": "executed",
+        "ms": 516
+      },
+      {
+        "command": "krl.copyCommitMessage",
+        "status": "executed",
+        "ms": 503
+      },
+      {
+        "command": "krl.toggleAutoSelectSymbol",
+        "status": "executed",
+        "ms": 527
+      },
+      {
+        "command": "krl.safetyLens.toggle",
+        "status": "executed",
+        "ms": 508
+      },
+      {
+        "command": "krl.errorLens.toggleInlineMessage",
+        "status": "executed",
+        "ms": 515
+      },
+      {
+        "command": "krl.errorLens.copyProblemMessage",
+        "status": "executed",
+        "ms": 502
+      },
+      {
+        "command": "krl.errorLens.copyProblemCode",
+        "status": "executed",
+        "ms": 504
+      },
+      {
+        "command": "krl.errorLens.searchForProblem",
+        "status": "executed",
+        "ms": 505
+      },
+      {
+        "command": "krl.checkLicenseStatus",
+        "status": "executed",
+        "ms": 513
+      }
+    ],
+    "realArchiveRewrite": {
+      "sourceEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.src",
+      "outcomes": [
+        {
+          "command": "krl.sortDeclarations",
+          "status": "executed"
+        },
+        {
+          "command": "krl.cleanGitMetadata",
+          "status": "executed"
+        }
+      ],
+      "baselineErrors": 0,
+      "errorsAfter": 0,
+      "errorMessages": [],
+      "foldOpen": 21,
+      "foldClose": 21,
+      "anchors": true
+    },
+    "declaredCommands": 124,
+    "diagnostics_demo": [
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_01\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_02\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_03\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_04\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_05\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_06\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_07\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_08\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_09\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_10\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"1.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"2.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"3.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"4.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"5.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$IN' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$IN' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$POS_ACT' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$ROB_TIMER' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$ANIN' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDIF\" — no matching opening \"IF\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDFOR\" — no matching opening \"FOR\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDWHILE\" — no matching opening \"WHILE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDLOOP\" — no matching opening \"LOOP\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDSPLINE\" — no matching opening \"SPLINE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDIF\" — no matching opening \"IF\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDFOR\" — no matching opening \"FOR\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDWHILE\" — no matching opening \"WHILE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDLOOP\" — no matching opening \"LOOP\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDSPLINE\" — no matching opening \"SPLINE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Direct signal/variable assignment is not permitted inside SPLINE block. Use TRIGGER WHEN PATH = ... DO $OUT[...] = ..."
+      },
+      {
+        "severity": 0,
+        "message": "WAIT statements are not permitted inside SPLINE block. Use external synchronization or STOP_MIN_ACC."
+      },
+      {
+        "severity": 0,
+        "message": "Conventional motion 'PTP' is not permitted inside SPLINE block. Use SPL / SLIN / SCIRC."
+      },
+      {
+        "severity": 0,
+        "message": "Control flow statements are not permitted inside SPLINE block."
+      },
+      {
+        "severity": 0,
+        "message": "Instruction not allowed inside SPLINE block. Direct logic, assignments, and WAIT statements are prohibited inside SPLINE"
+      },
+      {
+        "severity": 0,
+        "message": "KRL Circular Motion Error: 'CIRC' requires 2 points (Auxiliary point and Target point, e.g. CIRC P_AUX, P_END). Only 1 p"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_1' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_2' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_3' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_4' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_5' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_1' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 110% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 120% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 130% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 140% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 150% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 3.5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 4 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 4.5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 5.5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_2' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_3' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"WHILE\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_4' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"FOR\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"LOOP\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_1': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_2': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_3': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_4': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_5': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      }
+    ],
+    "orphanFoldDiagnostic": {
+      "message": "KRL FOLD Error: Orphaned ';ENDFOLD' without matching ';FOLD'.",
+      "source": "krl-language-support",
+      "line": 1
+    },
+    "cleanModuleDiagnostics": [],
+    "documentSymbols": 4,
+    "workspaceSymbols": 5,
+    "hoverPreview": "**$IN**\n\nKUKA KRL Reserved Keyword ($IN)",
+    "completionItems": 36,
+    "foldingRanges": 2,
+    "documentHighlights": 5,
+    "definitions": 1,
+    "codeLenses": 4,
+    "codeActions": 7,
+    "semanticTokens": "not available: command 'vscode.executeDocumentSemanticTokensProvider' not found",
+    "inlayHints": 0,
+    "formatEdits": 21,
+    "formatSecondPassEdits": 0,
+    "sortedDeclarations": [
+      "DECL BOOL bAlpha",
+      "DECL INT nZulu",
+      "DECL REAL rMike"
+    ],
+    "flowchartGate": {
+      "licensed": false,
+      "opened": 0
+    },
+    "telemetryEnabled": false,
+    "msgNotifyDefinitionUri": "system://msglib.src",
+    "msgNotifyDocumentText": "&ACCESS RVP\n&REL 1\n&COMMENT Liskin Labs clean-room system signature index\nDEF MsgLib()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDEF MsgNotify(sText[]:IN, sModul[]:IN, nNumPar:IN, sTextPar[]:IN, nMsgNr:IN,MsgOpt:IN)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDE",
+    "publicBackupInventory": [
+      {
+        "fixture": "public-1.zip",
+        "bytes": 7320720,
+        "signalCount": 42,
+        "sha256": "cdf3610de913a0d0"
+      },
+      {
+        "fixture": "public-2.zip",
+        "bytes": 7319392,
+        "signalCount": 42,
+        "sha256": "8075e8b7771d191d"
+      },
+      {
+        "fixture": "public-3.zip",
+        "bytes": 7319379,
+        "signalCount": 42,
+        "sha256": "3f8661a388007584"
+      },
+      {
+        "fixture": "public-4.zip",
+        "bytes": 7319281,
+        "signalCount": 42,
+        "sha256": "a11c2d1f81d1cd43"
+      },
+      {
+        "fixture": "public-5.zip",
+        "bytes": 7327459,
+        "signalCount": 42,
+        "sha256": "14885480e424b56e"
+      }
+    ],
+    "publicBackupModules": [
+      {
+        "fixture": "public-1.zip",
+        "sourceEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.src",
+        "dataEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.dat",
+        "foldOpen": 21,
+        "foldClose": 21,
+        "dataSignalCount": 0,
+        "dataPointCount": 9
+      },
+      {
+        "fixture": "public-2.zip",
+        "sourceEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.src",
+        "dataEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.dat",
+        "foldOpen": 21,
+        "foldClose": 21,
+        "dataSignalCount": 0,
+        "dataPointCount": 9
+      },
+      {
+        "fixture": "public-3.zip",
+        "sourceEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.src",
+        "dataEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.dat",
+        "foldOpen": 21,
+        "foldClose": 21,
+        "dataSignalCount": 0,
+        "dataPointCount": 9
+      },
+      {
+        "fixture": "public-4.zip",
+        "sourceEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.src",
+        "dataEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.dat",
+        "foldOpen": 21,
+        "foldClose": 21,
+        "dataSignalCount": 0,
+        "dataPointCount": 9
+      },
+      {
+        "fixture": "public-5.zip",
+        "sourceEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.src",
+        "dataEntry": "KRC/R1/Trb_TRJ/Camera/Camera_Control.dat",
+        "foldOpen": 21,
+        "foldClose": 21,
+        "dataSignalCount": 0,
+        "dataPointCount": 9
+      }
+    ],
+    "archiveInspectorGate": "blocked (no license)",
+    "commandSweep": {
+      "total": 124,
+      "counts": {
+        "executed": 86,
+        "skipped": 38
+      },
+      "crashes": 0
+    },
+    "commandSweepOutcomes": [
+      {
+        "command": "krl.validateWorkspace",
+        "status": "executed",
+        "ms": 623
+      },
+      {
+        "command": "krl.foldAll",
+        "status": "executed",
+        "ms": 15
+      },
+      {
+        "command": "krl.unfoldAll",
+        "status": "executed",
+        "ms": 23
+      },
+      {
+        "command": "krl.activateFileIcons",
+        "status": "executed",
+        "ms": 73
+      },
+      {
+        "command": "krl.cleanGitMetadata",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.sortDeclarations",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.insertFold",
+        "status": "skipped",
+        "reason": "dedicated-test"
+      },
+      {
+        "command": "krl.refreshIOView",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.cleanupUnusedVariables",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.fixAllSafeIssuesInFile",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.launchVirtualController",
+        "status": "skipped",
+        "reason": "virtual-controller"
+      },
+      {
+        "command": "krl.checkVirtualControllerStatus",
+        "status": "skipped",
+        "reason": "virtual-controller"
+      },
+      {
+        "command": "krl.deployToVirtualController",
+        "status": "skipped",
+        "reason": "virtual-controller"
+      },
+      {
+        "command": "krl.configureVirtualController",
+        "status": "skipped",
+        "reason": "virtual-controller"
+      },
+      {
+        "command": "krl.runDynamicAnalysis",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.showCalculator",
+        "status": "executed",
+        "ms": 3
+      },
+      {
+        "command": "krl.renameSignal",
+        "status": "executed",
+        "ms": 2
+      },
+      {
+        "command": "krl.openSnippetGenerator",
+        "status": "executed",
+        "ms": 15
+      },
+      {
+        "command": "krl.generateReport",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.showIoMatrix",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.estimateMotionStats",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.openEventLog",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.openAllEventLogs",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.toggleAutoSelectSymbol",
+        "status": "executed",
+        "ms": 435
+      },
+      {
+        "command": "krl.openBackupZipExplorer",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.mountBackupZipAsProject",
+        "status": "skipped",
+        "reason": "reloads-workbench"
+      },
+      {
+        "command": "krl.syncAllToBackupZip",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.generateAcceptanceReport",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.showFlowchart",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.activateLicense",
+        "status": "skipped",
+        "reason": "network/license"
+      },
+      {
+        "command": "krl.deactivateLicense",
+        "status": "skipped",
+        "reason": "network/license"
+      },
+      {
+        "command": "krl.checkLicenseStatus",
+        "status": "skipped",
+        "reason": "network/license"
+      },
+      {
+        "command": "krl.openCustomerPortal",
+        "status": "skipped",
+        "reason": "network/license"
+      },
+      {
+        "command": "krl.manageSubscription",
+        "status": "skipped",
+        "reason": "network/license"
+      },
+      {
+        "command": "krl.startTrial",
+        "status": "skipped",
+        "reason": "network/license"
+      },
+      {
+        "command": "krl.requestCorporateInvoice",
+        "status": "skipped",
+        "reason": "network/sales"
+      },
+      {
+        "command": "krl.downloadLatestInvoice",
+        "status": "skipped",
+        "reason": "network/sales"
+      },
+      {
+        "command": "krl.manageInvoices",
+        "status": "skipped",
+        "reason": "network/sales"
+      },
+      {
+        "command": "krl.validateEkiXml",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.generateEkiCode",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.openControlCenter",
+        "status": "executed",
+        "ms": 232
+      },
+      {
+        "command": "krl.compareKrcBackup",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.scaffoldKrcFiles",
+        "status": "executed",
+        "ms": 2
+      },
+      {
+        "command": "krl.setOrganization",
+        "status": "skipped",
+        "reason": "changes-global-identity"
+      },
+      {
+        "command": "krl.sendSelectionToChat",
+        "status": "skipped",
+        "reason": "network/support"
+      },
+      {
+        "command": "krl.openTelegramChat",
+        "status": "skipped",
+        "reason": "network/support"
+      },
+      {
+        "command": "krl.exportBackupZip",
+        "status": "skipped",
+        "reason": "dedicated-test"
+      },
+      {
+        "command": "krl.checkSupportStatus",
+        "status": "skipped",
+        "reason": "network/support"
+      },
+      {
+        "command": "krl.viewFileHistory",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.viewGitGraph",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.showLineBlameDetails",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.convertToIiqkaFold",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.convertLegacyToSpline",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.unwrapFold",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.insertCollisionGuard",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.insertSplineBlock",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.errorLens.toggle",
+        "status": "executed",
+        "ms": 203
+      },
+      {
+        "command": "krl.errorLens.toggleInlineMessage",
+        "status": "executed",
+        "ms": 78
+      },
+      {
+        "command": "krl.errorLens.copyProblemMessage",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.errorLens.copyProblemCode",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.errorLens.searchForProblem",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.errorLens.disableLine",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.diffWithPrevious",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.copyCommitMessage",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.toggleGitLensInlineBlame",
+        "status": "executed",
+        "ms": 200
+      },
+      {
+        "command": "krl.viewLineHistory",
+        "status": "executed",
+        "ms": 97
+      },
+      {
+        "command": "krl.compareTwoRevisions",
+        "status": "executed",
+        "ms": 98
+      },
+      {
+        "command": "krl.sendToDeveloper",
+        "status": "skipped",
+        "reason": "network/support"
+      },
+      {
+        "command": "krl.switchLanguage",
+        "status": "skipped",
+        "reason": "changes-ui-locale"
+      },
+      {
+        "command": "krl.review.accept",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.review.acceptAll",
+        "status": "skipped",
+        "reason": "bulk-write"
+      },
+      {
+        "command": "krl.review.reject",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.review.rejectAll",
+        "status": "skipped",
+        "reason": "bulk-write"
+      },
+      {
+        "command": "krl.review.showPanel",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.safetyLens.toggle",
+        "status": "executed",
+        "ms": 49
+      },
+      {
+        "command": "krl.activateOfflineLicense",
+        "status": "skipped",
+        "reason": "license"
+      },
+      {
+        "command": "krl.importOfflineLicenseFile",
+        "status": "skipped",
+        "reason": "license"
+      },
+      {
+        "command": "krl.exportHardwareIdFile",
+        "status": "skipped",
+        "reason": "license"
+      },
+      {
+        "command": "krl.copyMachineFingerprint",
+        "status": "skipped",
+        "reason": "license"
+      },
+      {
+        "command": "krl.fleetExplorer.refresh",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.promptVkrcPro",
+        "status": "skipped",
+        "reason": "marketing"
+      },
+      {
+        "command": "krl.checkVkrcStatus",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.viewRobotImage",
+        "status": "skipped",
+        "reason": "hidden-donor-surface"
+      },
+      {
+        "command": "krl.configureRobotImageCatalogPath",
+        "status": "skipped",
+        "reason": "hidden-donor-surface"
+      },
+      {
+        "command": "krl.live.connect",
+        "status": "skipped",
+        "reason": "live-controller"
+      },
+      {
+        "command": "krl.live.disconnect",
+        "status": "skipped",
+        "reason": "live-controller"
+      },
+      {
+        "command": "krl.live.fetchBackup",
+        "status": "skipped",
+        "reason": "live-controller"
+      },
+      {
+        "command": "krl.live.openDashboard",
+        "status": "skipped",
+        "reason": "live-controller"
+      },
+      {
+        "command": "krl.mirrorTrajectory",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.batchShiftPoints",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.reverseTrajectory",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.renumberPoints",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.toolBaseOverview",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.splitProgram",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.linToCircArcFitting",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.radiusCompensation",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.adjustVelocities",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.editStatusTurn",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.arrayAssistant",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.generateSetupSheet",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.inspectWorkcellLayout",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.validateWorkcellSimulation",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.exportWorkcellToKrl",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.validateRsiXml",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.generateRsiCode",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.importGcodeToKrl",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.generateVisionCalibration",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.exportPlcTags",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.inspectFieldbusTopology",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.syncPointsToDat",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.mcp.copyConfig",
+        "status": "skipped",
+        "reason": "network/mcp"
+      },
+      {
+        "command": "krl.mcp.status",
+        "status": "skipped",
+        "reason": "network/mcp"
+      },
+      {
+        "command": "krl.openPointTableEditor",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.toggleProtectFolds",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.smartDuplicateMotionFold",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.openKfdCommandDialog",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.insertPointOnPath",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.analyzePointDeviations",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.calibrateBaseNPointSvd",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.convertKrcVkrc",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.semanticInterlockDiff",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.resolveDataIntegrity3Way",
+        "status": "executed",
+        "ms": 1
+      },
+      {
+        "command": "krl.vkrcIndustrialSuite",
+        "status": "executed",
+        "ms": 0
+      },
+      {
+        "command": "krl.checkForUpdates",
+        "status": "skipped",
+        "reason": "network/update"
+      }
+    ]
+  },
+  "summary": {
+    "total": 48,
+    "passed": 39,
+    "failed": 0,
+    "skipped": 9
+  },
+  "results": [
+    {
+      "name": "VS Code host is a real extension host (not the node mock)",
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "name": "extension \"LiskinLabs.kuka-krl-extension\" is discovered by VS Code",
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "name": "extension activates without throwing",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "deterministic UI stubs are active in the extension host",
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "name": "installed integrity manifest verifies every protected asset",
+      "ok": true,
+      "ms": 111
+    },
+    {
+      "name": "free command surface executes without a license",
+      "ok": true,
+      "ms": 11474
+    },
+    {
+      "name": "trial activates once and unlocks Pro",
+      "ok": false,
+      "skipped": true,
+      "ms": 1,
+      "error": "set KRL_E2E_TRIAL_ACTIVATE=1 to exercise the local 14-day trial"
+    },
+    {
+      "name": "live license activation with a valid key unlocks Pro",
+      "ok": false,
+      "skipped": true,
+      "ms": 1,
+      "error": "set KRL_E2E_LICENSE_KEY to exercise live activation"
+    },
+    {
+      "name": "live deactivation clears the cache and the key can be activated again",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "set KRL_E2E_LICENSE_KEY to exercise live deactivation"
+    },
+    {
+      "name": "offline license rejects tampered certificate and accepts a worker-signed certificate",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "set KRL_E2E_LICENSE_KEY to exercise the offline certificate flow"
+    },
+    {
+      "name": "code-mutating commands preserve syntax and FOLD integrity",
+      "ok": false,
+      "skipped": true,
+      "ms": 1,
+      "error": "set KRL_E2E_MUTATION=free|all to run the mutation audit"
+    },
+    {
+      "name": "real archive module survives free code rewrites without syntax damage",
+      "ok": true,
+      "ms": 1929
+    },
+    {
+      "name": "language 'krl' is registered for .src/.dat/.sub/.kfd",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "every command declared in package.json is registered at runtime",
+      "ok": true,
+      "ms": 10
+    },
+    {
+      "name": "tree view commands resolve (krl.refreshIOView, krl.fleetExplorer.refresh)",
+      "ok": true,
+      "ms": 3
+    },
+    {
+      "name": "opening a .src file yields languageId \"krl\"",
+      "ok": true,
+      "ms": 132
+    },
+    {
+      "name": "opening a .dat file yields languageId \"krl\"",
+      "ok": true,
+      "ms": 265
+    },
+    {
+      "name": "opening .sub and .kfd files yields languageId \"krl\"",
+      "ok": true,
+      "ms": 496
+    },
+    {
+      "name": "LSP server publishes diagnostics for demo files",
+      "ok": true,
+      "ms": 210
+    },
+    {
+      "name": "LSP flags an orphaned ;ENDFOLD in a scratch module",
+      "ok": true,
+      "ms": 280
+    },
+    {
+      "name": "workspace validation request round-trips to the LSP server",
+      "ok": true,
+      "ms": 1030
+    },
+    {
+      "name": "clean KRL module produces no error-severity diagnostics",
+      "ok": true,
+      "ms": 4072
+    },
+    {
+      "name": "document symbols are returned for a real module",
+      "ok": true,
+      "ms": 119
+    },
+    {
+      "name": "workspace symbols resolve for \"pick\"",
+      "ok": true,
+      "ms": 15
+    },
+    {
+      "name": "hover returns KRL documentation for $IN",
+      "ok": true,
+      "ms": 147
+    },
+    {
+      "name": "completion returns items inside a KRL module",
+      "ok": true,
+      "ms": 161
+    },
+    {
+      "name": "folding ranges are provided for a module with FOLD blocks",
+      "ok": true,
+      "ms": 113
+    },
+    {
+      "name": "document highlights resolve for a signal reference",
+      "ok": true,
+      "ms": 138
+    },
+    {
+      "name": "definition provider resolves without error",
+      "ok": true,
+      "ms": 118
+    },
+    {
+      "name": "code lens provider responds",
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "name": "code action provider responds on a diagnostics demo file",
+      "ok": true,
+      "ms": 141
+    },
+    {
+      "name": "semantic tokens / inlay hints providers respond when contributed",
+      "ok": true,
+      "ms": 200
+    },
+    {
+      "name": "format document provider returns edits for an unformatted module",
+      "ok": true,
+      "ms": 163
+    },
+    {
+      "name": "editor.action.formatDocument is idempotent through the command path",
+      "ok": true,
+      "ms": 726
+    },
+    {
+      "name": "krl.cleanGitMetadata removes &REL but preserves &ACCESS/&PARAM/&COMMENT",
+      "ok": true,
+      "ms": 148
+    },
+    {
+      "name": "krl.sortDeclarations orders declarations alphabetically",
+      "ok": true,
+      "ms": 1476
+    },
+    {
+      "name": "krl.foldAll / krl.unfoldAll execute without error",
+      "ok": true,
+      "ms": 333
+    },
+    {
+      "name": "krl.showFlowchart respects the premium gate",
+      "ok": true,
+      "ms": 1579
+    },
+    {
+      "name": "telemetry can be disabled by workspace configuration",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "trial/licensing smoke test is opt-in only",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "skipped (set KRL_E2E_TRIAL=1 to exercise the license server)"
+    },
+    {
+      "name": "System F12 opens clean-room virtual library documents",
+      "ok": true,
+      "ms": 1587
+    },
+    {
+      "name": "public backups: krc-archive provider serves identity and config without mutation",
+      "ok": true,
+      "ms": 447
+    },
+    {
+      "name": "public backups: real KRL modules parse with balanced FOLD and untouched hashes",
+      "ok": true,
+      "ms": 383
+    },
+    {
+      "name": "krl.openBackupZipExplorer opens a read-only inspector or reports the license gate",
+      "ok": true,
+      "ms": 1220
+    },
+    {
+      "name": "krl.insertFold wraps the active selection in a balanced FOLD region",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "skipped: installed extension host exposes a separate vscode API proxy; dialog stubs do not reach extension code"
+    },
+    {
+      "name": "krl.exportBackupZip writes a valid ZIP to the selected path",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "skipped: installed extension host exposes a separate vscode API proxy; dialog stubs do not reach extension code"
+    },
+    {
+      "name": "local auxiliary commands execute or fail closed without crashing",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "skipped: installed host does not route dialog/clipboard stubs into extension code; covered in dev-host"
+    },
+    {
+      "name": "every command declared in package.json is swept with deterministic UI stubs",
+      "ok": true,
+      "ms": 2381
+    }
+  ]
+}

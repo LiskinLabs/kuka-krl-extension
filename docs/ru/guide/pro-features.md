@@ -3,14 +3,14 @@
 Инструменты статического анализа, визуализации алгоритмов, промышленной безопасности и обслуживания роботов для системных интеграторов.
 
 
-> **Обновлено в v1.9.33:** Все **68 промышленных PRO-команд** с записанными в VS Code HD-видео, GIF, скриншотами «До / После» и примерами из практики доступны в [Полном справочнике всех 137 команд](/ru/guide/command-reference).
+> **Обновлено в v1.10.3:** Все **68 промышленных PRO-команд** с записанными в VS Code HD-видео, GIF, скриншотами «До / После» и примерами из практики доступны в [Полном справочнике всех 140 команд](/ru/guide/command-reference).
 
 ---
 
 ### 16. Панель управления KUKA Control Center (`krl.openControlCenter`)
 Нативный Fluent UI дашборд для быстрого вызова всех Pro-инструментов, статического анализа проекта, генерации траекторий и связи со службой поддержки.
 
-![KUKA Control Center Demo](/media/v1932/free/control-center/control_center_teaser.gif)
+![KUKA Control Center Demo](/media/v1103/free/control-center/control_center_teaser.gif)
 
 ---
 
@@ -22,7 +22,7 @@
 ### 18. KRC Fleet Backups & 6-Осевой расчет дельты точек (`krl.compareKrcBackup`)
 Прямое сравнение ZIP-бэкапов KRC4/KRC5 без предварительной распаковки. Автоматический расчёт пространственных дельт координат (ΔX, ΔY, ΔZ, ΔA, ΔB, ΔC) точек `E6POS` и выявление опасных смещений операторов, превышающих допуски безопасности.
 
-![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ---
 
@@ -44,8 +44,8 @@
 ### 22. Интерактивный просмотрщик блок-схем и Control Flow Graph (`krl.showFlowchart`)
 Превращает логику `.src` в наглядные векторные блок-схемы Mermaid SVG в реальном времени. Двунаправленная навигация (клик по блоку схемы переносит курсор на строку кода) и экспорт векторных SVG-диаграмм для проектной документации.
 
-![Control Flow Graph Demo](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
-![Cell Flowchart SVG](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
+![Control Flow Graph Demo](/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif)
+![Cell Flowchart SVG](/media/v1103/pro/flowchart-viewer/flowchart_cell_src.png)
 
 ---
 

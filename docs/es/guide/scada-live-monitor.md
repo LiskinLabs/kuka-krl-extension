@@ -21,13 +21,13 @@ Integra telemetría de planta, retroalimentación de par de los 6 ejes, seguimie
 
 ---
 
-## Demostración v1.9.33: Monitor en Vivo, SmartPAD y Controlador Virtual
+## Demostración v1.10.3: Monitor en Vivo, SmartPAD y Controlador Virtual
 
-![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
-![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
-![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
+![Live Controller Monitor Dashboard](/media/v1103/pro/kuka-live-bridge/live_dashboard.png)
+![Live SmartPAD Messages](/media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png)
+![Virtual Controller Status](/media/v1103/free/virtual-controller-setup/virtual_controller_status.png)
 
-<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
 ## Tutorial v1.10.x: Conexión online, Backup, Deploy y Sincronización bidireccional
@@ -39,7 +39,7 @@ Recorrido completo en un controlador virtual **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4
 3. **Editar y `Deploy → Robot`**: protegido por Workspace Trust, diálogo de confirmación (`T1, drives OFF`, mapeo `R1/cell.src → KRC:/R1/cell.src`), verificación **SHA-256** y confirmación **SPOC**.
 4. **Editar en el controlador (`iiQKA.UI`)** y usar **`Sync ← Robot`** para revisar los cambios en VS Code mediante una vista Diff interactiva con **Accept / Reject**.
 
-<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 ---
 

@@ -13,7 +13,7 @@ Guía de inicio rápido para instalar, configurar y activar sin conexión KRL En
 ---
 
 ## 2. Instalación desde archivo VSIX (Instalación Offline Air-Gapped)
-1. Descargue el paquete más reciente `kuka-krl-extension-1.10.2.vsix` del repositorio oficial.
+1. Descargue el paquete más reciente `kuka-krl-extension-1.10.3.vsix` del repositorio oficial.
 2. En el panel de Extensiones de VS Code (`Ctrl + Shift + X`), haga clic en el menú `...` en la esquina superior derecha.
 3. Seleccione **Install from VSIX...** y elija el archivo `.vsix`.
 4. No requiere reiniciar el editor: todos los servicios de lenguaje se activan inmediatamente.
@@ -80,11 +80,11 @@ Para plantas automotrices y redes industriales aisladas sin conexión a Internet
 
 ---
 
-## Guías Visuales de Licencias y 137 Comandos (v1.9.33)
+## Guías Visuales de Licencias y 140 Comandos (v1.10.3)
 
-Consulta la [Referencia Completa de 137 Comandos](/es/guide/command-reference) con vídeos HD, GIFs y ejemplos prácticos para los **61 comandos Free y 68 Pro**.
+Consulta la [Referencia Completa de 140 Comandos](/es/guide/command-reference) con vídeos HD, GIFs y ejemplos prácticos para los **60 comandos Free y 71 Pro**.
 
-![Planes Pro y Prueba Gratuita](/media/v1932/free/licensing-and-trial/pricing_plans_view.png)
-![Activación Offline Air-Gap](/media/v1932/free/airgap-offline-licensing/airgap_dialog.png)
+![Planes Pro y Prueba Gratuita](/media/v1103/free/licensing-and-trial/pricing_plans_view.png)
+![Activación Offline Air-Gap](/media/v1103/free/airgap-offline-licensing/airgap_dialog.png)
 
-<video src="/media/v1932/free/licensing-and-trial/licensing_flow.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;"></video>
+<video src="/media/v1103/free/licensing-and-trial/licensing_flow.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;"></video>

@@ -4,7 +4,7 @@
 
 Compare current workspace logic and point coordinates against physical robot SmartPAD backup ZIP archives (KRC4 / KRC5).
 
-![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ## Capabilities
 
@@ -14,15 +14,15 @@ Compare current workspace logic and point coordinates against physical robot Sma
 
 ---
 
-## v1.9.33 Studio-Vorschau: Delta-Tabelle, ZIP-Explorer, Event-Log & Git-Graph
+## v1.10.3 Studio-Vorschau: Delta-Tabelle, ZIP-Explorer, Event-Log & Git-Graph
 
-![KRC Backup 6D Point Delta Table](/media/v1932/pro/krc-backup-diff/krc_backup_delta_table.png)
-![Backup ZIP Explorer UI](/media/v1932/pro/backup-zip-explorer/backup_zip_ui.png)
-![KUKA Binary Event Log Decoder](/media/v1932/pro/event-log-inspector/event_log_table.png)
-![KRL Revision Git Graph](/media/v1932/pro/git-graph-and-blame/git_graph_panel.png)
+![KRC Backup 6D Point Delta Table](/media/v1103/pro/krc-backup-diff/krc_backup_delta_table.png)
+![Backup ZIP Explorer UI](/media/v1103/pro/backup-zip-explorer/backup_zip_ui.png)
+![KUKA Binary Event Log Decoder](/media/v1103/pro/event-log-inspector/event_log_table.png)
+![KRL Revision Git Graph](/media/v1103/pro/git-graph-and-blame/git_graph_panel.png)
 
-<video src="/media/v1932/pro/backup-zip-explorer/backup_zip_explorer.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-<video src="/media/v1932/pro/git-graph-and-blame/git_graph_krl.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/backup-zip-explorer/backup_zip_explorer.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/git-graph-and-blame/git_graph_krl.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
 > [Zur vollständigen Befehlsreferenz →](/de/guide/command-reference#suite-pro-krc-backup-diff)

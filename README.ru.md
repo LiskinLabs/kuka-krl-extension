@@ -19,16 +19,18 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Установки" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Скачивания Open VSX" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.2-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.2" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.3-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.3" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Проверено 4.13M+ строк" /></a>
-  <a href="https://liskinlabs.com/ru/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 команд" /></a>
+  <a href="https://liskinlabs.com/ru/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 команд" /></a>
 </p>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><b>Установить из Marketplace</b></a> ·
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><b>Установить из Open VSX</b></a> ·
   <a href="https://liskinlabs.com/ru/"><b>Документация</b></a> ·
+  <a href="https://liskinlabs.com/guide/vs-code-for-kuka-krl"><b>Гайд: VS Code для KUKA KRL</b></a> (<a href="https://liskinlabs.com/ru/guide/vs-code-for-kuka-krl"><b>RU</b></a>) ·
+  <a href="https://liskinlabs.com/llms.txt"><b>llms.txt (AI Docs)</b></a> ·
   <a href="https://sim.liskinlabs.com/"><b>3D-симулятор</b></a> ·
   <a href="mailto:info@liskinlabs.com"><b>info@liskinlabs.com</b></a> ·
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Поддержка и Air-Gap</b></a>
@@ -37,7 +39,7 @@
 > **14-дневный триал Pro без привязки карты:** нажмите `Ctrl+Shift+P` в VS Code и выполните **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) или откройте сравнение тарифов через **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="Панель управления KRL Engineering Toolkit и живая телеметрия контроллера" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="Панель управления KRL Engineering Toolkit и живая телеметрия контроллера" />
 </p>
 
 ---
@@ -58,7 +60,7 @@
 ## Проверенная база и безопасность
 
 - **Проверено на 108 реальных бэкапах KUKA**: проанализировано `4,136,829` строк рабочего кода за `25.4 с`.
-- **Справочник KSS**: `957` системных переменных (`127` точных правил защиты от записи и ограничения по версиям), `116+` функций KRL / EKI 6.x / RSI 6.x, `111` структур, `112` перечислений, `183` профиля роботов KUKA и `137` команд (`70` Free + `67` Pro).
+- **Справочник KSS**: `957` системных переменных (`127` точных правил защиты от записи и ограничения по версиям), `116+` функций KRL / EKI 6.x / RSI 6.x, `111` структур, `112` перечислений, `183` профиля роботов KUKA и `140` команд (`131` активная: `60` Free + `71` Pro).
 - **Проверка на контроллерах**: протестировано на `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` и `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Безопасность и Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` локальная обработка в RAM, без выгрузки кода в облако, офлайн-лицензии Ed25519 `.lic`.
 
@@ -73,7 +75,7 @@
 - **4096 пинов I/O, фильтр `CFG` (`KrcIoSignals.xml`) и `UserTexts.kxr`**: загрузка `$config.dat`, `$machine.dat`, меток PROFINET/iiQWorks и описаний SmartPAD `UserTexts.kxr`; банки по 128 пинов, переход к `$IN[n]`, Watch SVG-тренды, журнал сообщений SmartPAD (`krl.live.openMessages`), вкладка Health (7 проверок) и Compile Gate с автоповтором.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Инспектор сигналов ввода-вывода и встроенные подсказки" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Инспектор сигналов ввода-вывода и встроенные подсказки" />
 </p>
 
 ### 2. Статический аудит, безопасный авторемонт и миграция `[PRO]`
@@ -82,7 +84,7 @@
 - **Двунаправленная миграция `KSS 5.4–9.3` (`krl.convertToIiqkaFold`)**: `15` профилей KSS (`PDAT`/`LDAT` без `VEL`, `SVEL_CP2`/`SACC_CP2`, `MotionParamSets.dat`), сохранение VKRC VASS-фолдов и линтер **Volkswagen VASS 26 / VKRC** (`Folge`, `UP`, `MakroSps`, `VW_USER 101..501`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif" width="760" alt="Статическая проверка безопасности и типов KRL" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif" width="760" alt="Статическая проверка безопасности и типов KRL" />
 </p>
 
 ### 3. Работа с архивами без распаковки, `.wvs` и `.vcmx` `[PRO]`
@@ -91,7 +93,7 @@
 - **Валидатор `.vcmx` и акты ISO**: проверка взаимоблокировок симуляции `VCMX001–VCMX004` (`krl.inspectWorkcellLayout`, `krl.validateWorkcellSimulation`) и формирование печатных **актов приёмки ISO 10218-1/-2** (`krl.generateReport`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="Сравнение бэкапов SmartPAD и дельта координат" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="Сравнение бэкапов SmartPAD и дельта координат" />
 </p>
 
 ### 4. Блок-схемы, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM G-Code и MCP `[PRO]`
@@ -101,16 +103,16 @@
 - **Локальный MCP-шлюз (`127.0.0.1`)**: чтение диагностики, телеметрии и справочника переменных для Cursor, Claude Code и Windsurf.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif" width="760" alt="Генератор интерактивных блок-схем KUKA KRL" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif" width="760" alt="Генератор интерактивных блок-схем KUKA KRL" />
 </p>
 
 ### 5. Языковой сервер KRL — бесплатно для обучения и некоммерческих задач `[FREE CORE]`
-- Навигация `F12` между `.src` и `.dat`, поиск ссылок, переименование с изоляцией локальных `.dat`, иерархия вызовов и структура модуля (`69` бесплатных команд).
+- Навигация `F12` между `.src` и `.dat`, поиск ссылок, переименование с изоляцией локальных `.dat`, иерархия вызовов и структура модуля (`60` бесплатных команд).
 - Автодополнение и справка по `957` системным переменным, `116+` функциям, `111` структурам, `112` перечислениям и встроенные подсказки I/O.
 - Сворачивание `;FOLD`, точное сохранение `;%{PE}` при форматировании, декодирование `CP1251`/`Windows-1252`, сортировка деклараций, баланс блоков и 6 цеховых цветовых тем.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif" width="760" alt="Умное автодополнение KRL и документация системных переменных" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/syntax-and-lsp/syntax_and_lsp_demo.gif" width="760" alt="Умное автодополнение KRL и документация системных переменных" />
 </p>
 
 > **Честная граница:** KRL Engineering Toolkit дополняет, но **не заменяет** KUKA WorkVisual или iiQWorks.Sim при настройке полевых шин, SafeOperation и финальной заливке проекта на контроллер. Продукт **не является сертифицированным ПО безопасности (Non-SIL / Non-PL)**.

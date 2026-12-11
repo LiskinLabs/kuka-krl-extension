@@ -4,7 +4,7 @@
 
 Ensure your code meets the high standards of automotive manufacturers (VASS, BMW, Stellantis). Industrial standards require clean, optimized codebases with zero unused variables.
 
-![Dead Code Analysis Demo](/media/v1932/free/control-center/control_center_teaser.gif)
+![Dead Code Analysis Demo](/media/v1103/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 
 ## How It Works
 
@@ -20,12 +20,12 @@ Generate a structured codebase health report to show your client or lead enginee
 
 ---
 
-## Limpieza de Código Muerto, Ordenación e Higiene Git (v1.9.33)
+## Limpieza de Código Muerto, Ordenación e Higiene Git (v1.10.3)
 
-![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
-![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)
-![Declarations After Sorting](/media/v1932/free/sort-declarations/sort_after.png)
-![Acceptance Report ISO 10218](/media/v1932/pro/reports-and-acceptance/acceptance_report.png)
+![Auto-Repair & Dead-Code Preview](/media/v1103/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
+![Declarations Before Sorting](/media/v1103/free/sort-declarations/sort_before.png)
+![Declarations After Sorting](/media/v1103/free/sort-declarations/sort_after.png)
+![Acceptance Report ISO 10218](/media/v1103/pro/reports-and-acceptance/acceptance_report.png)
 
 
 > [Ver en la Referencia Completa de Comandos →](/es/guide/command-reference#suite-pro-safe-autorepair-and-cleanup)

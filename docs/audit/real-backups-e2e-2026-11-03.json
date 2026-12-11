@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-11-03T17:42:13.641Z",
+  "root": "<external-customer-backup-root>",
+  "archives": [
+    {
+      "hash": "3e6576a50a544bd68d13d7e98e4de49cc3322f10a244a6cafb0120f667d00a1f",
+      "size": 11373470,
+      "entries": 404,
+      "srcs": 53,
+      "dats": 45,
+      "evts": 7,
+      "signals": 44,
+      "tools": 17,
+      "bases": 33,
+      "robotModel": "KR10R1100 2 C4SR",
+      "kssVersion": "KSS V8.7.3 HF1",
+      "module": "module-1",
+      "points": 28,
+      "foldIntegrityDiagnostics": 0,
+      "cfgNodes": 114
+    },
+    {
+      "hash": "00fbff82320b3b44735d6d8ba90b38fd7f676e64f30672227608b060451c1425",
+      "size": 11387302,
+      "entries": 404,
+      "srcs": 53,
+      "dats": 45,
+      "evts": 7,
+      "signals": 44,
+      "tools": 17,
+      "bases": 33,
+      "robotModel": "KR10R1100 2 C4SR",
+      "kssVersion": "KSS V8.7.3 HF1",
+      "module": "module-1",
+      "points": 28,
+      "foldIntegrityDiagnostics": 0,
+      "cfgNodes": 115
+    }
+  ],
+  "revisionDelta": {
+    "module": "module-1.dat",
+    "modulesCompared": 22,
+    "totalPositions": 379,
+    "changedPositions": 140,
+    "criticalDrift": 116,
+    "deltaKeys": [
+      "A",
+      "B",
+      "C",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "stModule": null,
+    "interlockDeltas": 0,
+    "techPointDeltas": 0,
+    "safetyCritical": 0
+  }
+}

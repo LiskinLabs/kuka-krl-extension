@@ -4,7 +4,7 @@
 
 Гарантируйте соответствие кодовой базы строгим стандартам мировых автопроизводителей (VASS, BMW, Stellantis). Промышленные стандарты требуют чистого и оптимизированного кода без мусорных и неиспользуемых переменных.
 
-![Демонстрация анализа неиспользуемого кода](/media/v1932/free/control-center/control_center_teaser.gif)
+![Демонстрация анализа неиспользуемого кода](/media/v1103/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 
 ## Как это работает
 
@@ -20,12 +20,12 @@ KRL Engineering Toolkit индексирует все рабочее прост�
 
 ---
 
-## Очистка мёртвых переменных, сортировка и гигиена метаданных (v1.9.33)
+## Очистка мёртвых переменных, сортировка и гигиена метаданных (v1.10.3)
 
-![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
-![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)
-![Declarations After Sorting](/media/v1932/free/sort-declarations/sort_after.png)
-![Acceptance Report ISO 10218](/media/v1932/pro/reports-and-acceptance/acceptance_report.png)
+![Предпросмотр автоисправления и очистки мёртвых переменных](/media/v1103/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
+![Declarations Before Sorting](/media/v1103/free/sort-declarations/sort_before.png)
+![Declarations After Sorting](/media/v1103/free/sort-declarations/sort_after.png)
+![Acceptance Report ISO 10218](/media/v1103/pro/reports-and-acceptance/acceptance_report.png)
 
 
 > [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-safe-autorepair-and-cleanup)

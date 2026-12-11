@@ -51,13 +51,13 @@ canlı izleyici dayanıklı bir çift sürücülü iletişim mimarisi kullanır:
 
 ---
 
-## v1.9.33 Görsel İnceleme: Canlı SCADA Paneli, SmartPAD ve Sanal Kontrolör
+## v1.10.3 Görsel İnceleme: Canlı SCADA Paneli, SmartPAD ve Sanal Kontrolör
 
-![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
-![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
-![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
+![Live Controller Monitor Dashboard](/media/v1103/pro/kuka-live-bridge/live_dashboard.png)
+![Live SmartPAD Messages](/media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png)
+![Virtual Controller Status](/media/v1103/free/virtual-controller-setup/virtual_controller_status.png)
 
-<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
 ## v1.10.x Eğitimi: Çevrimiçi Bağlantı, Yedekleme, Deploy ve Çift Yönlü Senkronizasyon
@@ -69,7 +69,7 @@ Sanal **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** kontrolörü üzerinde doğrud
 3. **Düzenle ve `Deploy → Robot`**: Workspace Trust koruması, onay penceresi (`T1, drives OFF`, `R1/cell.src → KRC:/R1/cell.src`), **SHA-256 doğrulaması** ve SmartPAD üzerinde **SPOC** onayı.
 4. **Kontrolör üzerinde düzenleme (`iiQKA.UI`)** ve **`Sync ← Robot`** ile değişiklikleri **Accept / Reject** destekli etkileşimli Diff görünümünden VS Code'a geri alma.
 
-<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 ---
 

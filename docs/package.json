@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "docs:sync": "node scripts/sync_docs_data.mjs",
+    "docs:verify": "node scripts/verify_docs_coverage.mjs",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview"

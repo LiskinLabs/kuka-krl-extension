@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'kuka-landing min-h-dvh transition-colors duration-200 selection:bg-[#FF5E00] selection:text-white',
+      'kuka-landing min-h-dvh selection:bg-[#FF5E00] selection:text-white',
       isDark ? 'bg-[#0D0F12] text-[#E6E8EC]' : 'bg-[#F8F9FB] text-[#111827]'
     ]"
   >
@@ -15,7 +15,7 @@
     <!-- Sticky Header (64px) -->
     <header
       :class="[
-        'sticky top-0 z-40 border-b backdrop-blur-md transition-colors',
+        'sticky top-0 z-40 border-b backdrop-blur-md',
         isDark
           ? 'border-white/[0.08] bg-[#0D0F12]/85'
           : 'border-slate-900/10 bg-[#F8F9FB]/90'
@@ -25,7 +25,7 @@
         <!-- Brand -->
         <a :href="withBase(localePath)" class="flex shrink-0 items-center gap-3">
           <img
-            :src="withBase(isDark ? '/logo-dark.svg' : '/logo-light.svg')"
+            :src="withBase(isDark ? '/sim/logo-dark.svg' : '/sim/logo-light.svg')"
             alt="LiskinLabs"
             width="28"
             height="28"
@@ -224,6 +224,12 @@
           <a @click="mobileMenuOpen = false" :href="withBase(t.header.docsLink)" class="rounded-md px-3 py-2 hover:text-[#FF7A2F]">
             {{ t.header.navItems.docs }}
           </a>
+          <a @click="mobileMenuOpen = false" :href="withBase(`${docLocalePrefix}/guide/command-reference`)" class="rounded-md px-3 py-2 hover:text-[#FF7A2F]">
+            {{ currentLang === 'ru' ? 'Справочник команд (140)' : 'Commands (140)' }}
+          </a>
+          <a @click="mobileMenuOpen = false" :href="withBase(`${docLocalePrefix}/guide/media-gallery`)" class="rounded-md px-3 py-2 hover:text-[#FF7A2F]">
+            {{ currentLang === 'ru' ? 'Витрина медиа (192)' : 'Media Gallery (192)' }}
+          </a>
           <a
             href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"
             target="_blank"
@@ -242,6 +248,19 @@
         <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <!-- Copy Column -->
           <div class="space-y-6 lg:col-span-6">
+            <a
+              :href="withBase(changelogHref)"
+              :class="[
+                'inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                isDark
+                  ? 'border-[#FF5E00]/35 bg-[#FF5E00]/10 text-[#FF8A47] hover:bg-[#FF5E00]/20'
+                  : 'border-[#FF5E00]/35 bg-[#FF5E00]/10 text-[#C2410C] hover:bg-[#FF5E00]/15'
+              ]"
+            >
+              <span class="rounded-full bg-[#FF5E00] px-2 py-0.5 font-mono text-[10px] font-bold text-white">v1.10.3</span>
+              <span>{{ releaseBannerText }} <span aria-hidden="true">→</span></span>
+            </a>
+
             <p :class="['text-xs font-medium sm:text-sm', isDark ? 'text-[#9AA3B2]' : 'text-[#4B5563]']">
               {{ t.hero.eyebrow }}
             </p>
@@ -269,7 +288,7 @@
                 type="button"
                 @click="openTrialDialog"
                 :class="[
-                  'inline-flex min-h-[44px] items-center rounded-md border px-5 py-2.5 text-sm font-semibold transition-colors',
+                  'inline-flex min-h-[44px] items-center rounded-md border px-5 py-2.5 text-sm font-semibold',
                   isDark
                     ? 'border-white/20 bg-[#13161B] text-[#E6E8EC] hover:border-white/35 hover:bg-[#1A1E25]'
                     : 'border-slate-900/20 bg-white text-[#111827] hover:border-slate-900/35 hover:bg-slate-50'
@@ -330,7 +349,7 @@
                     :aria-selected="heroVisualMode === 'screenshots' ? 'true' : 'false'"
                     @click="heroVisualMode = 'screenshots'"
                     :class="[
-                      'rounded-md px-3 py-1.5 font-medium transition-colors',
+                      'rounded-md px-3 py-1.5 font-medium',
                       heroVisualMode === 'screenshots'
                         ? (isDark ? 'bg-[#1F242D] text-white' : 'bg-white text-[#111827] shadow-sm')
                         : (isDark ? 'text-[#9AA3B2] hover:text-white' : 'text-[#4B5563] hover:text-[#111827]')
@@ -344,7 +363,7 @@
                     :aria-selected="heroVisualMode === '3d' ? 'true' : 'false'"
                     @click="heroVisualMode = '3d'"
                     :class="[
-                      'rounded-md px-3 py-1.5 font-medium transition-colors',
+                      'rounded-md px-3 py-1.5 font-medium',
                       heroVisualMode === '3d'
                         ? (isDark ? 'bg-[#1F242D] text-white' : 'bg-white text-[#111827] shadow-sm')
                         : (isDark ? 'text-[#9AA3B2] hover:text-white' : 'text-[#4B5563] hover:text-[#111827]')
@@ -1340,7 +1359,7 @@
           <div class="space-y-3 md:col-span-4">
             <div class="flex items-center gap-2.5">
               <img
-                :src="withBase(isDark ? '/logo-dark.svg' : '/logo-light.svg')"
+                :src="withBase(isDark ? '/sim/logo-dark.svg' : '/sim/logo-light.svg')"
                 alt="LiskinLabs"
                 width="24"
                 height="24"
@@ -1374,6 +1393,10 @@
             </div>
             <ul class="space-y-1.5 text-xs">
               <li><a :href="withBase(t.header.docsLink)" class="hover:text-[#FF7A2F]">{{ t.footer.links.docs }}</a></li>
+              <li><a :href="withBase(`${docLocalePrefix}/guide/command-reference`)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'Все 140 команд' : 'All 140 Commands' }}</a></li>
+              <li><a :href="withBase(`${docLocalePrefix}/guide/media-gallery`)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'Витрина и медиа (192)' : 'Showcase & Media (192)' }}</a></li>
+              <li><a :href="withBase(changelogHref)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'История версий v1.10.3' : 'Changelog v1.10.3' }}</a></li>
+              <li><a :href="withBase('/llms.txt')" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF7A2F]">AI Docs (llms.txt)</a></li>
               <li>
                 <a
                   href="https://sim.liskinlabs.com/"
@@ -1590,9 +1613,10 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { withBase, useData } from 'vitepress'
 import inventoryData from './krl_tools_inventory.json'
+import commandsCatalog from '../data/commands_catalog_v1103.json'
 import { LANDING_LOCALES, LOCALE_PATHS, type LocaleCode, type PricingTier } from './landingI18n'
 
-const { lang } = useData()
+const { lang, isDark: vpIsDark } = useData()
 
 const currentLang = computed<LocaleCode>(() => {
   const val = (lang.value || 'en').toLowerCase()
@@ -1606,6 +1630,19 @@ const currentLang = computed<LocaleCode>(() => {
 
 const t = computed(() => LANDING_LOCALES[currentLang.value] || LANDING_LOCALES.en)
 const localePath = computed(() => LOCALE_PATHS[currentLang.value] || '/')
+const docLocalePrefix = computed(() => (currentLang.value === 'en' ? '' : `/${currentLang.value}`))
+const changelogHref = computed(() => (currentLang.value === 'ru' ? '/ru/guide/changelog' : '/guide/changelog'))
+const releaseBannerText = computed(() => {
+  const map: Record<LocaleCode, string> = {
+    ru: '140 команд · 55 сценариев · 192 медиа · Live VRC Sync & Compile Gate',
+    en: '140 Commands · 55 Workflows · 192 Media · Live VRC Sync & Compile Gate',
+    de: '140 Befehle · 55 Workflows · 192 Medien · Live VRC Sync & Compile Gate',
+    tr: '140 Komut · 55 Senaryo · 192 Medya · Canlı VRC Sync & Compile Gate',
+    es: '140 Comandos · 55 Flujos · 192 Medios · Sync VRC y Compile Gate',
+    it: '140 Comandi · 55 Flussi · 192 Media · Sync VRC e Compile Gate',
+  }
+  return map[currentLang.value] || map.en
+})
 
 const languageOptions: { code: LocaleCode; nativeName: string; path: string }[] = [
   { code: 'ru', nativeName: 'Русский', path: '/ru/' },
@@ -1616,8 +1653,9 @@ const languageOptions: { code: LocaleCode; nativeName: string; path: string }[] 
   { code: 'it', nativeName: 'Italiano', path: '/it/' }
 ]
 
-// 2-State Color Scheme Sync (System default + explicit override in localStorage)
+// 2-State Color Scheme Sync (Unified across LandingPage & VitePress docs)
 const THEME_STORAGE_KEY = 'krl-color-scheme'
+const VP_APPEARANCE_KEY = 'vitepress-theme-appearance'
 const isDark = ref(true)
 let mediaQuery: MediaQueryList | null = null
 
@@ -1626,7 +1664,7 @@ const applySchemeToDom = (dark: boolean, explicitOverride: 'light' | 'dark' | nu
   document.documentElement.classList.toggle('dark', dark)
   const meta = document.querySelector('meta[name="color-scheme"]')
   if (meta) {
-    meta.setAttribute('content', explicitOverride ?? 'light dark')
+    meta.setAttribute('content', explicitOverride ?? (dark ? 'dark' : 'light'))
   }
 }
 
@@ -1634,38 +1672,39 @@ const syncSchemeFromSystemOrStorage = () => {
   if (typeof window === 'undefined') return
   let stored: string | null = null
   try {
-    stored = window.localStorage.getItem(THEME_STORAGE_KEY)
+    const vpStored = window.localStorage.getItem(VP_APPEARANCE_KEY)
+    const krlStored = window.localStorage.getItem(THEME_STORAGE_KEY)
+    stored = (vpStored === 'light' || vpStored === 'dark') ? vpStored : krlStored
   } catch {
     stored = null
   }
   if (stored === 'light' || stored === 'dark') {
-    isDark.value = stored === 'dark'
-    applySchemeToDom(isDark.value, stored)
+    const dark = stored === 'dark'
+    isDark.value = dark
+    vpIsDark.value = dark
+    applySchemeToDom(dark, stored)
     return
   }
-  const prefersDark = mediaQuery ? mediaQuery.matches : true
+  const prefersDark = document.documentElement.classList.contains('dark')
   isDark.value = prefersDark
+  vpIsDark.value = prefersDark
   applySchemeToDom(prefersDark, null)
 }
 
 const toggleTheme = () => {
   const nextDark = !isDark.value
   const target: 'light' | 'dark' = nextDark ? 'dark' : 'light'
-  const systemDark = mediaQuery ? mediaQuery.matches : true
   isDark.value = nextDark
+  vpIsDark.value = nextDark
 
   if (typeof window !== 'undefined') {
     try {
-      if (nextDark === systemDark) {
-        window.localStorage.removeItem(THEME_STORAGE_KEY)
-        applySchemeToDom(nextDark, null)
-      } else {
-        window.localStorage.setItem(THEME_STORAGE_KEY, target)
-        applySchemeToDom(nextDark, target)
-      }
+      window.localStorage.setItem(THEME_STORAGE_KEY, target)
+      window.localStorage.setItem(VP_APPEARANCE_KEY, target)
     } catch {
-      applySchemeToDom(nextDark, target)
+      // ignore storage errors
     }
+    applySchemeToDom(nextDark, target)
   }
 }
 
@@ -1959,16 +1998,28 @@ const onBackdropClick = (e: MouseEvent, closeFn: () => void) => {
   }
 }
 
+const commandMediaById = new Map<string, string>()
+for (const cmd of commandsCatalog.commands as Array<{ id?: string; media?: { gif?: string | null; png?: string[] } }>) {
+  const cmdId = (cmd.id || '').toLowerCase()
+  const src = cmd.media?.gif || cmd.media?.png?.[0]
+  if (cmdId && src) {
+    commandMediaById.set(cmdId, src)
+  }
+}
+
 const getToolMediaSrc = (tool: Partial<InventoryEntry>) => {
   const id = (tool.id || '').toLowerCase()
-  if (id.includes('inlay')) return '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif'
-  if (id.includes('backup') || id.includes('diff')) return '/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif'
-  if (id.includes('definition')) return '/media/v1932/free/smart-symbol-selection/smart_symbol_selection.gif'
-  if (id.includes('signal') || id.includes('io') || id.includes('fieldbus')) return '/media/v1932/free/io-panel-and-rename/io_panel_and_rename.gif'
-  if (id.includes('fold')) return '/media/v1932/free/fold-tools/fold_tools_demo.gif'
-  if (id.includes('flowchart')) return '/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif'
-  if (id.includes('dead') || id.includes('cleanup')) return '/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif'
-  return '/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif'
+  const exact = commandMediaById.get(id)
+  if (exact) return exact
+  if (id.includes('fieldbus') || id.includes('wvs')) return '/media/v1103/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif'
+  if (id.includes('inlay')) return '/media/v1103/free/io-panel-and-rename/io_panel_and_rename.gif'
+  if (id.includes('backup') || id.includes('diff')) return '/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif'
+  if (id.includes('definition')) return '/media/v1103/free/smart-symbol-selection/smart_symbol_selection.gif'
+  if (id.includes('signal') || id.includes('io')) return '/media/v1103/free/io-panel-and-rename/io_panel_and_rename.gif'
+  if (id.includes('fold')) return '/media/v1103/free/fold-tools/fold_tools_demo.gif'
+  if (id.includes('flowchart')) return '/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif'
+  if (id.includes('dead') || id.includes('cleanup')) return '/media/v1103/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif'
+  return '/media/v1103/free/syntax-and-lsp/syntax_and_lsp_demo.gif'
 }
 
 const onMediaError = (e: Event) => {

@@ -1,73 +1,29 @@
-# Model Context Protocol (MCP) & AI Copilot Integration
-
-Connect external AI assistants directly to live industrial robot telemetry and workspace diagnostics.
-
+---
+title: "Model Context Protocol (MCP) AI Bridge — KRL Engineering Toolkit"
+description: "Connect Antigravity, Cursor, and Claude Desktop to your local KUKA KRL workspace, deep_audit, control_flow, and live/telemetry endpoints via krl.mcp.copyConfig and krl.mcp.status."
 ---
 
-## Overview
+# Model Context Protocol (MCP) & AI Copilot Bridge
 
-The **Model Context Protocol (MCP)** is an open standard that enables AI systems to securely interface with development tools and industrial hardware.
+Connect AI coding assistants (**Google Antigravity**, **Cursor**, **Claude Desktop**, **Windsurf**) directly to your local KUKA workspace diagnostics, control-flow AST, and live VRC/KRC telemetry over the local **MCP Bridge (`127.0.0.1`)**.
 
-The KRL Engineering Toolkit features an **embedded local MCP Bridge Server** running on `127.0.0.1`. It connects modern AI programming environments (**Cursor, Google Antigravity, Claude Code CLI, Windsurf**) directly to your KUKA workspace, offline AST diagnostics, and live robot controller telemetry.
+<DocCallout type="note" title="Security-Hardened Local Bridge">
 
-```
-+-------------------------------------------------------------+
-|                      AI Assistant Client                    |
-|          (Cursor / Google Antigravity / Claude Code)        |
-+-------------------------------------------------------------+
-                              |
-                    Model Context Protocol
-                   (JSON-RPC / HTTP Bridge)
-                              |
-                              v
-+-------------------------------------------------------------+
-|             Embedded KUKA KRL MCP Server (127.0.0.1)        |
-|  +---------------------------+ +--------------------------+ |
-|  | Workspace Diagnostics     | | Live Hardware Telemetry  | |
-|  | - AST Syntax Validation   | | - $AXIS_ACT, $POS_ACT    | |
-|  | - Safe Auto-Repair Engine | | - Active Tool / Base     | |
-|  | - Block Balance Guard     | | - SmartPAD Alarm Stream  | |
-|  +---------------------------+ +--------------------------+ |
-+-------------------------------------------------------------+
-                              |
-                     Industrial Network
-                              v
-+-------------------------------------------------------------+
-|                 Physical KUKA Controller                    |
-|           (KR C4 / KR C5 via KUKAVARPROXY & WCF)            |
-+-------------------------------------------------------------+
-```
+As of v1.9.32+, the extension never auto-registers third-party bridge tokens globally. Use `krl.mcp.copyConfig` (`FREE`) to copy clean client JSON, and note that unauthenticated `/health` requests do not expose license tier or workspace paths.
 
----
+</DocCallout>
 
-## Available MCP Tools
+## 1. Setup With `krl.mcp.copyConfig` (`FREE`)
 
-External AI assistants gain access to specialized industrial tools:
-
-| Tool Name | Scope | Capability |
-|---|---|---|
-| `krl_live_telemetry` | Hardware | Reads real-time axes, Cartesian TCP, active tool/base, operating mode, and alarms from running robot |
-| `krl_workspace_diagnostics` | Project | Audits all `.src`, `.dat`, and `.sub` files for unclosed FOLDs, syntax bugs, and kinematic violations |
-| `krl_safe_auto_repair` | Code | Deterministically repairs structural fold mismatches, missing BRAKE commands, and illegal STEP 0 loops |
-| `krl_system_variable_spec` | Knowledge | Retrieves specifications, physical units, and array limits for 957+ KSS system variables |
-| `krl_alarm_lookup` | Diagnostics | Decodes numeric KSS error codes (e.g. `KSS00203`, `KSS01442`) across 6 languages |
-
----
-
-## Connecting External AI Clients
-
-### 1. Automatic Cursor Setup
-When running inside Cursor, the extension automatically registers the local MCP server via `vscode.cursor.mcp.registerServer` on launch with zero manual setup.
-
-### 2. Manual JSON Configuration Export
-Use command `KUKA KRL: Copy MCP Configuration` (`Ctrl+Shift+P`) to copy client-ready JSON configurations:
+1. Run **`KRL: Copy MCP Configuration`** (`krl.mcp.copyConfig`) from the Command Palette (`Ctrl+Shift+P`).
+2. Paste the generated JSON snippet into your Antigravity, Cursor, or Claude Desktop `mcpServers` config:
 
 ```json
 {
   "mcpServers": {
     "kuka-krl": {
-      "command": "node",
-      "args": ["c:/Projects/01_Robotics/kuka-krl-mcp/bin/server.js"],
+      "command": "npx",
+      "args": ["-y", "kuka-krl-mcp"],
       "env": {
         "KUKA_BRIDGE_PORT": "49152"
       }
@@ -76,19 +32,22 @@ Use command `KUKA KRL: Copy MCP Configuration` (`Ctrl+Shift+P`) to copy client-r
 }
 ```
 
-### 3. Open-Source Ecosystem
-* **Standalone Server**: [LiskinLabs/kuka-krl-mcp](https://github.com/LiskinLabs/kuka-krl-mcp) (MIT License)
-* **AI Prompt Rules & Skills**: [LiskinLabs/kuka-krl-skills](https://github.com/LiskinLabs/kuka-krl-skills)
+<ScenarioMediaViewer scenario="free/mcp-config-copy" />
 
----
+## 2. Bridge Status & `PRO` Endpoints (`krl.mcp.status`)
 
-## v1.9.33 Live MCP Bridge Status & Deep Audit Proof
+Run **`KRL: Check MCP Bridge Status`** (`krl.mcp.status`) to inspect active port, PID, and available REST/MCP endpoints:
 
-![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
-![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
-![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.gif)
+| Endpoint | Tier | Capability |
+|---|---|---|
+| `/api/v1/safety/deep_audit` | `PRO` | Deep workspace AST audit returning `UNINIT_MOTION`, `UNBOUNDED_WAIT`, and `PB15142` findings |
+| `/api/v1/analysis/control_flow` | `PRO` | Exports structured subroutine call graphs and conditional branches |
+| `/api/v1/live/telemetry` | `PRO` | Streams active VRC (`127.0.0.1:5018`) or physical controller axes, TCP, mode, and alarms |
+| `krl_system_variable_spec` | `FREE` | Looks up types, units, and read-only rules across 957+ KSS system variables |
 
-<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<ScenarioMediaViewer scenario="pro/mcp-bridge-status" />
 
+## 3. Open-Source MCP Ecosystem
 
-> [Full Command Reference & Step-by-Step Guide →](/guide/command-reference#suite-pro-mcp-bridge-status)
+- **Standalone MCP Server**: [LiskinLabs/kuka-krl-mcp](https://github.com/LiskinLabs/kuka-krl-mcp) (MIT)
+- **KRL AI Rules & Skills**: [LiskinLabs/kuka-krl-skills](https://github.com/LiskinLabs/kuka-krl-skills)

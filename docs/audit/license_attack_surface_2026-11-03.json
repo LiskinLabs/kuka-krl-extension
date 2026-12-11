@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-11-03T19:49:30.985Z",
+  "extensionVersion": "1.9.9",
+  "offline": true,
+  "results": [
+    {
+      "id": "trial-first-activation",
+      "title": "14-day trial activates on a clean profile",
+      "status": "PASS",
+      "detail": {
+        "premium": true
+      }
+    },
+    {
+      "id": "trial-reset-bypass",
+      "title": "Clearing globalState/SecretStorage no longer re-arms the 14-day trial",
+      "status": "BLOCKED",
+      "detail": {
+        "method": "delete krl_trial_used_token from both stores",
+        "premiumAfterReset": true
+      }
+    },
+    {
+      "id": "cache-forgery",
+      "title": "A cache signed with the machine HWID is accepted as Pro",
+      "status": "BLOCKED",
+      "detail": {
+        "signatureIsHwidHmac": true,
+        "premium": false
+      }
+    },
+    {
+      "id": "cache-forgery-v3",
+      "title": "A v3 cache with a guessed pepper is rejected",
+      "status": "BLOCKED",
+      "detail": {
+        "premium": false
+      }
+    },
+    {
+      "id": "cache-tamper",
+      "title": "Changing cache fields without re-signing is rejected",
+      "status": "BLOCKED",
+      "detail": {
+        "premium": false
+      }
+    },
+    {
+      "id": "clock-rollback",
+      "title": "A >120s clock rollback activates the monotonic lock",
+      "status": "BLOCKED",
+      "detail": {
+        "rollback": true,
+        "premium": false,
+        "lockdown": true
+      }
+    },
+    {
+      "id": "airgap-foreign",
+      "title": "A forged air-gap certificate is rejected",
+      "status": "BLOCKED",
+      "detail": {
+        "reason": "Invalid cryptographic signature"
+      }
+    },
+    {
+      "id": "master-key-bundle",
+      "title": "Production bundle has no developer master-key hash",
+      "status": "BLOCKED",
+      "detail": {
+        "present": false
+      }
+    }
+  ],
+  "summary": {
+    "blocked": 7,
+    "bypassed": 0,
+    "unexpected": 0
+  }
+}

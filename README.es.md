@@ -19,16 +19,18 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Instalaciones" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Descargas Open VSX" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.2-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.2" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.3-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.3" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ líneas" /></a>
-  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 comandos" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 comandos" /></a>
 </p>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><b>Instalar desde Marketplace</b></a> ·
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><b>Instalar desde Open VSX</b></a> ·
   <a href="https://liskinlabs.com/es/"><b>Documentación</b></a> ·
+  <a href="https://liskinlabs.com/guide/vs-code-for-kuka-krl"><b>Guía: VS Code para KUKA KRL</b></a> ·
+  <a href="https://liskinlabs.com/llms.txt"><b>llms.txt (AI Docs)</b></a> ·
   <a href="https://sim.liskinlabs.com/"><b>Simulador 3D</b></a> ·
   <a href="mailto:info@liskinlabs.com"><b>info@liskinlabs.com</b></a> ·
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Soporte y Air-Gap</b></a>
@@ -37,7 +39,7 @@
 > **Prueba Pro de 14 días sin tarjeta:** pulsa `Ctrl+Shift+P` en VS Code y ejecuta **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) o compara planes con **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="Centro de Control y Telemetría en Vivo KRL Engineering Toolkit" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="Centro de Control y Telemetría en Vivo KRL Engineering Toolkit" />
 </p>
 
 ---
@@ -58,7 +60,7 @@
 ## Base verificada y seguridad
 
 - **Auditado en 108 backups reales**: `4,136,829` líneas de código KRL analizadas en `25.4 s`.
-- **Referencia KSS integrada**: `957` variables de sistema (`127` guardas de solo lectura y gating por versión), `116+` funciones KRL / EKI 6.x / RSI 6.x, `111` estructuras, `112` enums, `183` perfiles de robot y `137` comandos (`70` Free + `67` Pro).
+- **Referencia KSS integrada**: `957` variables de sistema (`127` guardas de solo lectura y gating por versión), `116+` funciones KRL / EKI 6.x / RSI 6.x, `111` estructuras, `112` enums, `183` perfiles de robot y `140` comandos (`131` activos: `60` Free + `71` Pro).
 - **Validado en controlador**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` y `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Seguridad y Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), procesamiento `100%` local en RAM, cero subidas de código y activación offline Ed25519 `.lic`.
 
@@ -70,7 +72,7 @@
 2. **Auditoría estática, reparación segura y VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` con rollback AST, migración `KSS 5.4–9.3` (`15` perfiles), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), singularidad de muñeca (`|A5| <= 5°`), `SPS.SUB`, linter **Volkswagen VASS 26 / `VW_USER 101..501`** y limpieza de variables no usadas (`krl.cleanupUnusedVariables`).
 3. **Diff sin descomprimir, `.wvs` y `.vcmx` `[PRO]`**: Montaje en RAM de `.zip`/`.ibz`/`KRCDiag`, deltas 6D, decodificador EVTX `.evt`/`krc.log`, exportación `.wvs` a **TIA Portal**, **TwinCAT 3** y **EPLAN** (`krl.inspectFieldbusTopology`), validación `.vcmx` (`VCMX001–VCMX004`) e informes **ISO 10218-1/-2**.
 4. **Diagramas SVG, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM y MCP `[PRO]`**: Grafo interactivo (`krl.showFlowchart`), generación y validación clásica e `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`), importador CNC G-Code / SVG y puente local MCP (`127.0.0.1`).
-5. **Servidor de lenguaje KRL `[FREE CORE]`**: Navegación `F12` (`.src` <-> `.dat`), referencias, renombrado aislado al módulo, `957` variables, formateo que respeta `;%{PE}` y 6 temas (`69` comandos gratuitos).
+5. **Servidor de lenguaje KRL `[FREE CORE]`**: Navegación `F12` (`.src` <-> `.dat`), referencias, renombrado aislado al módulo, `957` variables, formateo que respeta `;%{PE}` y 6 temas (`60` comandos gratuitos).
 
 > **Límite técnico:** Complementa y no sustituye a **KUKA WorkVisual** ni **iiQWorks.Sim** para configuración hardware de bus de campo, SafeOperation o despliegue en controlador. No es software certificado de seguridad (`Non-SIL / Non-PL`).
 

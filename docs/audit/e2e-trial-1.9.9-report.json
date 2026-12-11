@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "startedAt": "2026-11-03T20:17:16.418Z",
+  "finishedAt": "2026-11-03T20:17:19.748Z",
+  "mode": "vsix",
+  "workspace": "<scratch-workspace>",
+  "notes": {
+    "trialAudit": {
+      "first": "",
+      "second": "not checked in installed host",
+      "proUnlocked": true
+    },
+    "extensionPath": "<installed-extension>"
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "name": "trial activates once and unlocks Pro",
+      "ok": true,
+      "ms": 3329
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Liskin Labs — KUKA KRL Command Catalog</title>
+<style>
+  :root { color-scheme: dark; --bg:#080d13; --panel:#0f1721; --line:#253447; --text:#e7eef7; --muted:#8ea3b8; --accent:#4da3ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", Arial, sans-serif; }
+  header { padding:48px clamp(20px,5vw,72px) 24px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 8px; font-size:clamp(28px,4vw,52px); }
+  p { color:var(--muted); margin:0; max-width:980px; }
+  .toolbar { position:sticky; top:0; z-index:2; display:flex; gap:10px; flex-wrap:wrap; padding:16px clamp(20px,5vw,72px); background:rgba(8,13,19,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(10px); }
+  .reel { margin:28px clamp(20px,5vw,72px) 0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--panel); }
+  .reel img { display:block; width:100%; max-height:520px; object-fit:cover; object-position:top; }
+  .reel .reelMeta { display:flex; justify-content:space-between; gap:16px; padding:12px 16px; color:var(--muted); font-size:13px; }
+  .reel a { color:var(--accent); text-decoration:none; }
+  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:18px clamp(20px,5vw,72px) 0; }
+  .shots a { display:block; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel); }
+  .shots img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; }
+  @media (max-width:900px) { .shots { grid-template-columns:1fr; } }
+  button, input { border:1px solid var(--line); background:var(--panel); color:var(--text); padding:9px 13px; border-radius:8px; font:inherit; }
+  button.active { border-color:var(--accent); color:var(--accent); }
+  input { min-width:min(360px,100%); }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; padding:28px clamp(20px,5vw,72px) 80px; }
+  .card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; transition:transform .15s ease, border-color .15s ease; }
+  .card:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .card img { width:100%; display:block; aspect-ratio:1200/630; object-fit:cover; }
+  .meta { padding:12px 14px; display:flex; justify-content:space-between; gap:12px; font-size:12px; color:var(--muted); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KUKA KRL Command Catalog (v1.9.33 — 137 Commands)</h1>
+  <p>Актуальная 6-язычная документация всех 137 команд с HD-видео MP4, GIF-анимациями, примерами «До/После» и практическими сценариями:
+    <a href="/guide/command-reference" style="color:#ff5e00;font-weight:700;">EN</a> ·
+    <a href="/ru/guide/command-reference" style="color:#ff5e00;font-weight:700;">RU</a> ·
+    <a href="/de/guide/command-reference" style="color:#ff5e00;font-weight:700;">DE</a> ·
+    <a href="/es/guide/command-reference" style="color:#ff5e00;font-weight:700;">ES</a> ·
+    <a href="/it/guide/command-reference" style="color:#ff5e00;font-weight:700;">IT</a> ·
+    <a href="/tr/guide/command-reference" style="color:#ff5e00;font-weight:700;">TR</a>
+  </p>
+</header>
+<section class="reel">
+  <img src="media/vscode-workflow-clean.gif" alt="Реальная запись VS Code: палитра, Control Center, дерево команд"/>
+  <div class="reelMeta"><span>Реальная запись VS Code: Command Palette → Control Center → дерево KUKA Commands.</span><span><a href="media/vscode-workflow-clean.mp4">MP4</a> · <a href="media/vscode-control-center.png">PNG</a></span></div>
+</section>
+<section class="shots">
+  <a href="media/vscode-flowchart-clean.gif"><img src="media/vscode-flowchart.png" alt="Flowchart в реальном VS Code"/></a>
+  <a href="media/vscode-backup-clean.gif"><img src="media/vscode-backup.png" alt="Backup Archive Explorer в реальном VS Code"/></a>
+  <a href="media/vscode-palette.png"><img src="media/vscode-palette.png" alt="Command Palette с KUKA командами"/></a>
+</section>
+<div class="toolbar">
+  <input id="q" placeholder="Поиск по команде, названию, описанию..."/>
+  <button data-filter="all" class="active">Все</button>
+  <button data-filter="free">FREE</button>
+  <button data-filter="pro">PRO</button>
+  <button data-filter="palette">Palette</button>
+  <button data-filter="tree">Tree</button>
+  <button data-filter="cc">Control Center</button>
+  <button data-filter="hidden">Hidden</button>
+</div>
+<main id="grid">
+<a class="card" href="cards/live-open-dashboard.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.live.opendashboard открыть панель управления онлайн-контроллером krc open live krc controller dashboard мониторинг krc2/krc4/krc5 в реальном времени (только чтение): координаты, токи, сообщения smartpad, стек вызовов">
+  <img loading="lazy" src="cards/live-open-dashboard.svg" alt="Открыть панель управления онлайн-контроллером KRC"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/live-connect.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.live.connect подключиться к онлайн-контроллеру krc connect to live krc controller установить безопасное соединение телеметрии (только чтение) с физическим или виртуальным контроллером krc">
+  <img loading="lazy" src="cards/live-connect.svg" alt="Подключиться к онлайн-контроллеру KRC"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/open-backup-zip-explorer.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.openbackupzipexplorer открыть и исследовать архив бэкапа krc (.zip) open &amp; inspect krc backup archive (.zip) прямой просмотр и инспекция архивов бэкапов krc и krcdiag без распаковки">
+  <img loading="lazy" src="cards/open-backup-zip-explorer.svg" alt="Открыть и исследовать архив бэкапа KRC (.zip)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/mount-backup-zip-as-project.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.mountbackupzipasproject открыть бэкап .zip как проект (с авто-сохранением в архив) open krc backup .zip as live project (auto-sync to archive) смонтировать архив в проект с прозрачным авто-сохранением в .zip по ctrl+s">
+  <img loading="lazy" src="cards/mount-backup-zip-as-project.svg" alt="Открыть бэкап .ZIP как проект (с авто-сохранением в архив)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/generate-report.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.generatereport сформировать отчёт качества кода generate acceptance report сформировать итоговый отчёт качества кода для сдачи заказчику">
+  <img loading="lazy" src="cards/generate-report.svg" alt="Сформировать отчёт качества кода"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/generate-acceptance-report.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.generateacceptancereport сформировать протокол приёмки робота (abnahmeprotokoll) generate robot acceptance protocol (abnahmeprotokoll) формирование официального протокола сдачи-приёмки ячейки робота (iso 10218-1/2)">
+  <img loading="lazy" src="cards/generate-acceptance-report.svg" alt="Сформировать протокол приёмки робота (Abnahmeprotokoll)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/show-flowchart.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.showflowchart интерактивная блок-схема krl (flowchart) show control flow graph (flowchart) интерактивная блок-схема и граф логики krl">
+  <img loading="lazy" src="cards/show-flowchart.svg" alt="Интерактивная блок-схема KRL (Flowchart)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/show-io-matrix.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.showiomatrix матрица сигналов i/o и детектор коллизий visual i/o signal matrix &amp; overlap detector матрица сигналов $in/$out, расчет битовых диапазонов и детектор перекрывающихся адресов">
+  <img loading="lazy" src="cards/show-io-matrix.svg" alt="Матрица сигналов I/O и детектор коллизий"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/sync-points-to-dat.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.syncpointstodat авто-синхронизация недостающих точек и inline forms в .dat auto-sync missing points &amp; inline forms to .dat сканирует активный .src файл на команды движения и inline forms, автоматически генерируя недостающие точки в .dat">
+  <img loading="lazy" src="cards/sync-points-to-dat.svg" alt="Авто-синхронизация недостающих точек и Inline Forms в .dat"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/split-program.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.splitprogram разделить большую cam-программу на подпрограммы split large cam program into subprograms разбиение больших траекторий на подпрограммы с сохранением целостности fold и инициализаций">
+  <img loading="lazy" src="cards/split-program.svg" alt="Разделить большую CAM-программу на подпрограммы"/>
+  <div class="meta"><span>KRL CAM</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/convert-legacy-to-spline.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.convertlegacytospline конвертировать в сплайны (kss 8.6+ / 8.7) convert legacy motions to modern splines (kss 8.6+ / 8.7) обновить ptp/lin/circ в современные sptp/slin/scirc со сглаживанием">
+  <img loading="lazy" src="cards/convert-legacy-to-spline.svg" alt="Конвертировать в сплайны (KSS 8.6+ / 8.7)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/open-control-center.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.opencontrolcenter открыть kuka control center open kuka control center открыть главную панель управления kuka control center">
+  <img loading="lazy" src="cards/open-control-center.svg" alt="Открыть KUKA Control Center"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Editor context</span></div>
+</a>
+<a class="card" href="cards/error-lens-toggle.svg" data-pro="false" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.errorlens.toggle error lens: включить/выключить подсветку error lens: toggle (enable/disable) отображение ошибок компилятора в строках кода">
+  <img loading="lazy" src="cards/error-lens-toggle.svg" alt="Error Lens: Включить/выключить подсветку"/>
+  <div class="meta"><span>KRL</span><span>FREE · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/error-lens-toggle-inline-message.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.errorlens.toggleinlinemessage error lens: включить/выключить текст в строке error lens: toggle inline message text error lens: toggle inline message text">
+  <img loading="lazy" src="cards/error-lens-toggle-inline-message.svg" alt="Error Lens: Включить/выключить текст в строке"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/error-lens-search-for-problem.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.errorlens.searchforproblem error lens: найти решение ошибки в интернете error lens: search problem on web error lens: search problem on web">
+  <img loading="lazy" src="cards/error-lens-search-for-problem.svg" alt="Error Lens: Найти решение ошибки в интернете"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/error-lens-disable-line.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.errorlens.disableline error lens: подавить предупреждение на текущей строке error lens: suppress diagnostic on current line error lens: suppress diagnostic on current line">
+  <img loading="lazy" src="cards/error-lens-disable-line.svg" alt="Error Lens: Подавить предупреждение на текущей строке"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/error-lens-copy-problem-code.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.errorlens.copyproblemcode error lens: скопировать код ошибки error lens: copy problem code error lens: copy problem code">
+  <img loading="lazy" src="cards/error-lens-copy-problem-code.svg" alt="Error Lens: Скопировать код ошибки"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/error-lens-copy-problem-message.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.errorlens.copyproblemmessage error lens: скопировать текст ошибки error lens: copy problem message error lens: copy problem message">
+  <img loading="lazy" src="cards/error-lens-copy-problem-message.svg" alt="Error Lens: Скопировать текст ошибки"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/live-fetch-backup.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.live.fetchbackup автономный горячий бэкап с krc (.zip) autonomous online backup from krc (.zip) снятие полного архива резервной копии (.zip) напрямую с контроллера krc в режиме только чтения">
+  <img loading="lazy" src="cards/live-fetch-backup.svg" alt="Автономный горячий бэкап с KRC (.zip)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/start-trial.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.starttrial активировать 14-дневный бесплатный pro триал start 14-day pro free trial активация бесплатного ознакомительного периода pro">
+  <img loading="lazy" src="cards/start-trial.svg" alt="Активировать 14-дневный бесплатный Pro триал"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/activate-offline-license.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.activateofflinelicense активировать air-gapped офлайн-лицензию activate air-gapped offline license ввод офлайн-лицензии для изолированных производственных сетей">
+  <img loading="lazy" src="cards/activate-offline-license.svg" alt="Активировать Air-Gapped офлайн-лицензию"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/activate-license.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.activatelicense активировать pro-лицензию activate pro license ввести лицензионный ключ krl pro">
+  <img loading="lazy" src="cards/activate-license.svg" alt="Активировать Pro-лицензию"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree</span></div>
+</a>
+<a class="card" href="cards/analyze-point-deviations.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.analyzepointdeviations анализ отклонения точек от соседей (излом и смещение шва) analyze point deviation from neighbours (seam jitter &amp; deflection) анализ излома, смещения сварного шва и отклонения от соседних точек">
+  <img loading="lazy" src="cards/analyze-point-deviations.svg" alt="Анализ отклонения точек от соседей (Излом и смещение шва)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/validate-workcell-simulation.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.validateworkcellsimulation аудит и авторемонт симуляции workcell simulator vcmx (vcmx001-vcmx004) validate &amp; auto-repair workcell simulator vcmx simulation (vcmx001-vcmx004) детектирование и безопасный авторемонт 4 фатальных багов симуляции (vcmx001-vcmx004) с бэкапом .bk">
+  <img loading="lazy" src="cards/validate-workcell-simulation.svg" alt="Аудит и авторемонт симуляции Workcell Simulator VCMX (VCMX001-VCMX004)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/validate-eki-xml.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.validateekixml валидатор xml-схем ethernetkrl (eki) validate ethernetkrl (eki) xml schema проверить xml-схемы обмена ethernetkrl">
+  <img loading="lazy" src="cards/validate-eki-xml.svg" alt="Валидатор XML-схем EthernetKRL (EKI)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/activate-file-icons.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.activatefileicons включить иконки файлов krl (.src, .dat, .sub, .kfd) activate krl file icons (.src, .dat, .sub, .kfd) activate krl file icons (.src, .dat, .sub, .kfd)">
+  <img loading="lazy" src="cards/activate-file-icons.svg" alt="Включить иконки файлов KRL (.src, .dat, .sub, .kfd)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/toggle-git-lens-inline-blame.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.togglegitlensinlineblame включить/выключить строку автора gitlens в коде toggle gitlens inline blame annotations toggle gitlens inline blame annotations">
+  <img loading="lazy" src="cards/toggle-git-lens-inline-blame.svg" alt="Включить/выключить строку автора GitLens в коде"/>
+  <div class="meta"><span>KRL</span><span>FREE · Control Center</span></div>
+</a>
+<a class="card" href="cards/open-all-event-logs.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.openalleventlogs все логи событий kuka (единый таймлайн) open all kuka event logs (unified timeline) сканирование рабочей области и архивов krcdiag для сводного анализа логов событий kuka">
+  <img loading="lazy" src="cards/open-all-event-logs.svg" alt="Все логи событий KUKA (Единый таймлайн)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/open-kfd-command-dialog.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.openkfdcommanddialog вставить / редактировать kfd inline-форму (каталог команд krl) insert / edit kfd inline command form (krl command catalog) открыть интерактивный мастер форм команд kfd и генератор синтаксиса">
+  <img loading="lazy" src="cards/open-kfd-command-dialog.svg" alt="Вставить / Редактировать KFD Inline-форму (Каталог команд KRL)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/insert-fold.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.insertfold вставить fold-регион insert fold region обернуть выделенный код в промышленный блок fold ... endfold">
+  <img loading="lazy" src="cards/insert-fold.svg" alt="Вставить FOLD-регион"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/insert-collision-guard.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.insertcollisionguard вставить защиту от коллизий (collisionguard) insert collisionguard / torque envelope обернуть движение в триггеры контроля момента $coll_mon">
+  <img loading="lazy" src="cards/insert-collision-guard.svg" alt="Вставить защиту от коллизий (CollisionGuard)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/insert-point-on-path.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.insertpointonpath вставить точку на траектории на расстоянии (мм / %, lin и circ slerp) insert point on path at distance (mm / %, lin &amp; circ slerp) вставить промежуточную точку на траектории (мм / %, lin и circ slerp)">
+  <img loading="lazy" src="cards/insert-point-on-path.svg" alt="Вставить точку на траектории на расстоянии (мм / %, LIN и CIRC SLERP)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/export-backup-zip.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.exportbackupzip выгрузить бэкап проекта krl (.zip) export project krl backup (.zip) упаковать весь открытый проект krl в zip-архив">
+  <img loading="lazy" src="cards/export-backup-zip.svg" alt="Выгрузить бэкап проекта KRL (.zip)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/generate-eki-code.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.generateekicode генератор krl-обработчика ethernetkrl generate ethernetkrl communication handler сгенерировать подпрограмму krl для сетевого обмена ethernetkrl">
+  <img loading="lazy" src="cards/generate-eki-code.svg" alt="Генератор KRL-обработчика EthernetKRL"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/open-snippet-generator.svg" data-pro="false" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.opensnippetgenerator генератор сниппетов и траекторий krl krl snippet &amp; motion generator интерактивные схемы траекторий и мастер сниппетов">
+  <img loading="lazy" src="cards/open-snippet-generator.svg" alt="Генератор сниппетов и траекторий KRL"/>
+  <div class="meta"><span>KRL</span><span>FREE · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/deactivate-license.svg" data-pro="false" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.deactivatelicense деактивировать pro-лицензию deactivate pro license деактивировать текущую лицензию на этом компьютере">
+  <img loading="lazy" src="cards/deactivate-license.svg" alt="Деактивировать Pro-лицензию"/>
+  <div class="meta"><span>KRL</span><span>FREE · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/prompt-vkrc-pro.svg" data-pro="true" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.promptvkrcpro действия контроллера робота volkswagen kuka (vkrc)... volkswagen kuka robot controller (vkrc) actions... действия контроллера робота volkswagen kuka (vkrc)...">
+  <img loading="lazy" src="cards/prompt-vkrc-pro.svg" alt="Действия контроллера робота Volkswagen KUKA (VKRC)..."/>
+  <div class="meta"><span>KRL</span><span>PRO · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/open-event-log.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.openeventlog декодер и просмотр логов kuka (.evt) decode &amp; view kuka event log (.evt) декодирование бинарных логов krc (.evt) с расшифровкой сообщений kss (en/ru)">
+  <img loading="lazy" src="cards/open-event-log.svg" alt="Декодер и просмотр логов KUKA (.evt)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/deploy-to-virtual-controller.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.deploytovirtualcontroller деплой активной программы в виртуальный контроллер deploy active program to virtual controller копирование текущего .src/.dat в рабочую директорию krc\r1\program контроллера">
+  <img loading="lazy" src="cards/deploy-to-virtual-controller.svg" alt="Деплой активной программы в виртуальный контроллер"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/show-line-blame-details.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.showlineblamedetails детали автора строки krl (git blame) show krl line git blame details кто, когда и в каком коммите изменил текущую строку или точку">
+  <img loading="lazy" src="cards/show-line-blame-details.svg" alt="Детали автора строки KRL (Git Blame)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/run-dynamic-analysis.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.rundynamicanalysis динамический анализ траектории и сингулярностей run dynamic trajectory &amp; singularity analysis анализ сингулярностей (a5 ≈ 0°, плечо, вылет), скоростей осей (kss01123), гонок сигналов и блокировок">
+  <img loading="lazy" src="cards/run-dynamic-analysis.svg" alt="Динамический анализ траектории и сингулярностей"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/estimate-motion-stats.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.estimatemotionstats длина траектории и статистика движений/сварки trajectory path length &amp; motion stats расчет длины траектории в метрах, сегментация ptp/lin/circ, длина сварных швов и время горения дуги">
+  <img loading="lazy" src="cards/estimate-motion-stats.svg" alt="Длина траектории и статистика движений/сварки"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/import-offline-license-file.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.importofflinelicensefile загрузить файл офлайн-лицензии (.lic) import offline license file (.lic) выбрать и активировать файл криптографического сертификата офлайн-лицензии (.lic)">
+  <img loading="lazy" src="cards/import-offline-license-file.svg" alt="Загрузить файл офлайн-лицензии (.lic)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/request-corporate-invoice.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.requestcorporateinvoice запросить официальный b2b счет / angebot (pdf &amp; eu vat 0%) request corporate quote / invoice (angebot) формирование коммерческого предложения и счета для компании">
+  <img loading="lazy" src="cards/request-corporate-invoice.svg" alt="Запросить официальный B2B счет / Angebot (PDF &amp; EU VAT 0%)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Control Center</span></div>
+</a>
+<a class="card" href="cards/launch-virtual-controller.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.launchvirtualcontroller запуск виртуального контроллера (vm) launch virtual controller (vm) запуск виртуального контроллера krc в vmware workstation / player">
+  <img loading="lazy" src="cards/launch-virtual-controller.svg" alt="Запуск виртуального контроллера (VM)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/mirror-trajectory.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.mirrortrajectory зеркалирование траектории и координат (6d) mirror trajectory &amp; coordinates (6d kinematics) зеркальное отражение точек по плоскостям x, y или z с инверсией битов status/turn">
+  <img loading="lazy" src="cards/mirror-trajectory.svg" alt="Зеркалирование траектории и координат (6D)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/import-gcode-to-krl.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.importgcodetokrl импорт cam cnc g-code (.nc/.gcode) и контуров svg (.svg) в krl import cam cnc g-code (.nc/.gcode) or vector svg (.svg) to krl конвертация уп чпу g-code (.nc/.gcode) и векторных контуров (.svg) в модули .src + .dat">
+  <img loading="lazy" src="cards/import-gcode-to-krl.svg" alt="Импорт CAM CNC G-Code (.nc/.gcode) и контуров SVG (.svg) в KRL"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/scaffold-krc-files.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.scaffoldkrcfiles инициализировать структуру проекта krc initialize krc workspace skeleton создать clean-room структуру krc/r1/program со стартовым модулем .src и .dat">
+  <img loading="lazy" src="cards/scaffold-krc-files.svg" alt="Инициализировать системные файлы KSS 8.7"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/inspect-workcell-layout.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.inspectworkcelllayout инспектор 3d-ячейки workcell simulator / workcell package (.vcmx / layout.rsc) inspect workcell simulator / vcmx simulation workcell (.vcmx / layout.rsc) анализ узлов, сигналов, транспортных связей и подпрограмм робота в .vcmx / layout.rsc">
+  <img loading="lazy" src="cards/inspect-workcell-layout.svg" alt="Инспектор 3D-ячейки Workcell Simulator / Workcell Package (.vcmx / layout.rsc)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/inspect-fieldbus-topology.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.inspectfieldbustopology инспектор топологии шин и kop опций controller (.wvs) inspect controller (.wvs) bus topology &amp; kop catalogs анализ архивов проектов controller .wvs/.wvps: каталог опций kop, топология шин ethercat/profinet и маппинг сигналов i/o">
+  <img loading="lazy" src="cards/inspect-fieldbus-topology.svg" alt="Инспектор топологии шин и KOP опций Controller (.wvs)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/fix-all-safe-issues-in-file.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.fixallsafeissuesinfile исправить все безопасные ошибки krl в файле (с diff review) fix all safe krl issues in file (with diff review) пакетное детерминированное исправление безопасных огрехов (brake, bas payload, bom, fold, step 0, c_dis, trailing spaces) с monaco diff review">
+  <img loading="lazy" src="cards/fix-all-safe-issues-in-file.svg" alt="Исправить все безопасные ошибки KRL в файле (с Diff Review)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree</span></div>
+</a>
+<a class="card" href="cards/view-line-history.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.viewlinehistory история изменений выделенных строк (git log -l) view selected lines history (git log -l) view selected lines history (git log -l)">
+  <img loading="lazy" src="cards/view-line-history.svg" alt="История изменений выделенных строк (git log -L)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Editor context</span></div>
+</a>
+<a class="card" href="cards/view-file-history.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.viewfilehistory история изменений файла и сравнение ревизий (git) view krl file history &amp; compare revisions пошаговый анализ истории коммитов открытого файла krl">
+  <img loading="lazy" src="cards/view-file-history.svg" alt="История изменений файла и сравнение ревизий (Git)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/calibrate-base-npoint-svd.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.calibratebasenpointsvd калибровка базы по n реперным точкам (лазерный трекер / svd) calibrate base from n reference points (laser tracker svd solver) расчет оптимального base-фрейма по методу кабша (svd) из n реперных точек">
+  <img loading="lazy" src="cards/calibrate-base-npoint-svd.svg" alt="Калибровка базы по N реперным точкам (Лазерный трекер / SVD)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/show-calculator.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.showcalculator калькулятор фреймов kuka krl frame calculator krl frame calculator">
+  <img loading="lazy" src="cards/show-calculator.svg" alt="Калькулятор фреймов KUKA"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center / Editor context / Explorer context</span></div>
+</a>
+<a class="card" href="cards/convert-krc-vkrc.svg" data-pro="true" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.convertkrcvkrc конвертер программ krc &lt;-&gt; volkswagen vkrc (folge / up + fk) convert program krc &lt;-&gt; volkswagen vkrc (folge / up + fk) конвертация программ между стандартами krc и volkswagen vkrc">
+  <img loading="lazy" src="cards/convert-krc-vkrc.svg" alt="Конвертер программ KRC &lt;-&gt; Volkswagen VKRC (Folge / UP + FK)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/convert-to-iiqka-fold.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.converttoiiqkafold конвертировать в iiqka motion fold convert selection to iiqka motion fold преобразовать команду движения в стандартный fold формата iiqka / kss">
+  <img loading="lazy" src="cards/convert-to-iiqka-fold.svg" alt="Конвертировать в iiQKA Motion Fold"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/open-customer-portal.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.opencustomerportal личный кабинет и инвойсы (dodo payments) open customer portal &amp; invoices (dodo payments) открыть портал биллинга и инвойсов dodo payments">
+  <img loading="lazy" src="cards/open-customer-portal.svg" alt="Личный кабинет и инвойсы (Dodo Payments)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/generate-vision-calibration.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.generatevisioncalibration мастер калибровки технического зрения hand-eye (9 точек) generate 2d/3d vision hand-eye calibration grid (9-pose pyramid) генерация 9-точечной пирамиды калибровки камеры eye-in-hand / eye-to-hand с расчетом углов эйлера">
+  <img loading="lazy" src="cards/generate-vision-calibration.svg" alt="Мастер калибровки технического зрения Hand-Eye (9 точек)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/array-assistant.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.arrayassistant мастер создания массивов krl (1d/2d/3d) krl array assistant (1d/2d/3d generator) генерация объявлений decl и циклов инициализации 1d/2d/3d массивов krl">
+  <img loading="lazy" src="cards/array-assistant.svg" alt="Мастер создания массивов KRL (1D/2D/3D)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/configure-robot-image-catalog-path.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.configurerobotimagecatalogpath настроить путь к kuka controller... configure kuka controller path... configure kuka controller path...">
+  <img loading="lazy" src="cards/configure-robot-image-catalog-path.svg" alt="Настроить путь к KUKA Controller..."/>
+  <div class="meta"><span>KRL</span><span>FREE · Control Center</span></div>
+</a>
+<a class="card" href="cards/configure-virtual-controller.svg" data-pro="true" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.configurevirtualcontroller настроить путь к виртуальному контроллеру... configure virtual controller path... указать путь к виртуальной машине (.vmx) контроллера">
+  <img loading="lazy" src="cards/configure-virtual-controller.svg" alt="Настроить путь к виртуальному контроллеру..."/>
+  <div class="meta"><span>KRL</span><span>PRO · Control Center</span></div>
+</a>
+<a class="card" href="cards/insert-spline-block.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.insertsplineblock обернуть в сплайн-блок (spline block) wrap in modern spline block создать непрерывный блок сплайн-траектории spline ... endspline">
+  <img loading="lazy" src="cards/insert-spline-block.svg" alt="Обернуть в сплайн-блок (SPLINE Block)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/tool-base-overview.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.toolbaseoverview обзор координат tool и base (tool/base_data) tool &amp; base coordinate overview (tool/base_data) инспекция и экспорт кинематических фреймов tool_data[1..64] и base_data[1..32]">
+  <img loading="lazy" src="cards/tool-base-overview.svg" alt="Обзор координат Tool и Base (TOOL/BASE_DATA)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/fleet-explorer-refresh.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.fleetexplorer.refresh обновить kuka fleet robot explorer refresh kuka fleet robot explorer refresh kuka fleet robot explorer">
+  <img loading="lazy" src="cards/fleet-explorer-refresh.svg" alt="Обновить KUKA Fleet Robot Explorer"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/refresh-ioview.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.refreshioview обновить панель i/o refresh i/o view обновить дерево сигналов i/o">
+  <img loading="lazy" src="cards/refresh-ioview.svg" alt="Обновить панель I/O"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center / Explorer context</span></div>
+</a>
+<a class="card" href="cards/review-reject-all.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.review.rejectall отклонить все изменения во всех документах reject all changes in all files reject all changes in all files">
+  <img loading="lazy" src="cards/review-reject-all.svg" alt="Отклонить все изменения во всех документах"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Editor context</span></div>
+</a>
+<a class="card" href="cards/review-reject.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.review.reject отклонить изменение reject change reject change">
+  <img loading="lazy" src="cards/review-reject.svg" alt="Отклонить изменение"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Editor context</span></div>
+</a>
+<a class="card" href="cards/live-disconnect.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.live.disconnect отключить связь с контроллером krc disconnect live krc controller завершить сеанс онлайн-телеметрии с контроллером krc">
+  <img loading="lazy" src="cards/live-disconnect.svg" alt="Отключить связь с контроллером KRC"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/view-git-graph.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.viewgitgraph открыть граф ревизий krl и таймлайн точек open krl revision graph &amp; point timeline интерактивная шкала изменений логики и правок точек .dat">
+  <img loading="lazy" src="cards/view-git-graph.svg" alt="Открыть граф ревизий KRL и таймлайн точек"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/open-point-table-editor.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.openpointtableeditor открыть таблицу точек krl и fk/ik редактор (пересчет tool/base) open krl point table &amp; fk/ik live editor (tool/base recalculation) открыть интерактивную таблицу точек krl и пересчет tool/base">
+  <img loading="lazy" src="cards/open-point-table-editor.svg" alt="Открыть таблицу точек KRL и FK/IK редактор (Пересчет Tool/Base)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/send-selection-to-chat.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.sendselectiontochat отправить выделенный фрагмент в kuka ai copilot send selection to kuka ai copilot send selection to kuka ai copilot">
+  <img loading="lazy" src="cards/send-selection-to-chat.svg" alt="Отправить выделенный фрагмент в KUKA AI Copilot"/>
+  <div class="meta"><span>KRL</span><span>FREE · Editor context</span></div>
+</a>
+<a class="card" href="cards/send-to-developer.svg" data-pro="false" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.sendtodeveloper отправить разработчику… send to developer… отправить разработчику (сильвестру) 3 отчета .md: паспорт робота, логи среды и аудит качества">
+  <img loading="lazy" src="cards/send-to-developer.svg" alt="Отправить разработчику…"/>
+  <div class="meta"><span>KRL</span><span>FREE · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/clean-git-metadata.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.cleangitmetadata очистка git-метаданных controller clean controller git metadata очистить заголовки &amp;access, &amp;rel, &amp;param для чистых git-коммитов">
+  <img loading="lazy" src="cards/clean-git-metadata.svg" alt="Очистка Git-метаданных Controller"/>
+  <div class="meta"><span>KRL</span><span>FREE · Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/batch-shift-points.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.batchshiftpoints пакетное смещение точек (tool/base/vector) batch shift points (tool/base/vector) применить геометрический оператор (:) или дельта-сдвиг к точкам в .src и .dat">
+  <img loading="lazy" src="cards/batch-shift-points.svg" alt="Пакетное смещение точек (Tool/Base/Vector)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/rename-signal.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.renamesignal переименовать сигнал (алиас) rename signal (set alias) присвоить или изменить псевдоним сигнала ввода-вывода $in/$out">
+  <img loading="lazy" src="cards/rename-signal.svg" alt="Переименовать сигнал (алиас)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/safety-lens-toggle.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.safetylens.toggle переключить krl inline safety lens toggle krl inline safety lens отображение диагностик безопасности прямо в редакторе">
+  <img loading="lazy" src="cards/safety-lens-toggle.svg" alt="Переключить KRL Inline Safety Lens"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/toggle-protect-folds.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.toggleprotectfolds переключить режим защиты фолдов (protect folds) toggle protect folds mode (lock ;fold interior) блокировать или разблокировать тело ;fold от случайного изменения">
+  <img loading="lazy" src="cards/toggle-protect-folds.svg" alt="Переключить режим защиты фолдов (Protect Folds)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/toggle-auto-select-symbol.svg" data-pro="false" data-palette="false" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.toggleautoselectsymbol переключить умное автовыделение символов (клик/пкм) toggle smart symbol auto-selection (click/right-click) автоматически выделять имя переменной или системного символа krl при одиночном клике мыши">
+  <img loading="lazy" src="cards/toggle-auto-select-symbol.svg" alt="Переключить умное автовыделение символов (клик/ПКМ)"/>
+  <div class="meta"><span>KRL</span><span>FREE · KUKA Commands tree</span></div>
+</a>
+<a class="card" href="cards/renumber-points.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.renumberpoints перенумерация точек и синхронизация .dat renumber points &amp; synchronize .dat последовательная пакетная перенумерация точек в .src движениях, фолдах и .dat">
+  <img loading="lazy" src="cards/renumber-points.svg" alt="Перенумерация точек и синхронизация .dat"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/review-show-panel.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.review.showpanel показать все измененные файлы (krl review) show all changed files (krl review) показать список измененных krl-файлов и диффы изменений">
+  <img loading="lazy" src="cards/review-show-panel.svg" alt="Показать все измененные файлы (KRL Review)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Editor context</span></div>
+</a>
+<a class="card" href="cards/review-accept-all.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.review.acceptall принять все изменения во всех документах accept all changes in all files accept all changes in all files">
+  <img loading="lazy" src="cards/review-accept-all.svg" alt="Принять все изменения во всех документах"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Editor context</span></div>
+</a>
+<a class="card" href="cards/review-accept.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.review.accept принять изменение accept change accept change">
+  <img loading="lazy" src="cards/review-accept.svg" alt="Принять изменение"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Editor context</span></div>
+</a>
+<a class="card" href="cards/validate-rsi-xml.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.validatersixml проверить xml-конфигурацию kuka.robotsensorinterface (rsi) validate kuka.robotsensorinterface (rsi) xml configuration валидация xml-схемы kuka.robotsensorinterface, ip/порта и непрерывности индексов indx">
+  <img loading="lazy" src="cards/validate-rsi-xml.svg" alt="Проверить XML-конфигурацию KUKA.RobotSensorInterface (RSI)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/validate-workspace.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.validateworkspace проверить все файлы check all files полный аудит синтаксиса, типов и скоростей во всем проекте">
+  <img loading="lazy" src="cards/validate-workspace.svg" alt="Проверить все файлы"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/check-for-updates.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.checkforupdates проверить обновления check for updates проверить наличие свежих версий kuka krl и обновить в 1 клик">
+  <img loading="lazy" src="cards/check-for-updates.svg" alt="Проверить обновления"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree</span></div>
+</a>
+<a class="card" href="cards/check-vkrc-status.svg" data-pro="true" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.checkvkrcstatus проверить статус автомобильного окружения vkrc / vass check vkrc / vass automotive environment status проверка соответствия стандарту vw vkrc vass">
+  <img loading="lazy" src="cards/check-vkrc-status.svg" alt="Проверить статус автомобильного окружения VKRC / VASS"/>
+  <div class="meta"><span>KRL</span><span>PRO · Control Center</span></div>
+</a>
+<a class="card" href="cards/check-virtual-controller-status.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.checkvirtualcontrollerstatus проверить статус виртуального контроллера check virtual controller status проверка состояния виртуальных машин krc через vmrun cli">
+  <img loading="lazy" src="cards/check-virtual-controller-status.svg" alt="Проверить статус виртуального контроллера"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/check-license-status.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.checklicensestatus проверить статус лицензии check license status диагностика активной лицензии и привязки к оборудованию">
+  <img loading="lazy" src="cards/check-license-status.svg" alt="Проверить статус лицензии"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/check-support-status.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.checksupportstatus проверить статус шлюза поддержки check support gateway status check support gateway status">
+  <img loading="lazy" src="cards/check-support-status.svg" alt="Проверить статус шлюза поддержки"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/vkrc-industrial-suite.svg" data-pro="true" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.vkrcindustrialsuite промышленный комбайн volkswagen vkrc / vass6 (a33 wps, sammelmerker, longtext, controller data audit) volkswagen vkrc / vass6 industrial automation suite (wps, sammelmerker, longtext, controller data audit) инструменты автоматизации volkswagen group и аудит стандарта vass">
+  <img loading="lazy" src="cards/vkrc-industrial-suite.svg" alt="Промышленный комбайн Volkswagen VKRC / VASS6 (A33 WPS, Sammelmerker, Longtext, Controller Data Audit)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/view-robot-image.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.viewrobotimage просмотр изображения модели робота kuka (controller) view kuka robot model image (controller) визуализация кинематики манипулятора по паспорту $machine.dat">
+  <img loading="lazy" src="cards/view-robot-image.svg" alt="Просмотр изображения модели робота KUKA (Controller)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Control Center</span></div>
+</a>
+<a class="card" href="cards/open-telegram-chat.svg" data-pro="false" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.opentelegramchat прямой чат с инженером-разработчиком direct engineering support прямой чат и консультации с ведущим разработчиком в vs code">
+  <img loading="lazy" src="cards/open-telegram-chat.svg" alt="Прямой чат с инженером-разработчиком"/>
+  <div class="meta"><span>KRL</span><span>FREE · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/unwrap-fold.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.unwrapfold развернуть / очистить fold-оболочки unwrap / strip fold envelopes удалить границы ;fold и ;endfold с сохранением исходного кода">
+  <img loading="lazy" src="cards/unwrap-fold.svg" alt="Развернуть / Очистить FOLD-оболочки"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/unfold-all.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.unfoldall развернуть всё unfold all развернуть все блоки ;fold">
+  <img loading="lazy" src="cards/unfold-all.svg" alt="Развернуть всё"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/reverse-trajectory.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.reversetrajectory реверс траектории движения reverse motion trajectory (path inversion) инвертировать порядок точек движения вспять с поддержкой дуг circ и fold">
+  <img loading="lazy" src="cards/reverse-trajectory.svg" alt="Реверс траектории движения"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/semantic-interlock-diff.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.semanticinterlockdiff сверка зон блокировок (длина в мм) и тех-точек с бэкапом compare backup interlock zones (mm path length) &amp; tech points сравнение 3d-длин траекторий зон взаимных блокировок и тех-точек с бэкапом">
+  <img loading="lazy" src="cards/semantic-interlock-diff.svg" alt="Сверка зон блокировок (длина в мм) и тех-точек с бэкапом"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/fold-all.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.foldall свернуть всё fold all свернуть все блоки ;fold">
+  <img loading="lazy" src="cards/fold-all.svg" alt="Свернуть всё"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/generate-rsi-code.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.generatersicode сгенерировать 4 мс krl-драйвер и xml для kuka.rsi generate kuka.rsi 4ms real-time krl driver &amp; xml генерация 4 мс (#ipo_fast) или 12 мс (#ipo) шаблона kuka.rsi (.src + .xml)">
+  <img loading="lazy" src="cards/generate-rsi-code.svg" alt="Сгенерировать 4 мс KRL-драйвер и XML для KUKA.RSI"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/sync-all-to-backup-zip.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.syncalltobackupzip синхронизировать все изменения проекта с .zip архивом sync all workspace changes to original backup .zip синхронизировать все измененные файлы проекта напрямую в исходный архив .zip">
+  <img loading="lazy" src="cards/sync-all-to-backup-zip.svg" alt="Синхронизировать все изменения проекта с .ZIP архивом"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/download-latest-invoice.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.downloadlatestinvoice скачать последний официальный b2b инвойс dodo (pdf) download latest dodo corporate invoice (pdf) загрузка сгенерированного pdf счета">
+  <img loading="lazy" src="cards/download-latest-invoice.svg" alt="Скачать последний официальный B2B инвойс Dodo (PDF)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Control Center</span></div>
+</a>
+<a class="card" href="cards/copy-machine-fingerprint.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.copymachinefingerprint скопировать hardware id (отпечаток пк) copy machine fingerprint (hardware id) копирование hwid для привязки офлайн-лицензии">
+  <img loading="lazy" src="cards/copy-machine-fingerprint.svg" alt="Скопировать Hardware ID (отпечаток ПК)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/copy-commit-message.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.copycommitmessage скопировать сообщение коммита copy commit message copy commit message">
+  <img loading="lazy" src="cards/copy-commit-message.svg" alt="Скопировать сообщение коммита"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/switch-language.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="false" data-hidden="false" data-text="krl.switchlanguage сменить язык интерфейса switch interface language переключение языка интерфейса расширения kuka krl и отчетов">
+  <img loading="lazy" src="cards/switch-language.svg" alt="Сменить язык интерфейса"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree</span></div>
+</a>
+<a class="card" href="cards/sort-declarations.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.sortdeclarations сортировать объявления sort declarations сортировать объявления по типам данных">
+  <img loading="lazy" src="cards/sort-declarations.svg" alt="Сортировать объявления"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/compare-two-revisions.svg" data-pro="true" data-palette="false" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.comparetworevisions сравнить две любые ревизии файла (diff) compare any two commit revisions (diff) compare any two commit revisions (diff)">
+  <img loading="lazy" src="cards/compare-two-revisions.svg" alt="Сравнить две любые ревизии файла (Diff)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Editor context</span></div>
+</a>
+<a class="card" href="cards/diff-with-previous.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.diffwithprevious сравнить строку с предыдущей ревизией коммита (diff) compare line with previous commit revision (diff) compare line with previous commit revision (diff)">
+  <img loading="lazy" src="cards/diff-with-previous.svg" alt="Сравнить строку с предыдущей ревизией коммита (Diff)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/compare-krc-backup.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.comparekrcbackup сравнить файлы и координаты с бэкапом krc (.zip) compare file &amp; point deltas with krc backup archive (.zip) сравнить код и дельты точек e6pos с zip-бэкапом krc">
+  <img loading="lazy" src="cards/compare-krc-backup.svg" alt="Сравнить файлы и координаты с бэкапом KRC (.zip)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/resolve-data-integrity3-way.svg" data-pro="true" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.resolvedataintegrity3way трехсторонняя синхронизация целостности точек (fold &lt;-&gt; .dat) synchronize 3-way motion data integrity (fold &lt;-&gt; .dat) синхронизация заголовков fold, внутренних параметров и .dat объявлений">
+  <img loading="lazy" src="cards/resolve-data-integrity3-way.svg" alt="Трехсторонняя синхронизация целостности точек (Fold &lt;-&gt; .DAT)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/cleanup-unused-variables.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.cleanupunusedvariables удалить неиспользуемые переменные clean up unused variables безопасное обнаружение и удаление неиспользуемых объявлений переменных">
+  <img loading="lazy" src="cards/cleanup-unused-variables.svg" alt="Удалить неиспользуемые переменные"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/set-organization.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="false" data-hidden="false" data-text="krl.setorganization указать организацию для аналитики set organization for usage analytics set organization for usage analytics">
+  <img loading="lazy" src="cards/set-organization.svg" alt="Указать организацию для аналитики"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette</span></div>
+</a>
+<a class="card" href="cards/smart-duplicate-motion-fold.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.smartduplicatemotionfold умное дублирование фолда движения (авто-создание новой точки в .dat) smart duplicate motion fold (auto-create new point in .dat) дублировать фолд движения с авто-созданием следующей точки в .dat">
+  <img loading="lazy" src="cards/smart-duplicate-motion-fold.svg" alt="Умное дублирование фолда движения (Авто-создание новой точки в .dat)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/manage-subscription.svg" data-pro="false" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.managesubscription управление подпиской и поддержка (отмена / возврат / инвойсы) manage subscription / support (cancel / refund / invoices) 1-click отмена подписки, безусловный возврат средств, инвойсы и прямая связь с автором">
+  <img loading="lazy" src="cards/manage-subscription.svg" alt="Управление подпиской и поддержка (Отмена / Возврат / Инвойсы)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/manage-invoices.svg" data-pro="true" data-palette="false" data-tree="false" data-cc="false" data-hidden="true" data-text="krl.manageinvoices управление счетами и коммерческими предложениями (b2b) corporate invoices &amp; quotes управление корпоративными счетами, кп и закрывающими актами">
+  <img loading="lazy" src="cards/manage-invoices.svg" alt="Управление счетами и коммерческими предложениями (B2B)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Internal / context-only</span></div>
+</a>
+<a class="card" href="cards/export-plc-tags.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.exportplctags экспорт тегов плк (siemens tia portal xml / twincat 3 gvl / csv) export plc fieldbus tags (siemens tia portal xml / twincat 3 gvl / csv) экспорт сигналов signal и $in/$out в siemens tia portal xml/sdf, beckhoff twincat 3 gvl и csv">
+  <img loading="lazy" src="cards/export-plc-tags.svg" alt="Экспорт тегов ПЛК (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV)"/>
+  <div class="meta"><span>KRL</span><span>PRO · KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/export-workcell-to-krl.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.exportworkcelltokrl экспорт траекторий workcell simulator vcmx в kuka krl (.src/.dat) export workcell simulator vcmx trajectories to kuka krl (.src/.dat) экспорт траекторий и логики из .vcmx / layout.rsc напрямую в модули .src и .dat">
+  <img loading="lazy" src="cards/export-workcell-to-krl.svg" alt="Экспорт траекторий Workcell Simulator VCMX в KUKA KRL (.src/.dat)"/>
+  <div class="meta"><span>KRL</span><span>PRO · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/export-hardware-id-file.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.exporthardwareidfile экспортировать запрос hardware id в файл (.lic) export machine hardware id request file (.lic) сохранить аппаратный hardware id в файл запроса (.lic) для переноса на флешке">
+  <img loading="lazy" src="cards/export-hardware-id-file.svg" alt="Экспортировать запрос Hardware ID в файл (.lic)"/>
+  <div class="meta"><span>KRL</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/mcp-copy-config.svg" data-pro="false" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.mcp.copyconfig копировать конфигурацию mcp (cursor, claude, antigravity) copy mcp configuration (cursor, claude, antigravity) скопировать конфиг mcp-сервера для ai pair-programmer">
+  <img loading="lazy" src="cards/mcp-copy-config.svg" alt="Копировать конфигурацию MCP (Cursor, Claude, Antigravity)"/>
+  <div class="meta"><span>KRL AI</span><span>FREE · Command Palette / KUKA Commands tree / Control Center</span></div>
+</a>
+<a class="card" href="cards/mcp-status.svg" data-pro="false" data-palette="true" data-tree="false" data-cc="true" data-hidden="false" data-text="krl.mcp.status показать статус локального моста mcp show mcp bridge status проверить статус работы сервера model context protocol">
+  <img loading="lazy" src="cards/mcp-status.svg" alt="Показать статус локального моста MCP"/>
+  <div class="meta"><span>KRL AI</span><span>FREE · Command Palette / Control Center</span></div>
+</a>
+<a class="card" href="cards/lin-to-circ-arc-fitting.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.lintocircarcfitting аппроксимация полилиний lin → дуги circ (3d) lin → circ 3d arc fitting (chordal tolerance) замена густых цепочек lin/slin на гладкие 3d-дуги circ/scirc с заданным допуском хорды">
+  <img loading="lazy" src="cards/lin-to-circ-arc-fitting.svg" alt="Аппроксимация полилиний LIN → дуги CIRC (3D)"/>
+  <div class="meta"><span>KRL CAM</span><span>PRO · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/edit-status-turn.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.editstatusturn визуальный редактор битов status (s) и turn (t) visual status (s) &amp; turn (t) bitmask editor декодирование и пакетное редактирование битовых масок конфигурации осей s и t">
+  <img loading="lazy" src="cards/edit-status-turn.svg" alt="Визуальный редактор битов Status (S) и Turn (T)"/>
+  <div class="meta"><span>KRL CAM</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/radius-compensation.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.radiuscompensation коррекция 2d-контура на радиус инструмента (g41/g42) 2d contour tool radius compensation (g41/g42) эквидистантное смещение 2d-контура в плоскости xy с подрезкой углов по биссектрисе">
+  <img loading="lazy" src="cards/radius-compensation.svg" alt="Коррекция 2D-контура на радиус инструмента (G41/G42)"/>
+  <div class="meta"><span>KRL CAM</span><span>PRO · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/adjust-velocities.svg" data-pro="true" data-palette="false" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.adjustvelocities пакетное масштабирование скоростей (.src/.dat) batch scale &amp; cap program velocities (.src/.dat) синхронное масштабирование $vel.cp, inline-форм vel= и ldat/pdat в .src и .dat">
+  <img loading="lazy" src="cards/adjust-velocities.svg" alt="Пакетное масштабирование скоростей (.src/.dat)"/>
+  <div class="meta"><span>KRL CAM</span><span>PRO · KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+<a class="card" href="cards/generate-setup-sheet.svg" data-pro="true" data-palette="true" data-tree="true" data-cc="true" data-hidden="false" data-text="krl.generatesetupsheet сформировать карту наладки (setup sheet / rüstplan) generate robot setup sheet (rüstplan) генерация печатной карты наладки: паспорт программы, tool_data, base_data, сигналы i/o">
+  <img loading="lazy" src="cards/generate-setup-sheet.svg" alt="Сформировать карту наладки (Setup Sheet / Rüstplan)"/>
+  <div class="meta"><span>KRL CAM</span><span>PRO · Command Palette / KUKA Commands tree / Control Center / Editor context</span></div>
+</a>
+</main>
+<script>
+const grid = document.getElementById('grid');
+const cards = [...grid.querySelectorAll('.card')];
+const buttons = [...document.querySelectorAll('[data-filter]')];
+const q = document.getElementById('q');
+let filter = 'all';
+function apply() {
+  const text = q.value.trim().toLowerCase();
+  for (const card of cards) {
+    const okFilter =
+      filter === 'all' ||
+      (filter === 'free' && card.dataset.pro === 'false') ||
+      (filter === 'pro' && card.dataset.pro === 'true') ||
+      (filter === 'palette' && card.dataset.palette === 'true') ||
+      (filter === 'tree' && card.dataset.tree === 'true') ||
+      (filter === 'cc' && card.dataset.cc === 'true') ||
+      (filter === 'hidden' && card.dataset.hidden === 'true');
+    const okText = !text || card.dataset.text.includes(text);
+    card.classList.toggle('hidden', !(okFilter && okText));
+  }
+}
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    buttons.forEach((b) => b.classList.toggle('active', b === button));
+    apply();
+  });
+}
+q.addEventListener('input', apply);
+</script>
+</body>
+</html>

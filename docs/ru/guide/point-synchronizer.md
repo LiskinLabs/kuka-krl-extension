@@ -1,64 +1,49 @@
-# Движок таблицы точек и синхронизатор файлов .DAT
-
-Управление координатами точек, автоматическая синхронизация структуры данных и кинематические трансформации.
-
+---
+title: "Точки, FK/IK-кинематика и SVD-калибровка — KRL Engineering Toolkit"
+description: "Таблица точек с аналитической обратной кинематикой FK/IK, контроль сингулярностей запястья, 6D-трансформации траектории, LIN->CIRC, SVD-калибровка базы, Status/Turn и 3-way .src ↔ .dat."
 ---
 
-## Обзор
+# Точки, FK/IK-кинематика и SVD-калибровка
 
-В архитектуре KRL команды движения в файлах программ `.src` ссылаются на структуры пространственных координат (`E6POS`, `POS`, `FRAME`, `E6AXIS`) и технологические параметры (`FDAT`, `PDAT`, `LDAT`), объявленные в парных файлах данных `.dat`.
+Полный набор офлайн-инструментов для работы с координатами: аналитическая прямая и обратная кинематика, предупреждение о сингулярности запястья (`|A5| <= 5°`), 6D-трансформации, калибровка базы SVD и 3-way синхронизация `.src ↔ .dat`.
 
-Ручная синхронизация между `.src` и `.dat` при пусконаладке часто приводит к ошибкам компилятора KSS (`Переменная не объявлена`) или повреждению координат при сохранении точек через Touch-Up на SmartPAD.
+## 1. Таблица точек с аналитической FK/IK (`PRO`)
 
-**Point Table Engine & Auto-Synchronizer** (`krl.syncPointsToDat`, `krl.batchShiftPoints`, `krl.mirrorTrajectory`) обеспечивает автоматическую целостность данных, поиск неиспользуемых точек и точные 6D геометрические расчёты.
+`krl.openPointTableEditor` объединяет строки движений `.src` и векторы `E6POS` / `E6AXIS` из `.dat`, вычисляет углы осей `(A1..A6)`, предупреждает о сингулярности запястья и пересчитывает координаты при смене `Tool`/`Base` без смещения физического TCP в мире.
 
----
+<ScenarioMediaViewer scenario="pro/point-table-and-fk-ik" />
 
-## Ключевые возможности
+## 2. 3-Way синхронизация `.SRC <-> .DAT` и Smart Duplicate
 
-### 1. Автосинхронизация точек в .DAT (`krl.syncPointsToDat`)
-* **AST-сканер команд движения**: Анализ активного файла `.src` на наличие команд движения (`PTP`, `LIN`, `CIRC`, `SPTP`, `SLIN`, `SCIRC`) и заголовков Inline Form (`PDAT_ACT`, `FDAT_ACT`, `LDAT_ACT`).
-* **Автоматическое создание .DAT**: При отсутствии файла данных расширение генерирует корректный модуль `DEFDAT <MODULE> PUBLIC`.
-* **Безопасная вставка объявлений**: Добавление недостающих объявлений (`DECL E6POS`, `DECL FDAT`, `DECL PDAT`, `DECL LDAT`) в структурированный блок `;FOLD Auto-Synchronized Points` перед `ENDDAT`. Ранее обученные координаты сохраняются в неизменном виде.
+- **`krl.syncPointsToDat` и `krl.resolveDataIntegrity3Way`**: находит необъявленные точки в `.src`, бережно сохраняет существующие координаты, решает 3-сторонние конфликты между `.src`, `.dat` и бэкапом и выделяет осиротевшие записи в `.dat`.
+- **`krl.smartDuplicateMotionFold`, `krl.insertPointOnPath`, `krl.analyzePointDeviations`**: дублирует `;FOLD` блоки с автонумерацией точек, вставляет промежуточные точки на траектории и анализирует отклонения.
 
-### 2. Сплит-режим таблицы точек
-* **Параллельное отображение**: Одновременный просмотр команд движения `.src` и соответствующих векторных координат `.dat`.
-* **Валидация в реальном времени**: Проверка координат на соответствие рабочей зоне манипулятора.
+<ScenarioMediaViewer scenario="pro/data-integrity-sync" />
 
-### 3. Детектор неиспользуемых точек-сирот
-* **Аудит забытых координат**: Сканирование `.dat` на точки, ни разу не вызываемые в коде программы.
-* **Оптимизация памяти**: Безопасная очистка лишних точек для предотвращения переполнения памяти контроллера.
+<ScenarioMediaViewer scenario="pro/smart-duplicate-and-path-point" />
 
-### 4. Калибровка баз и инструмента по методу Кабша (SVD)
-* **Точный пересчёт фреймов**: Расчёт рамок `TOOL_DATA` и `BASE_DATA` методом сингулярного разложения (SVD Kabsch) по физически замеренным точкам.
-* **Углы Эйлера (A, B, C)**: Точное вычисление ориентации в стандарте KUKA (Z-Y'-X'') с защитой от сингулярностей.
+## 3. SVD-калибровка базы, 6D-калькулятор и `Status/Turn`
 
-### 5. 6D зеркалирование траекторий и пакетное смещение
-* **Зеркалирование траекторий (`krl.mirrorTrajectory`)**: Отражение траекторий относительно плоскостей X, Y, Z с пересчётом битов статуса и поворота (`A1..A6`).
-* **Пакетный сдвиг точек (`krl.batchShiftPoints`)**: Пространственное смещение группы точек через оператор композиции фреймов (`:`) при переносе оснастки или смене инструмента без переобучения с пульта.
+- **`krl.calibrateBaseNPointSvd` и `krl.toolBaseOverview`**: рассчитывает `BASE_DATA` по N точкам методом SVD Кабша с оценкой ошибки RMS и сводной таблицей всех `TOOL_DATA`/`BASE_DATA`/`LOAD_DATA`.
+- **`krl.showCalculator` (`FREE`)**: 6D-калькулятор фреймов (`Frame1 : Frame2`, Эйлер `Z-Y'-X''`, `INV_POS`).
+- **`krl.editStatusTurn` и `krl.arrayAssistant`**: визуальный редактор битовых масок `'B...'` Status/Turn (включая 5-битные значения абсолютной точности `16..23`) и генератор 1D/2D/3D массивов KRL.
 
----
+<ScenarioMediaViewer scenario="pro/tool-base-and-svd-calibration" />
 
-## Команды
+<ScenarioMediaViewer scenario="pro/status-turn-and-arrays" />
 
-| Команда | Идентификатор | Описание |
-|---|---|---|
-| KUKA KRL: Автосинхронизация точек в .DAT | `krl.syncPointsToDat` | Анализ `.src` и добавление объявлений |
-| KUKA KRL: Пакетное смещение координат | `krl.batchShiftPoints` | 6D пространственный сдвиг группы точек |
-| KUKA KRL: Зеркалировать траекторию | `krl.mirrorTrajectory` | Зеркальное отражение траектории |
-| KUKA KRL: Перенумеровать точки движения | `krl.renumberPoints` | Синхронное переименование точек |
+<ScenarioMediaViewer scenario="free/frame-calculator" />
 
----
+## 4. Трансформации траекторий, `LIN→CIRC` и автоматизация циклов
 
-## Скриншоты и видео работы (v1.9.33)
+- **`krl.mirrorTrajectory`, `krl.batchShiftPoints`, `krl.reverseTrajectory`, `krl.renumberPoints`, `krl.adjustVelocities`**: зеркалирование траекторий с пересчётом Turn, сдвиг, разворот и масштабирование (удаление устаревшего `VEL` для KSS 9.x).
+- **`krl.linToCircArcFitting`, `krl.splitProgram`, `krl.radiusCompensation`**: аппроксимация `LIN`-сегментов в гладкие дуги `CIRC` и нарезка крупных модулей.
+- **`krl.productionMotionAutomation` и `krl.openKfdCommandDialog`**: перенос `Exit Zone Clear` в `CONT + TRIGGER WHEN PATH/DISTANCE` и каталог технологических KFD-команд.
 
-![Point Table Editor with Live FK/IK](/media/v1932/pro/point-table-and-fk-ik/point_table_ui.png)
-![SVD Kabsch Base Calibration RMS](/media/v1932/pro/tool-base-and-svd-calibration/svd_rms_result.png)
-![Auto-Sync Missing Points to .DAT](/media/v1932/pro/data-integrity-sync/sync_points_to_dat.png)
-![3D Frame Calculator](/media/v1932/free/frame-calculator/frame_calculator_ui.png)
+<ScenarioMediaViewer scenario="pro/cam-trajectory-transform" />
 
-<video src="/media/v1932/pro/point-table-and-fk-ik/point_table_editor.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-<video src="/media/v1932/pro/tool-base-and-svd-calibration/svd_calibration.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<ScenarioMediaViewer scenario="pro/cam-program-optimization" />
 
+<ScenarioMediaViewer scenario="pro/production-motion-automation" />
 
-> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-point-table-and-fk-ik)
+> Все 16 команд раздела — в [Справочнике по точкам, кинематике и CAM](/ru/guide/commands/points-kinematics-cam).

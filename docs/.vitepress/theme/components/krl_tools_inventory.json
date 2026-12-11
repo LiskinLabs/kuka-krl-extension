@@ -1,6 +1,6 @@
 {
   "extensionName": "KRL Engineering Toolkit VS Code Extension",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "publisher": "LiskinLabs",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -1703,6 +1703,27 @@
         "title": "Connect to KUKA Robot Controller",
         "status": "PRO",
         "valueProposition": "Establishes live bidirectional Live Monitor bridge to physical KRC4/KRC5 or OfficePC controllers over CrossComm WCF, OPC UA, or EthernetKRL."
+      },
+      {
+        "type": "Command",
+        "id": "krl.live.syncFromController",
+        "title": "Sync Changes from Live Controller (Diff Review)",
+        "status": "PRO",
+        "valueProposition": "Pulls modified KRL modules from iiQKA.OS2 / VRC controllers into interactive Accept/Reject Diff Review without overwriting local comments."
+      },
+      {
+        "type": "Command",
+        "id": "krl.live.deployToController",
+        "title": "Deploy Changed Files to Live Controller (Diff + Compile Gate)",
+        "status": "PRO",
+        "valueProposition": "Uploads modified files only under #T1/#T2 + drives OFF with Info.xml KOP validation, SPOC locking, SHA-256 readback, and JSON Deployment Manifest."
+      },
+      {
+        "type": "Command",
+        "id": "krl.live.runCompileGate",
+        "title": "Run KSS Compile Gate on Live Controller",
+        "status": "PRO",
+        "valueProposition": "Executes SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos across R1/Program and R1/System with 1-click SPOC Rollback deploy on failure."
       },
       {
         "type": "Command",

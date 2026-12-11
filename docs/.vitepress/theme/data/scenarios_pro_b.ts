@@ -9,9 +9,9 @@ export const SCENARIOS_PRO_B: ScenarioDoc[] = [
     codeAfter: 'SPTP XHOME WITH $VEL_AXIS[1]=100\nSPLINE\n  SLIN XP1 WITH $VEL.CP=0.5\n  SLIN XP2 WITH $VEL.CP=0.5\nENDSPLINE',
     i18n: {
       en: {
-        title: 'KSS 8.6+/8.7 & iiQKA.OS2 Spline Migration Suite [PRO]',
-        summary: 'Upgrades legacy PTP/LIN/CIRC programs into modern SPTP/SLIN/SCIRC blocks, migrates backups to target KSS, and wraps sections into SPLINE blocks.',
-        howItWorks: 'Combines krl.convertLegacyToSpline, krl.insertSplineBlock, and krl.convertToIiqkaFold. Enforces KSS Spline kinematic rules (stripping incompatible $APO.CDIS inside SPLINE blocks, syncing PDAT/LDAT structures) and previews clean diffs.',
+        title: 'KSS 8.6+/8.7 & iiQKA.OS2 Spline Migration & System File Guard (SS9705) [PRO]',
+        summary: 'Upgrades legacy PTP/LIN/CIRC programs into modern SPTP/SLIN/SCIRC blocks, enforces SS9705 System File Guard during KSS 8.x -> iiQKA.OS2 9.3 migration, and wraps sections into SPLINE blocks.',
+        howItWorks: 'Combines krl.convertLegacyToSpline, krl.insertSplineBlock, and krl.convertToIiqkaFold. Enforces KSS Spline kinematic rules plus the v1.10.3 SS9705 System File Guard (refusing blind overwrite of $machine.dat, STEU/Mada/*, $config.dat, and sps.sub while emitting a structured manual-transfer checklist for ;FOLD USER GLOBALS).',
         useCases: [
           'Modernizing legacy KRC2/KRC4 cells to KSS 8.6+/8.7 or iiQKA.OS2 9.x spline motion architecture.',
           'Wrapping multi-point adhesive/laser trajectories cleanly inside continuous Cartesian SPLINE ... ENDSPLINE blocks.'
@@ -20,9 +20,9 @@ export const SCENARIOS_PRO_B: ScenarioDoc[] = [
         afterText: 'KSS 8.6+/8.7 & iiQKA compliant SPTP/SLIN/SCIRC and SPLINE blocks ready for controller compile.'
       },
       ru: {
-        title: 'Миграция на современные сплайны KSS 8.6+/8.7 и iiQKA.OS2 [PRO]',
-        summary: 'Переводит классические PTP/LIN/CIRC в SPTP/SLIN/SCIRC, мигрирует бэкапы под целевую версию KSS и оборачивает траектории в блоки SPLINE.',
-        howItWorks: 'Объединяет krl.convertLegacyToSpline, krl.insertSplineBlock и krl.convertToIiqkaFold. Автоматически соблюдает правила кинематики сплайнов KSS и исключает смешивание устаревших параметров ($APO.CDIS) внутри SPLINE.',
+        title: 'Миграция на сплайны KSS 8.6+/8.7, iiQKA.OS2 9.3 и System File Guard (SS9705) [PRO]',
+        summary: 'Переводит PTP/LIN/CIRC в SPTP/SLIN/SCIRC, защищает системные файлы контроллера по правилам SS9705 при миграции на iiQKA.OS2 9.3 и оборачивает траектории в SPLINE.',
+        howItWorks: 'Объединяет krl.convertLegacyToSpline, krl.insertSplineBlock и krl.convertToIiqkaFold. Включает защиту SS9705 System File Guard (блокирует перезапись $machine.dat, STEU/Mada/*, $config.dat, sps.sub и формирует чек-лист ручного переноса ;FOLD USER GLOBALS).',
         useCases: [
           'Модернизация старых программ KRC2/KRC4 при переносе на контроллеры KSS 8.6+/8.7 и iiQKA.OS2.',
           'Объединение сегментов наплавки/склейки в непрерывный блок SPLINE ... ENDSPLINE.'
@@ -451,9 +451,9 @@ export const SCENARIOS_PRO_B: ScenarioDoc[] = [
     tier: 'pro',
     i18n: {
       en: {
-        title: 'SmartPAD Archive (.zip) Explorer, Live Virtual Mount & Auto-Sync [PRO]',
-        summary: 'Inspects KRC/KRCDiag ZIP archives in memory, mounts them directly as live editable VS Code projects, and syncs edits safely back to ZIP.',
-        howItWorks: 'krl.openBackupZipExplorer previews SmartPAD archive contents cleanly; krl.mountBackupZipAsProject opens the archive directly via krlzip:// with Ctrl+S auto-save; krl.syncAllToBackupZip exports workspace changes back into a clean KRC backup ZIP.',
+        title: 'SmartPAD Archive (.zip) Explorer, Completeness Score (PASS/WARN) & Auto-Sync [PRO]',
+        summary: 'Inspects KRC/KRCDiag ZIP archives in memory with v1.10.3 Completeness Scoring (0-100 PASS/WARN), mounts them directly as live editable VS Code projects, and syncs edits safely back to ZIP.',
+        howItWorks: 'krl.openBackupZipExplorer previews SmartPAD archives with PB14657 completeness scoring (All/Applications/iiQKA Backup/KRCDiag, 0-100 PASS/WARN badge); krl.mountBackupZipAsProject opens the archive directly via krlzip:// with Ctrl+S auto-save; krl.syncAllToBackupZip exports workspace changes back into a clean KRC backup ZIP.',
         useCases: [
           'Editing a customer backup ZIP cleanly without polluting your laptop with extracted folders.',
           'Reviewing $config.dat and KRC/R1 modules straight inside zipped KRCDiag/archive bundles.'
@@ -462,9 +462,9 @@ export const SCENARIOS_PRO_B: ScenarioDoc[] = [
         afterText: 'Zero-unpack archive explorer plus live krlzip:// editing synced back into the .zip.'
       },
       ru: {
-        title: 'Обозреватель бэкапов KRC (.zip), живое монтирование и авто-синхронизация [PRO]',
-        summary: 'Открывает архивы KRC/KRCDiag без распаковки, монтирует ZIP как рабочий проект с автосохранением и экспортирует правки обратно в архив.',
-        howItWorks: 'krl.openBackupZipExplorer просматривает структуру архива в памяти; krl.mountBackupZipAsProject монтирует проект по виртуальной схеме с записью изменений по Ctrl+S; krl.syncAllToBackupZip пакует проект обратно в .zip.',
+        title: 'Обозреватель бэкапов KRC (.zip), скоринг полноты (PASS/WARN) и авто-синхронизация [PRO]',
+        summary: 'Открывает архивы KRC/KRCDiag без распаковки, рассчитывает индекс полноты (0-100 PASS/WARN), монтирует ZIP как рабочий проект и экспортирует правки обратно в архив.',
+        howItWorks: 'krl.openBackupZipExplorer анализирует структуру архива в памяти с оценкой полноты по PB14657 (PASS / WARN / UNKNOWN и список отсутствующих каталогов); krl.mountBackupZipAsProject монтирует проект по виртуальной схеме; krl.syncAllToBackupZip пакует правки обратно в .zip.',
         useCases: [
           'Правка и аудит бэкапов заказчика без захламления диска десятками распакованных папок.',
           'Подготовка обновлённого бэкапа SmartPAD .zip прямо из рабочей области VS Code.'
@@ -1099,6 +1099,81 @@ export const SCENARIOS_PRO_B: ScenarioDoc[] = [
         ],
         beforeText: 'Koordinat veya hata mesajı görmek için sürekli robot kumandasına gitmek.',
         afterText: 'VS Code içinde canlı SCADA izleme paneli ve SmartPAD mesaj penceresi.'
+      }
+    }
+  },
+  {
+    key: 'pro/live-sync-deploy-compile-gate',
+    domain: 'live-vrc',
+    tier: 'pro',
+    codeBefore: '; Manual R1 folder copy over SMB without KOP check, Compile Gate, or rollback snapshot',
+    codeAfter: '; [VIRTUAL CONTROLLER 127.0.0.1:5018] KOP PASS · SPOC Locked · SHA-256 Readback PASS · KSS Compile Gate 0 errors',
+    i18n: {
+      en: {
+        title: 'Two-Way Live Sync, Diff-Deploy with SPOC & KSS Compile Gate [PRO]',
+        summary: 'Pull controller edits via Diff Review, deploy changed files only with VIRTUAL/PHYSICAL badges, Info.xml KOP checks, SPOC lock, SHA-256 readback, KSS Compile Gate, and 1-click Rollback.',
+        howItWorks: 'Combines the three v1.10.3 safe write-path commands: krl.live.syncFromController (canonicalized controller-to-workspace Diff Review), krl.live.deployToController (changed-only upload guarded by #T1/#T2 + drives OFF, KOP inventory verification, SPOC lock, SHA-256 readback, and JSON Deployment Manifest), and krl.live.runCompileGate (baseline-aware R1/Program + R1/System compile check with 1-click SPOC Rollback deploy).',
+        useCases: [
+          'Pulling field teach-pendant point updates back into VS Code via interactive Accept/Reject diff without overwriting local comments.',
+          'Validating KRL edits against the live Virtual Controller (127.0.0.1:5018) KSS Compile Gate and rolling back cleanly in 1 click if a compiler error occurs.'
+        ],
+        beforeText: 'Blindly copying full R1 folders to the controller, overwriting teammate edits, or discovering INTERNAL compile errors only on the SmartPAD.',
+        afterText: 'Changed-only Diff Review, explicit VIRTUAL CONTROLLER badge, KOP/SPOC/SHA-256 verification, KSS Compile Gate PASS, and 1-click SPOC rollback.'
+      },
+      ru: {
+        title: 'Двусторонняя Live-синхронизация, Diff-деплой с SPOC и KSS Compile Gate [PRO]',
+        summary: 'Вытягивание правок с контроллера через Diff Review, точечный деплой изменённых файлов с проверкой KOP по Info.xml, захватом SPOC, SHA-256 readback, KSS Compile Gate и откатом в 1 клик.',
+        howItWorks: 'Объединяет три команды v1.10.3: krl.live.syncFromController (двусторонний Diff с контроллера в workspace), krl.live.deployToController (загрузка только изменённых файлов с проверкой #T1/#T2 и drives OFF, KOP, SPOC, SHA-256 и записью JSON Deployment Manifest) и krl.live.runCompileGate (проверка компиляции R1/Program и R1/System с кнопкой Rollback deploy).',
+        useCases: [
+          'Безопасное вытягивание подправленных на пульте точек обратно в VS Code с построчным Accept/Reject.',
+          'Проверка правок на локальном виртуальном контроллере (127.0.0.1:5018) через KSS Compile Gate с автоматическим или ручным SPOC-откатом за 1 клик.'
+        ],
+        beforeText: 'Слепое копирование всей папки R1, риск затереть чужие правки и поиск причины INTERNAL-ошибок вручную на SmartPAD.',
+        afterText: 'Точечный Diff перед Sync/Deploy, явный бейдж VIRTUAL CONTROLLER, KOP/SPOC/SHA-256, KSS Compile Gate PASS и откат в 1 клик.'
+      },
+      de: {
+        title: 'Bidirektionaler Live-Sync, Diff-Deploy mit SPOC & KSS Compile Gate [PRO]',
+        summary: 'Steuerungsänderungen per Diff Review holen, nur geänderte Dateien mit KOP-Check, SPOC-Sperre, SHA-256-Readback, KSS Compile Gate und 1-Klick-Rollback deployen.',
+        howItWorks: 'Vereint krl.live.syncFromController, krl.live.deployToController (mit #T1/#T2 + Antriebe AUS, Info.xml-KOP-Prüfung, SPOC, SHA-256 und JSON-Manifest) sowie krl.live.runCompileGate inklusive 1-Klick-SPOC-Rollback.',
+        useCases: [
+          'Gezieltes Übernehmen von am smartPAD nachgeteachten Punkten in den VS-Code-Workspace per Diff Review.',
+          'Sofortige KSS-Compile-Gate-Prüfung auf dem Virtual Controller (127.0.0.1:5018) mit sicherem 1-Klick-Rollback.'
+        ],
+        beforeText: 'Komplettes Kopieren von R1-Ordnern ohne Diff, fehlende KOP-Prüfung und manuelle Fehlersuche nach Compile-Abbruch.',
+        afterText: 'Änderungsbasiertes Diff-Deploy, VIRTUAL-CONTROLLER-Kennzeichnung, SPOC/SHA-256-Schutz und KSS Compile Gate PASS.'
+      },
+      es: {
+        title: 'Sincronización Bidireccional en Vivo, Diff-Deploy con SPOC y KSS Compile Gate [PRO]',
+        summary: 'Extrae cambios del controlador por Diff Review, despliega solo archivos modificados con validación KOP, bloqueo SPOC, lectura SHA-256, KSS Compile Gate y Rollback en 1 clic.',
+        howItWorks: 'Integra krl.live.syncFromController, krl.live.deployToController (protegido por #T1/#T2, motores OFF, KOP en Info.xml, SPOC y SHA-256) y krl.live.runCompileGate con botón Rollback deploy.',
+        useCases: [
+          'Sincronizar puntos ajustados en el SmartPAD hacia VS Code revisando cada línea antes de aplicar.',
+          'Validar compilación KSS en el controlador virtual (127.0.0.1:5018) con reversión SPOC instantánea ante errores.'
+        ],
+        beforeText: 'Copia manual de carpetas R1 completas sin revisión de diferencias ni verificación de compilación.',
+        afterText: 'Diff Review previo a Sync/Deploy, distintivo VIRTUAL CONTROLLER, SHA-256 y KSS Compile Gate PASS.'
+      },
+      it: {
+        title: 'Sync Live Bidirezionale, Diff-Deploy con SPOC e KSS Compile Gate [PRO]',
+        summary: 'Importa modifiche dal controllore via Diff Review, distribuisci solo i file modificati con verifica KOP, blocco SPOC, readback SHA-256, KSS Compile Gate e Rollback in 1 clic.',
+        howItWorks: 'Unisce krl.live.syncFromController, krl.live.deployToController (#T1/#T2, azionamenti OFF, KOP Info.xml, SPOC e SHA-256) e krl.live.runCompileGate con Rollback deploy immediato.',
+        useCases: [
+          'Recuperare in VS Code i punti corretti sullo SmartPAD tramite Diff Review riga per riga.',
+          'Verificare la compilazione KSS sul Virtual Controller (127.0.0.1:5018) con rollback SPOC in 1 clic.'
+        ],
+        beforeText: 'Copia manuale dell\'intera cartella R1 senza diff né controllo di compilazione o rollback.',
+        afterText: 'Diff selettivo, badge VIRTUAL CONTROLLER, protezione SPOC/SHA-256 e KSS Compile Gate PASS.'
+      },
+      tr: {
+        title: 'Çift Yönlü Canlı Eşitleme, SPOC Destekli Diff-Deploy ve KSS Compile Gate [PRO]',
+        summary: 'Kontrolör değişikliklerini Diff Review ile alın; KOP kontrolü, SPOC kilidi, SHA-256 doğrulaması, KSS Compile Gate ve tek tıkla Rollback ile yalnızca değişen dosyaları gönderin.',
+        howItWorks: 'v1.10.3 kapsamındaki krl.live.syncFromController, krl.live.deployToController (#T1/#T2, sürücüler KAPALI, Info.xml KOP kontrolü, SPOC ve SHA-256) ve krl.live.runCompileGate komutlarını birleştirir.',
+        useCases: [
+          'SmartPAD üzerinde düzeltilen noktaları yerel yorumları ezmeden Diff Review ile VS Code projesine çekmek.',
+          'Sanal kontrolörde (127.0.0.1:5018) KSS Compile Gate doğrulaması yapıp hata halinde tek tıkla SPOC geri alma uygulamak.'
+        ],
+        beforeText: 'Tüm R1 klasörünü körlemesine kopyalamak ve derleme hatalarını ancak SmartPAD üzerinde görmek.',
+        afterText: 'Yalnızca değişen dosyalar için Diff Review, VIRTUAL CONTROLLER etiketi, SHA-256 doğrulaması ve tek tıkla Rollback.'
       }
     }
   }

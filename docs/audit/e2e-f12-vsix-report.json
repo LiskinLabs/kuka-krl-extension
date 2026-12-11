@@ -1,0 +1,761 @@
+{
+  "ok": true,
+  "startedAt": "2026-11-03T16:52:15.784Z",
+  "finishedAt": "2026-11-03T16:52:28.885Z",
+  "mode": "vsix",
+  "workspace": "C:\\Users\\silvestr.liskin.TEKNOROB\\AppData\\Local\\Temp\\krl-e2e\\2026-11-03T16-52-09-966Z\\scratch\\workspace",
+  "notes": {
+    "vscode": "1.139.1",
+    "node": "24.20.0",
+    "electron": "43.6.0",
+    "platform": "win32-x64",
+    "mode": "vsix",
+    "bundlesFresh": true,
+    "extensionVersion": "1.9.8",
+    "extensionPath": "C:\\Users\\silvestr.liskin.TEKNOROB\\AppData\\Local\\Temp\\krl-e2e\\2026-11-03T16-52-09-966Z\\scratch\\extensions\\LiskinLabs.kuka-krl-extension",
+    "extensionLanguage": "KUKA KRL Extension",
+    "activationMs": 0,
+    "declaredCommands": 124,
+    "diagnostics_demo": [
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_01\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_02\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_03\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_04\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_05\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_06\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_07\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_08\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_09\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "Name \"nMotorVelocitySettingIsTooLong_10\" exceeds KUKA 24-character limit (33 characters)."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"1.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"2.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"3.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"4.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "REAL type cannot be used in SWITCH/CASE. Use INT or ENUM."
+      },
+      {
+        "severity": 0,
+        "message": "REAL value \"5.5\" is not allowed in CASE statement. Only INT, CHAR, and ENUM are valid."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$IN' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$IN' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$POS_ACT' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$ROB_TIMER' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "System variable '$ANIN' is read-only and cannot be assigned a value."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Control keyword 'THEN' cannot be used as an expression or assigned to a variable."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDIF\" — no matching opening \"IF\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDFOR\" — no matching opening \"FOR\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDWHILE\" — no matching opening \"WHILE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDLOOP\" — no matching opening \"LOOP\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDSPLINE\" — no matching opening \"SPLINE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDIF\" — no matching opening \"IF\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDFOR\" — no matching opening \"FOR\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDWHILE\" — no matching opening \"WHILE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDLOOP\" — no matching opening \"LOOP\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Unexpected closing \"ENDSPLINE\" — no matching opening \"SPLINE\" found."
+      },
+      {
+        "severity": 0,
+        "message": "Direct signal/variable assignment is not permitted inside SPLINE block. Use TRIGGER WHEN PATH = ... DO $OUT[...] = ..."
+      },
+      {
+        "severity": 0,
+        "message": "WAIT statements are not permitted inside SPLINE block. Use external synchronization or STOP_MIN_ACC."
+      },
+      {
+        "severity": 0,
+        "message": "Conventional motion 'PTP' is not permitted inside SPLINE block. Use SPL / SLIN / SCIRC."
+      },
+      {
+        "severity": 0,
+        "message": "Control flow statements are not permitted inside SPLINE block."
+      },
+      {
+        "severity": 0,
+        "message": "Instruction not allowed inside SPLINE block. Direct logic, assignments, and WAIT statements are prohibited inside SPLINE"
+      },
+      {
+        "severity": 0,
+        "message": "KRL Circular Motion Error: 'CIRC' requires 2 points (Auxiliary point and Target point, e.g. CIRC P_AUX, P_END). Only 1 p"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_1' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_2' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_3' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_4' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'rVelocity_5' is read before being initialized. KRL local variables do not default to 0/false; reading uninitia"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_1' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 110% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 120% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 130% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 140% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "PTP velocity 150% exceeds maximum allowed (100%)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 3.5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 4 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 4.5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Velocity 5.5 m/s exceeds maximum KUKA limit (3 m/s)."
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_2' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"IF\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_3' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"WHILE\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Variable 'bEmptyBlock_4' is read before being initialized. KRL local variables do not default to 0/false; reading uninit"
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"FOR\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Empty \"LOOP\" block."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 1,
+        "message": "Unreachable code after \"RETURN\"."
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_1': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_2': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_3': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_4': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "Missing DEFAULT branch in 'SWITCH rVelocity_5': If an unexpected program or part number is received from PLC, execution "
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      },
+      {
+        "severity": 2,
+        "message": "HALT stops program execution. Use with caution."
+      }
+    ],
+    "orphanFoldDiagnostic": {
+      "message": "KRL FOLD Error: Orphaned ';ENDFOLD' without matching ';FOLD'.",
+      "source": "krl-language-support",
+      "line": 1
+    },
+    "cleanModuleDiagnostics": [],
+    "documentSymbols": 4,
+    "workspaceSymbols": 5,
+    "hoverPreview": "**$IN**\n\nKUKA KRL Reserved Keyword ($IN)",
+    "completionItems": 36,
+    "foldingRanges": 2,
+    "documentHighlights": 5,
+    "definitions": 1,
+    "codeLenses": 4,
+    "codeActions": 7,
+    "semanticTokens": "not available: command 'vscode.executeDocumentSemanticTokensProvider' not found",
+    "inlayHints": 0,
+    "formatEdits": 21,
+    "formatSecondPassEdits": 0,
+    "sortedDeclarations": [
+      "DECL BOOL bAlpha",
+      "DECL INT nZulu",
+      "DECL REAL rMike"
+    ],
+    "flowchartGate": "blocked (no license)",
+    "telemetryEnabled": false
+  },
+  "summary": {
+    "total": 31,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 1
+  },
+  "results": [
+    {
+      "name": "VS Code host is a real extension host (not the node mock)",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "extension \"LiskinLabs.kuka-krl-extension\" is discovered by VS Code",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "extension activates without throwing",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "language 'krl' is registered for .src/.dat/.sub/.kfd",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "name": "every command declared in package.json is registered at runtime",
+      "ok": true,
+      "ms": 66
+    },
+    {
+      "name": "tree view commands resolve (krl.refreshIOView, krl.fleetExplorer.refresh)",
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "name": "opening a .src file yields languageId \"krl\"",
+      "ok": true,
+      "ms": 145
+    },
+    {
+      "name": "opening a .dat file yields languageId \"krl\"",
+      "ok": true,
+      "ms": 332
+    },
+    {
+      "name": "LSP server publishes diagnostics for demo files",
+      "ok": true,
+      "ms": 423
+    },
+    {
+      "name": "LSP flags an orphaned ;ENDFOLD in a scratch module",
+      "ok": true,
+      "ms": 66
+    },
+    {
+      "name": "workspace validation request round-trips to the LSP server",
+      "ok": true,
+      "ms": 610
+    },
+    {
+      "name": "clean KRL module produces no error-severity diagnostics",
+      "ok": true,
+      "ms": 4096
+    },
+    {
+      "name": "document symbols are returned for a real module",
+      "ok": true,
+      "ms": 100
+    },
+    {
+      "name": "workspace symbols resolve for \"pick\"",
+      "ok": true,
+      "ms": 32
+    },
+    {
+      "name": "hover returns KRL documentation for $IN",
+      "ok": true,
+      "ms": 209
+    },
+    {
+      "name": "completion returns items inside a KRL module",
+      "ok": true,
+      "ms": 205
+    },
+    {
+      "name": "folding ranges are provided for a module with FOLD blocks",
+      "ok": true,
+      "ms": 141
+    },
+    {
+      "name": "document highlights resolve for a signal reference",
+      "ok": true,
+      "ms": 134
+    },
+    {
+      "name": "definition provider resolves without error",
+      "ok": true,
+      "ms": 136
+    },
+    {
+      "name": "code lens provider responds",
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "name": "code action provider responds on a diagnostics demo file",
+      "ok": true,
+      "ms": 144
+    },
+    {
+      "name": "semantic tokens / inlay hints providers respond when contributed",
+      "ok": true,
+      "ms": 161
+    },
+    {
+      "name": "format document provider returns edits for an unformatted module",
+      "ok": true,
+      "ms": 174
+    },
+    {
+      "name": "editor.action.formatDocument is idempotent through the command path",
+      "ok": true,
+      "ms": 749
+    },
+    {
+      "name": "krl.cleanGitMetadata removes &REL but preserves &ACCESS/&PARAM/&COMMENT",
+      "ok": true,
+      "ms": 160
+    },
+    {
+      "name": "krl.sortDeclarations orders declarations alphabetically",
+      "ok": true,
+      "ms": 1476
+    },
+    {
+      "name": "krl.foldAll / krl.unfoldAll execute without error",
+      "ok": true,
+      "ms": 348
+    },
+    {
+      "name": "krl.showFlowchart respects the premium gate (informational)",
+      "ok": true,
+      "ms": 1588
+    },
+    {
+      "name": "telemetry can be disabled by workspace configuration",
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "name": "trial/licensing smoke test is opt-in only",
+      "ok": false,
+      "skipped": true,
+      "ms": 0,
+      "error": "skipped (set KRL_E2E_TRIAL=1 to exercise the license server)"
+    },
+    {
+      "name": "System F12 opens clean-room virtual library documents",
+      "ok": true,
+      "ms": 1583
+    }
+  ]
+}

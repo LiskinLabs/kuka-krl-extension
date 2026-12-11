@@ -1,100 +1,55 @@
-# Промышленный Live Controller Monitor реального времени
-
-Онлайн-телеметрия и прямое подключение к промышленным роботам KUKA KRC2, KRC4 и KRC5.
-
+---
+title: "Онлайн-монитор, двусторонний Sync и Compile Gate — KRL Engineering Toolkit"
+description: "Подключение к iiQKA.OS2 VRC (127.0.0.1:5018), KR C4/C5 WCF (49002) и KVP (7000): телеметрия 6 осей, I/O 4096 пинов, Diff-деплой с SPOC и SHA-256, KSS Compile Gate и откат в 1 клик."
 ---
 
-## Обзор
+# Онлайн-монитор, Sync, Diff-деплой и Compile Gate
 
-**Live Controller Monitor** (`krl.live.connect`, `krl.live.openDashboard`) устанавливает прямое соединение по промышленному Ethernet между VS Code и контроллерами роботов KUKA (`KR C2`, `KR C4`, `KR C5` / `KR C5 micro` / `KR C5-2`) под управлением `KSS 5.4–8.7`, `VSS (VKRC) 8.3–8.7` и `iiQKA.OS2 9.0–9.3`.
+Живая телеметрия, двусторонняя синхронизация с контроллером и проверка компиляции на **`KR C2`**, **`KR C4`** и **`KR C5`** (`KSS 5.4–8.7`, `VSS/VKRC`, `iiQKA.OS2 9.0–9.3` и локальный **VRC `127.0.0.1:5018`**).
 
-Инструмент выводит телеметрию цеха, нагрузки на двигатели 6 осей, декартовы координаты TCP, матрицу до 4096 сигналов ввода-вывода и ленту системных сообщений SmartPAD прямо в среду разработки.
+<DocCallout type="danger" title="Обязательные условия безопасной записи (v1.10.3)">
 
----
+- `krl.live.deployToController` разрешён только в режиме **`#T1` или `#T2`** при **выключенных приводах** (`drives_on === false`).
+- Всегда контролируйте маркер цели: **`VIRTUAL CONTROLLER`** (`127.0.0.1:5018`) vs **`PHYSICAL (REALTIME)`**.
+- Каталог `R1/TP/*` защищён и никогда не перезаписывается; несовпадение KOP-пакетов по `Info.xml` прерывает загрузку.
 
-## Архитектура и официальные порты KUKA
+</DocCallout>
 
-Live-монитор выбирает нативный транспорт под поколение контроллера без установки WorkVisual или сторонних DLL (данные сверены с таблицами портов `GC464` и `GC855`):
+## 1. Архитектура и порты KUKA
 
-1. **WCF OnlineServices (TCP 49002)**: Системная служба `smartHMI` для `KR C4` / `KR C5` (`KSS 8.x` / `VSS`). Используется для диагностики, чтения структуры проекта, compile gate и управления бэкапами.
-2. **iiQKA gRPC / SmartHMI API (TCP 443, авторизация Ory Kratos)**: Нативный клиент для `iiQKA.OS2 9.0–9.3` с поддержкой переподключения и удалённой проверки сборки.
-3. **OPC UA Server (TCP 4840)**: Диагностический probe для проверки доступности OPC UA интерфейса контроллера (`KSS 8.x` / `iiQKA.OS2`).
-4. **KUKAVARPROXY / C3Bridge (TCP 7000)**: Циклический опрос переменных реального времени (`$AXIS_ACT`, `$POS_ACT`, `$IN`/`$OUT`, `$TORQMON`) на `KR C2` и `KR C4`.
-5. **Ethernet KRL (EKI, TCP/UDP 54600–54615) и RSI (`49152` и выше / порт `60809` в iiQKA.OS2)**: Настраиваемые порты пользовательского обмена XML/JSON и коррекции траектории в реальном времени.
+1. **`iiQKA.OS2` gRPC / SmartHMI (`TCP 443`, либо `5018` на локальном VRC)**: нативный клиент с TOFU SHA-256 привязкой сертификатов, живой телеметрией, горячим бэкапом, Sync/Deploy и **KSS Compile Gate**.
+2. **WCF OnlineServices (`TCP 49002`)**: нативный транспорт `[MS-NMF]` + `[MC-NBFS]` для `KR C4` / `KR C5` (`KSS 8.x` / `VSS`) без WorkVisual и DLL.
+3. **OPC UA Probe (`TCP 4840`)** и **KUKAVARPROXY / C3Bridge (`TCP 7000`)**: циклический опрос `$AXIS_ACT`, `$POS_ACT`, `$TORQMON` и `$IN`/`$OUT` для `KR C2`/`KR C4`.
 
-> Пароли и учётные данные контроллеров хранятся локально для каждого хоста в системном хранилище **VS Code SecretStorage** без зашитых учётных данных по умолчанию.
+## 2. SCADA-панель и поток сообщений SmartPAD (`PRO`)
 
----
+Отслеживание 6 осей (`A1–A6`), декартовой позиции TCP (`$POS_ACT`), активных `$TOOL`/`$BASE`, `$OV_PRO`, матрицы 4096 входов/выходов с фильтром `CFG` (`KrcIoSignals.xml` / `UserTexts.kxr`), SVG-графиков Watch, 7-проверочного Health-экрана и до 200 сообщений SmartPAD (`krl.live.openDashboard`, `krl.live.openMessages`).
 
-## Ключевые возможности
+<ScenarioMediaViewer scenario="pro/kuka-live-bridge" initialTab="png" />
 
-### 1. Шестиосевая шкала телеметрии и моментов осей
-* **Отслеживание положения осей**: Чтение `$AXIS_ACT` и `$AXIS_MOT` для осей A1..A6 в реальном времени.
-* **Моменты двигателей и скорости**: Динамические полосы нагрузки двигателей с сопоставлением пределам `$TORQMON`, выявляющие механические перегрузки до срабатывания аварийного останова.
-* **Контроль пределов хода**: Цветовые индикаторы приближения осей к программным концевым выключателям (`$SOFTP_END`, `$SOFTN_END`).
+## 3. Двусторонний Sync ↔ Diff-Deploy ↔ KSS Compile Gate (`v1.10.3`)
 
-### 2. Декартовы координаты TCP и активные рамки
-* **Текущее положение TCP**: Отображение `$POS_ACT` с координатами X, Y, Z (мм) и углами Эйлера A, B, C.
-* **Статус систем координат**: Номер и параметры активного инструмента `$TOOL` и базы детали `$BASE`.
+<DocSteps>
 
-### 3. Динамическая матрица I/O на 4096 каналов и Watch SVG
-* **Сетка на 4096 каналов + фильтр CFG**: Матрица дискретных входов `$IN[1..4096]` и выходов `$OUT[1..4096]` с фильтром **CFG**, автоматически сопоставляющим физически сконфигурированные сигналы из `KrcIoSignals.xml` (WorkVisual) и описаний SmartPAD `UserTexts.kxr` / `$config.dat`.
-* **Флаги и таймеры**: Состояние системных флагов `$FLAG[1..1024]` и таймеров `$TIMER[1..64]`.
-* **Watch-графики (SVG)**: Построение живых мини-трендов выбранных переменных в процессе цикла и подсветка фронтов рукопожатий с ПЛК.
+### `krl.live.syncFromController` (Контроллер → Workspace)
+Канонизирует пути `GetFileNames` (`ROBOTER\KRC\R1\...` → `R1/...`), безопасно вычитывает изменённые файлы и открывает интерактивный **Accept / Reject** Diff Review (`SOURCE: VIRTUAL CONTROLLER` или `PHYSICAL`).
 
-### 4. Поток аварий SmartPAD, 7-point Health Check и Compile Gate
-* **Хронологическая лента сообщений**: Лента аварий, предупреждений и диалоговых запросов контроллера с раздельным журналом до 200 записей (`krl.live.openMessages`).
-* **Вкладка Health (7 проверок)**: Контроль состояния контроллера, режимов (`T1`/`T2`/`AUT`/`EXT`), готовности приводов, безопасных стопов, состояния SPS, подключения и версии ПО.
-* **Compile Gate и Zero-Config Discovery / Cross-Subnet Scout**: Автоматическое обнаружение роботов в локальной сети, поиск в смежных подсетях (`Cross-Subnet Scout`) и проверка компиляции (`SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos`) с безопасным повтором при занятости шины контроллера.
-* **Субтитры перевода (`KSS_LOOKUP`)**: Устранение языкового барьера при международной пусконаладке — под кодами контроллера отображаются описания на русском и английском языках.
+### `krl.live.deployToController` (Workspace → Контроллер)
+Загружает только изменённые файлы после проверки `#T1`/`#T2` + drives OFF, совместимости KOP по `Info.xml`, снятия удалённого снапшота, захвата **SPOC**, проверки **SHA-256 readback** и записи локального JSON Deployment Manifest.
 
-### 5. Горячее скачивание бэкапа по Ethernet
-* **Архивация без останова ячейки**: Скачивание чистого архива бэкапа `.zip` напрямую с контроллера через Ethernet (SMB `KRC` share или транспорт контроллера).
-* **Непрерывность производства**: Выгрузка выполняется на стороне контроллера без снижения скорости чтения телеметрии.
+### `krl.live.runCompileGate` и откат в 1 клик (`Rollback deploy`)
+Запускает `SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos` по `R1/Program` и `R1/System`. При появлении новой ошибки компиляции кнопка **`Rollback deploy`** через SPOC восстанавливает снапшоты, проверяет SHA-256 и перезапускает `SUBMIT1`.
 
----
+</DocSteps>
 
-## Команды и горячие клавиши
+<ScenarioMediaViewer scenario="pro/live-sync-deploy-compile-gate" initialTab="gif" />
 
-| Команда | Идентификатор | Описание |
-|---|---|---|
-| KUKA KRL: Подключиться к роботу KUKA | `krl.live.connect` | Мастер подключения к контроллеру (WCF / gRPC / KVP / Scout) |
-| KUKA KRL: Открыть панель Live Monitor | `krl.live.openDashboard` | Запуск панели телеметрии, Watch-графиков и вкладки Health |
-| KUKA KRL: Открыть сообщения SmartPAD | `krl.live.openMessages` | Полный журнал сообщений контроллера с поиском и фильтрами |
-| KUKA KRL: Скачать бэкап с контроллера | `krl.live.fetchBackup` | Горячая выгрузка `.zip` бэкапа с робота |
+## 4. Настройка и запуск виртуального контроллера (VRC / OfficeLite)
 
----
+Подготовка подключения (`free/virtual-controller-setup`) и запуск/деплой на виртуальный контроллер (`pro/virtual-controller-run`).
 
-## Актуально для v1.9.25–1.9.28
+<ScenarioMediaViewer scenario="free/virtual-controller-setup" />
 
-- **Zero-Config Discovery и Cross-Subnet Scout**: Автопоиск доступных контроллеров KRC / iiQKA в цеховой сети и смежных VLAN без ручного перебора IP.
-- **Фильтр I/O `CFG` + `UserTexts.kxr` + OPC UA `4840` Probe**: Подсветка только реально сконфигурированных каналов из `KrcIoSignals.xml` с подписями SmartPAD, Watch SVG-трендами и проверкой порта `4840`.
-- **7-check Health Tab и Compile Gate с повторами**: Единый индикатор готовности ячейки и устойчивый прогон `SynchronizeMirror -> AnalyzeAllKrlFiles -> GetModuleInfos` для `KSS 9.3+` (явные маски `*.src` / `*.dat`).
-- **Защита учётных данных (`SecretStorage`)**: Все пароли контроллеров хранятся изолированно в VS Code SecretStorage без дефолтных значений в коде.
+<ScenarioMediaViewer scenario="pro/virtual-controller-run" initialTab="mp4" />
 
----
-
-## Видеоурок v1.10.x: Подключение, Online Backup, деплой на контроллер и двусторонняя синхронизация
-
-Полный сквозной пример работы на виртуальном контроллере **KUKA KR 50 R2500 (`iiQKA.OS 9.3.4` VRC)** прямо из VS Code:
-
-1. **Онлайн-подключение** через `KUKA Live Controller Monitor` (`127.0.0.1:5018`) с телеметрией приводов, safety-блокировок, `SPS.SUB` и сообщений SmartPAD.
-2. **Снятие Online Backup с контроллера** (`2824` файла через `iiQKA_InstanceBackup_gRPC`) и мгновенное открытие чистого проекта в VS Code.
-3. **Правка и `Deploy → Robot`**: встроенная защита Workspace Trust, окно подтверждения с картой файлов (`R1/cell.src → KRC:/R1/cell.src`) и режимом (`T1, drives OFF`), **SHA-256 проверка** после загрузки и подтверждение **SPOC** на SmartPAD.
-4. **Изменение программы на контроллере (`iiQKA.UI`)**: проверка задеплоенного кода на виртуальном пульте и внесение правки прямо со стороны контроллера.
-5. **`Sync ← Robot` с интерактивным Diff**: подтягивание изменений обратно в VS Code через окно сравнения с кнопками **Accept / Reject** — без слепой перезаписи локальных файлов.
-
-<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-
----
-
-## Демонстрация v1.9.33: Live-монитор, SmartPAD и виртуальный контроллер
-
-![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
-![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
-![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
-
-<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-
-
-> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-kuka-live-bridge)
+> Все 16 команд с прямыми якорями — в [Справочнике команд Live Controller](/ru/guide/commands/live-controller).

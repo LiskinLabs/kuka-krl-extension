@@ -1,52 +1,53 @@
-# Интеграция Model Context Protocol (MCP) и ИИ-ассистентов
-
-Подключение внешних сред ИИ к онлайн-телеметрии промышленных роботов и статической диагностике проектов.
-
+---
+title: "Мост Model Context Protocol (MCP) для ИИ — KRL Engineering Toolkit"
+description: "Подключение Antigravity, Cursor и Claude Desktop к диагностике KRL, deep_audit, control_flow и живой телеметрии контроллера через локальный MCP-мост."
 ---
 
-## Обзор
+# Мост Model Context Protocol (MCP) и ИИ-ассистенты
 
-**Model Context Protocol (MCP)** — открытый промышленный протокол взаимодействия искусственного интеллекта со средами разработки и оборудованием.
+Подключайте современные ИИ-среды (**Google Antigravity**, **Cursor**, **Claude Desktop**, **Windsurf**) к локальному анализу проекта KRL, графу потока управления и живой телеметрии контроллера через встроенный **MCP Bridge (`127.0.0.1`)**.
 
-Расширение KUKA KRL содержит **встроенный локальный сервер MCP Bridge** на `127.0.0.1`. Он связывает современные среды ИИ-разработки (**Cursor, Google Antigravity, Claude Code CLI, Windsurf**) напрямую с кодом проекта KRL, системой AST-диагностики и телеметрией реального контроллера робота.
+<DocCallout type="note" title="Безопасная локальная интеграция">
 
----
+Начиная с v1.9.32, расширение не записывает глобальные токены доступа в сторонние клиенты автоматически. Используйте `krl.mcp.copyConfig` (`FREE`) для копирования чистой JSON-конфигурации; эндпоинт `/health` без авторизации не раскрывает статус лицензии и пути к проекту.
 
-## Инструменты MCP
+</DocCallout>
 
-Внешние ИИ-агенты получают доступ к специализированным промышленным инструментам:
+## 1. Быстрая настройка через `krl.mcp.copyConfig` (`FREE`)
 
-| Имя инструмента | Область | Назначение |
+1. Выполните **`KRL: Скопировать конфигурацию MCP`** (`krl.mcp.copyConfig`) в палитре команд (`Ctrl+Shift+P`).
+2. Вставьте полученный JSON в раздел `mcpServers` вашего клиента Antigravity, Cursor или Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "kuka-krl": {
+      "command": "npx",
+      "args": ["-y", "kuka-krl-mcp"],
+      "env": {
+        "KUKA_BRIDGE_PORT": "49152"
+      }
+    }
+  }
+}
+```
+
+<ScenarioMediaViewer scenario="free/mcp-config-copy" />
+
+## 2. Статус моста и `PRO`-эндпоинты (`krl.mcp.status`)
+
+Вызовите **`KRL: Проверить статус MCP Bridge`** (`krl.mcp.status`) для проверки активного порта, PID и доступных эндпоинтов:
+
+| Эндпоинт / Инструмент | Тариф | Назначение |
 |---|---|---|
-| `krl_live_telemetry` | Оборудование | Чтение углов осей, координат TCP, активных систем координат, режима работы и аварий с реального робота |
-| `krl_workspace_diagnostics` | Проект | Полный аудит файлов `.src`, `.dat`, `.sub` на предмет синтаксических ошибок, незакрытых FOLD и сбросов Vorlaufstopp |
-| `krl_safe_auto_repair` | Код | Детерминированное исправление расхождений фолдов, добавление BRAKE и устранение зависаний STEP 0 |
-| `krl_system_variable_spec` | База знаний | Справка по типам данных, физическим единицам и пределам массивов 957+ системных переменных KSS |
-| `krl_alarm_lookup` | Диагностика | Расшифровка кодов ошибок контроллера (например, `KSS00203`, `KSS01442`) на 6 языках |
+| `/api/v1/safety/deep_audit` | `PRO` | Глубокий AST-аудит безопасности (`UNINIT_MOTION`, `UNBOUNDED_WAIT`, `PB15142`) |
+| `/api/v1/analysis/control_flow` | `PRO` | Выгрузка графа вызовов подпрограмм и ветвлений логики |
+| `/api/v1/live/telemetry` | `PRO` | Живые координаты осей, TCP, режим работы и сообщения SmartPAD с VRC (`127.0.0.1:5018`) или реального робота |
+| `krl_system_variable_spec` | `FREE` | Справочник типов, единиц измерения и правил записи для 957+ системных переменных KSS |
 
----
+<ScenarioMediaViewer scenario="pro/mcp-bridge-status" />
 
-## Подключение клиентов ИИ
+## 3. Открытая экосистема MCP
 
-### 1. Автоматическая настройка в Cursor
-При запуске в редакторе Cursor расширение автоматически регистрирует сервер MCP через `vscode.cursor.mcp.registerServer` без необходимости ручной правки настроек.
-
-### 2. Экспорт JSON-конфигурации в 1 клик
-Используйте команду `KUKA KRL: Copy MCP Configuration` (`Ctrl+Shift+P`) для копирования готового блока конфигурации под Claude Desktop, Cursor, Antigravity и Windsurf.
-
-### 3. Открытые репозитории
-* **Автономный сервер**: [LiskinLabs/kuka-krl-mcp](https://github.com/LiskinLabs/kuka-krl-mcp) (Лицензия MIT)
-* **Промышленные правила и навыки**: [LiskinLabs/kuka-krl-skills](https://github.com/LiskinLabs/kuka-krl-skills)
-
----
-
-## Работа локального моста MCP и PRO-аудита (v1.9.33)
-
-![Copy MCP Client Config JSON](/media/v1932/free/mcp-config-copy/mcp_config_json.png)
-![MCP Bridge Status Notification](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.png)
-![PRO Deep Safety Audit JSON Response](/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.gif)
-
-<video src="/media/v1932/pro/mcp-bridge-status/mcp_bridge_status.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
-
-
-> [Открыть в полном справочнике команд →](/ru/guide/command-reference#suite-pro-mcp-bridge-status)
+- **Автономный MCP-сервер**: [LiskinLabs/kuka-krl-mcp](https://github.com/LiskinLabs/kuka-krl-mcp) (MIT)
+- **Правила и навыки KRL для ИИ**: [LiskinLabs/kuka-krl-skills](https://github.com/LiskinLabs/kuka-krl-skills)

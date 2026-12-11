@@ -4,7 +4,7 @@
 
 Karmaşık iç içe geçmiş mantıkları (`IF`, `SWITCH`, `LOOP`) manuel olarak takip etmeyi bırakın. KRL Engineering Toolkit, karmaşık `.src` programlarını temiz, görsel kontrol akış diyagramlarına dönüştürür.
 
-![Flowchart Viewer Demo](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
+![Flowchart Viewer Demo](/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif)
 
 ## Temel Özellikler
 
@@ -13,17 +13,17 @@ Karmaşık iç içe geçmiş mantıkları (`IF`, `SWITCH`, `LOOP`) manuel olarak
 * **Detaylı Bilgi Modu**: Bayrakları, zamanlayıcıları ve G/Ç durumlarını renk göstergeleriyle doğrudan akış şeması bloklarında görüntüleyin.
 * **SVG Dışa Aktarma**: Müşteri belgelerine doğrudan eklemek için alt programların vektör grafiklerini dışa aktarın.
 
-![Vector Flowchart Example](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
+![Vector Flowchart Example](/media/v1103/pro/flowchart-viewer/flowchart_cell_src.png)
 
 ## Nasıl Kullanılır
 Herhangi bir `.src` dosyasını açın ve editörün sağ üst köşesindeki `Show Control Flow Graph` simgesine tıklayın veya Komut Paletinden `KRL: Show Control Flow Graph` komutunu çalıştırın.
 
 ---
 
-## v1.9.33 Stüdyo Akış Şeması Çekimi
+## v1.10.3 Stüdyo Akış Şeması Çekimi
 
-![Interactive Flowchart Viewer CELL.src](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
-![Flowchart Animation](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
+![Interactive Flowchart Viewer CELL.src](/media/v1103/pro/flowchart-viewer/flowchart_cell_src.png)
+![Flowchart Animation](/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif)
 
 
 > [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-flowchart-viewer)

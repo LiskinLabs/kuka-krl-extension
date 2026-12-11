@@ -19,16 +19,18 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installs" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX Downloads" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.2-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.2" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.3-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.3" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Fleet Audited 4.13M+ LoC" /></a>
-  <a href="https://liskinlabs.com/guide/pro-features"><img src="https://img.shields.io/badge/Commands-137%20(70%20Free%20%7C%2067%20Pro)-0EA5E9?style=flat-square" alt="137 Commands" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 Commands" /></a>
 </p>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><b>Install from Marketplace</b></a> ·
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><b>Install from Open VSX</b></a> ·
   <a href="https://liskinlabs.com/"><b>Documentation</b></a> ·
+  <a href="https://liskinlabs.com/guide/vs-code-for-kuka-krl"><b>VS Code for KUKA KRL Guide</b></a> ·
+  <a href="https://liskinlabs.com/llms.txt"><b>llms.txt (AI Docs)</b></a> ·
   <a href="https://sim.liskinlabs.com/"><b>3D Simulator</b></a> ·
   <a href="mailto:info@liskinlabs.com"><b>info@liskinlabs.com</b></a> ·
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Support &amp; Air-Gap Licensing</b></a>
@@ -37,7 +39,7 @@
 > **14-day Pro trial with no card required:** press `Ctrl+Shift+P` in VS Code and run **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`), or compare plans with **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Control Center and Live Controller Telemetry" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Control Center and Live Controller Telemetry" />
 </p>
 
 ---
@@ -58,7 +60,7 @@
 ## Measured Scope & Security Baseline
 
 - **Tested on 108 factory KUKA backups**: `4,136,829` lines of production KRL scanned end-to-end in `25.4 s`.
-- **Built-in KSS reference**: `957` system variables (`127` manual-accurate read-only guards + version gating), `116+` KRL / EKI 6.x / RSI 6.x functions, `111` structs, `112` enums, `183` KUKA robot reach/kinematic profiles, and `137` commands (`70` Free + `67` Pro).
+- **Built-in KSS reference**: `957` system variables (`127` manual-accurate read-only guards + version gating), `116+` KRL / EKI 6.x / RSI 6.x functions, `111` structs, `112` enums, `183` KUKA robot reach/kinematic profiles, and `140` commands (`131` active: `60` Free + `71` Pro).
 - **Controller-tested protocols**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)`, and `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Security & Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` local RAM processing, zero cloud source uploads, offline Ed25519 `.lic` activation.
 
@@ -73,7 +75,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **4096-Pin I/O, `KrcIoSignals.xml` `CFG` Filter & `UserTexts.kxr`**: Reads `$config.dat`, `$machine.dat`, PROFINET/iiQWorks module labels, and SmartPAD `UserTexts.kxr` descriptions; supports 128-pin paging, direct `$IN[n]` jump, Watch SVG sparkline trends, Logbook / SmartPAD Messages (`krl.live.openMessages`), 7-check Health tab, and target Compile Gate with retry.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Real-Time I/O Signal Inspector and Inlay Hints" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Real-Time I/O Signal Inspector and Inlay Hints" />
 </p>
 
 ### 2. Static Safety Diagnostics, Safe Auto-Repair & Migration `[PRO]`
@@ -82,7 +84,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **Bidirectional `KSS 5.4–9.3` Migration (`krl.convertToIiqkaFold`)**: `15` KSS profiles covering `PDAT`/`LDAT` rules (`VEL` removal, `SVEL_CP2`/`SACC_CP2`, `MotionParamSets.dat`), VKRC VASS preservation, and **Volkswagen VASS 26 / VKRC** linting (`Folge`, `UP`, `MakroSps`, `VW_USER 101..501`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif" width="760" alt="KRL Static Safety Validation and Type Checking" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/safe-autorepair-and-cleanup/safe_autorepair_diff.gif" width="760" alt="KRL Static Safety Validation and Type Checking" />
 </p>
 
 ### 3. Zero-Unpack Archives, `.wvs` Fieldbus Export & `.vcmx` `[PRO]`
@@ -91,7 +93,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **`.vcmx` Validator & ISO Acceptance Protocols**: Checks `VCMX001–VCMX004` simulation deadlocks (`krl.inspectWorkcellLayout`, `krl.validateWorkcellSimulation`) and generates printable **ISO 10218-1/-2 Commissioning Acceptance Reports** (`krl.generateReport`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="KRC SmartPAD Backup Diff and Point Delta Inspector" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="KRC SmartPAD Backup Diff and Point Delta Inspector" />
 </p>
 
 ### 4. Flowcharts, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM G-Code & MCP `[PRO]`
@@ -101,16 +103,16 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 - **Local MCP Bridge (`127.0.0.1`)**: Exposes read-only diagnostics, telemetry, and variable lookups locally to Cursor, Claude Code, and Windsurf.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif" width="760" alt="KUKA Interactive Control Flow Graph Generator" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif" width="760" alt="KUKA Interactive Control Flow Graph Generator" />
 </p>
 
 ### 5. KRL Language Server — Free for Personal & Academic Use `[FREE CORE]`
-- `F12` Go-to-Definition (`.src` <-> `.dat`), Find References, module-isolated Rename Symbol, Call Hierarchy, and Document Outline (`69` Free Commands).
+- `F12` Go-to-Definition (`.src` <-> `.dat`), Find References, module-isolated Rename Symbol, Call Hierarchy, and Document Outline (`60` Free Commands).
 - Autocomplete and hover documentation for `957` system variables, `116+` functions, `111` structs, `112` enums, and inline I/O signal hints.
 - `;FOLD` folding, verbatim `;%{PE}` ILF formatting, `CP1251`/`Windows-1252` decoding, declaration sorter, block balance checks, and 6 shop-floor color themes.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1932/free/syntax-and-lsp/syntax_and_lsp_demo.gif" width="760" alt="Smart KRL Autocomplete and System Variable Documentation" />
+  <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/syntax-and-lsp/syntax_and_lsp_demo.gif" width="760" alt="Smart KRL Autocomplete and System Variable Documentation" />
 </p>
 
 > **Engineering Boundary:** KRL Engineering Toolkit complements — and does not replace — **KUKA WorkVisual** or **iiQWorks.Sim** for fieldbus hardware configuration, SafeOperation setup, and final controller deployment. It is **not safety-certified software (Non-SIL / Non-PL)**.

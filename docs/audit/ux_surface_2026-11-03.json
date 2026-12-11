@@ -1,0 +1,2777 @@
+{
+  "generatedAt": "2026-11-14T18:41:16.307Z",
+  "extensionVersion": "1.9.17",
+  "totals": {
+    "commands": 126,
+    "inPalette": 80,
+    "paletteHidden": 46,
+    "inEditor": 49,
+    "inExplorer": 8,
+    "inControlCenter": 100,
+    "inTreeView": 82,
+    "hidden": 11,
+    "missingRussianTitle": 0,
+    "duplicateTitles": 0,
+    "mutatingWithoutContext": 0
+  },
+  "hidden": [
+    "krl.openCustomerPortal",
+    "krl.manageSubscription",
+    "krl.checkSupportStatus",
+    "krl.errorLens.toggleInlineMessage",
+    "krl.errorLens.copyProblemMessage",
+    "krl.errorLens.copyProblemCode",
+    "krl.errorLens.searchForProblem",
+    "krl.errorLens.disableLine",
+    "krl.diffWithPrevious",
+    "krl.copyCommitMessage",
+    "krl.promptVkrcPro"
+  ],
+  "paletteMissing": [
+    "krl.cleanGitMetadata",
+    "krl.launchVirtualController",
+    "krl.checkVirtualControllerStatus",
+    "krl.deployToVirtualController",
+    "krl.configureVirtualController",
+    "krl.openSnippetGenerator",
+    "krl.openAllEventLogs",
+    "krl.toggleAutoSelectSymbol",
+    "krl.deactivateLicense",
+    "krl.openCustomerPortal",
+    "krl.manageSubscription",
+    "krl.requestCorporateInvoice",
+    "krl.downloadLatestInvoice",
+    "krl.manageInvoices",
+    "krl.generateEkiCode",
+    "krl.sendSelectionToChat",
+    "krl.openTelegramChat",
+    "krl.checkSupportStatus",
+    "krl.viewFileHistory",
+    "krl.viewGitGraph",
+    "krl.showLineBlameDetails",
+    "krl.errorLens.toggle",
+    "krl.errorLens.toggleInlineMessage",
+    "krl.errorLens.copyProblemMessage",
+    "krl.errorLens.copyProblemCode",
+    "krl.errorLens.searchForProblem",
+    "krl.errorLens.disableLine",
+    "krl.diffWithPrevious",
+    "krl.copyCommitMessage",
+    "krl.toggleGitLensInlineBlame",
+    "krl.viewLineHistory",
+    "krl.compareTwoRevisions",
+    "krl.sendToDeveloper",
+    "krl.promptVkrcPro",
+    "krl.checkVkrcStatus",
+    "krl.viewRobotImage",
+    "krl.configureRobotImageCatalogPath",
+    "krl.linToCircArcFitting",
+    "krl.radiusCompensation",
+    "krl.adjustVelocities",
+    "krl.arrayAssistant",
+    "krl.generateRsiCode",
+    "krl.importGcodeToKrl",
+    "krl.generateVisionCalibration",
+    "krl.exportPlcTags",
+    "krl.openKfdCommandDialog"
+  ],
+  "missingRussianTitle": [],
+  "duplicateTitles": [],
+  "mutatingWithoutContext": [],
+  "records": [
+    {
+      "command": "krl.validateWorkspace",
+      "title": "Check All Files",
+      "titleRussian": "Проверить все файлы",
+      "titleTurkish": "Tüm Dosyaları Kontrol Et",
+      "category": "KRL",
+      "icon": "$(check-all)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "navigation@4"
+        },
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "4_report@2"
+        }
+      ]
+    },
+    {
+      "command": "krl.foldAll",
+      "title": "Fold All",
+      "titleRussian": "Свернуть всё",
+      "titleTurkish": "Tümünü Katla",
+      "category": "KRL",
+      "icon": "$(fold)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    {
+      "command": "krl.unfoldAll",
+      "title": "Unfold All",
+      "titleRussian": "Развернуть всё",
+      "titleTurkish": "Tümünü Aç",
+      "category": "KRL",
+      "icon": "$(unfold)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    {
+      "command": "krl.activateFileIcons",
+      "title": "Activate KRL File Icons (.src, .dat, .sub, .kfd)",
+      "titleRussian": "Включить иконки файлов KRL (.src, .dat, .sub, .kfd)",
+      "titleTurkish": "KRL Dosya Simgelerini Etkinleştir (.src, .dat, .sub, .kfd)",
+      "category": "KRL",
+      "icon": "$(file-code)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": []
+    },
+    {
+      "command": "krl.cleanGitMetadata",
+      "title": "Clean Controller Git Metadata",
+      "titleRussian": "Очистка Git-метаданных Controller",
+      "titleTurkish": "Controller Git Üst Bilgilerini Temizle",
+      "category": "KRL",
+      "icon": "$(clear-all)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@3"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.sortDeclarations",
+      "title": "Sort Declarations",
+      "titleRussian": "Сортировать объявления",
+      "titleTurkish": "Bildirimleri Sırala",
+      "category": "KRL",
+      "icon": "$(list-ordered)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@4"
+        }
+      ]
+    },
+    {
+      "command": "krl.insertFold",
+      "title": "Insert FOLD Region",
+      "titleRussian": "Вставить FOLD-регион",
+      "titleTurkish": "FOLD Bölgesi Ekle",
+      "category": "KRL",
+      "icon": "$(symbol-namespace)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@5"
+        }
+      ]
+    },
+    {
+      "command": "krl.refreshIOView",
+      "title": "Refresh I/O View",
+      "titleRussian": "Обновить панель I/O",
+      "titleTurkish": "I/O Görünümünü Yenile",
+      "category": "KRL",
+      "icon": "$(refresh)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "view/title",
+          "when": "view == krlIO",
+          "group": "navigation"
+        }
+      ]
+    },
+    {
+      "command": "krl.cleanupUnusedVariables",
+      "title": "Clean Up Unused Variables [PRO]",
+      "titleRussian": "Удалить неиспользуемые переменные [PRO]",
+      "titleTurkish": "Kullanılmayan Değişkenleri Temizle [PRO]",
+      "category": "KRL",
+      "icon": "$(trash)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@6"
+        }
+      ]
+    },
+    {
+      "command": "krl.fixAllSafeIssuesInFile",
+      "title": "Fix All Safe KRL Issues in File (with Diff Review) [PRO]",
+      "titleRussian": "Исправить все безопасные ошибки KRL в файле (с Diff Review) [PRO]",
+      "titleTurkish": "Dosyadaki Tüm Güvenli KRL Sorunlarını Düzelt (Diff İncelemesi ile) [PRO]",
+      "category": "KRL",
+      "icon": "$(shield)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.launchVirtualController",
+      "title": "Launch Virtual Controller (VM) [PRO]",
+      "titleRussian": "Запуск виртуального контроллера (VM) [PRO]",
+      "titleTurkish": "Sanal Denetleyiciyi Başlat (VM) [PRO]",
+      "category": "KRL",
+      "icon": "$(rocket)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.checkVirtualControllerStatus",
+      "title": "Check Virtual Controller Status",
+      "titleRussian": "Проверить статус виртуального контроллера",
+      "titleTurkish": "Sanal Denetleyici Durumunu Kontrol Et",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.deployToVirtualController",
+      "title": "Deploy Active Program to Virtual Controller [PRO]",
+      "titleRussian": "Деплой активной программы в виртуальный контроллер [PRO]",
+      "titleTurkish": "Etkin Programı Sanal Denetleyiciye Dağıt [PRO]",
+      "category": "KRL",
+      "icon": "$(cloud-upload)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.configureVirtualController",
+      "title": "Configure Virtual Controller Path...",
+      "titleRussian": "Настроить путь к виртуальному контроллеру...",
+      "titleTurkish": "Sanal Denetleyici Yolunu Yapılandır...",
+      "category": "KRL",
+      "icon": "$(folder)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.runDynamicAnalysis",
+      "title": "Run Dynamic Trajectory & Singularity Analysis [PRO]",
+      "titleRussian": "Динамический анализ траектории и сингулярностей [PRO]",
+      "titleTurkish": "Dinamik Yörünge ve Tekillik Analizini Çalıştır [PRO]",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.showCalculator",
+      "title": "KRL Frame Calculator",
+      "titleRussian": "Калькулятор фреймов KUKA",
+      "titleTurkish": "KRL Frame Hesaplayıcı",
+      "category": "KRL",
+      "icon": "$(symbol-numeric)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@8"
+        },
+        {
+          "location": "view/title",
+          "when": "view == krlCommands",
+          "group": "navigation"
+        },
+        {
+          "location": "view/item/context",
+          "when": "view == krlCommands",
+          "group": "inline"
+        },
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.renameSignal",
+      "title": "Rename Signal (Set Alias)",
+      "titleRussian": "Переименовать сигнал (алиас)",
+      "titleTurkish": "Sinyali Yeniden Adlandır (Alias)",
+      "category": "KRL",
+      "icon": "$(edit)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "3_code@7"
+        }
+      ]
+    },
+    {
+      "command": "krl.openSnippetGenerator",
+      "title": "KRL Snippet & Motion Generator",
+      "titleRussian": "Генератор сниппетов и траекторий KRL",
+      "titleTurkish": "KRL Kod Parçacığı & Yörünge Oluşturucu",
+      "category": "KRL",
+      "icon": "$(beaker)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@9"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.generateReport",
+      "title": "Generate Project / Acceptance Report [PRO]",
+      "titleRussian": "Сформировать отчёт / Акт приёмки [PRO]",
+      "titleTurkish": "Proje / Kabul Raporu Oluştur [PRO]",
+      "category": "KRL",
+      "icon": "$(report)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "4_report@1"
+        },
+        {
+          "location": "view/title",
+          "when": "view == krlCommands",
+          "group": "navigation"
+        },
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.showIoMatrix",
+      "title": "Visual I/O Signal Matrix & Overlap Detector [PRO]",
+      "titleRussian": "Матрица сигналов I/O и детектор коллизий [PRO]",
+      "titleTurkish": "Görsel G/Ç Sinyal Matrisi ve Çakışma Dedektörü [PRO]",
+      "category": "KRL",
+      "icon": "$(split-horizontal)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "1_tools@2"
+        },
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@2"
+        },
+        {
+          "location": "explorer/context",
+          "when": "resourceExtname == .src || resourceExtname == .SRC || resourceExtname == .dat || resourceExtname == .DAT || resourceExtname == .sub || resourceExtname == .SUB || resourceExtname == .zip || resourceExtname == .ZIP || explorerResourceIsFolder",
+          "group": "1_krl_industrial@4"
+        }
+      ]
+    },
+    {
+      "command": "krl.estimateMotionStats",
+      "title": "Trajectory Path Length & Motion Stats [PRO]",
+      "titleRussian": "Длина траектории и статистика движений/сварки [PRO]",
+      "titleTurkish": "Yörünge Yol Uzunluğu ve Hareket/Kaynak İstatistikleri [PRO]",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "1_tools@3"
+        },
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@3"
+        },
+        {
+          "location": "explorer/context",
+          "when": "resourceExtname == .src || resourceExtname == .SRC",
+          "group": "1_krl_industrial@3"
+        }
+      ]
+    },
+    {
+      "command": "krl.openEventLog",
+      "title": "Decode & View KUKA Event Log (.evt) [PRO]",
+      "titleRussian": "Декодер и просмотр логов KUKA (.evt) [PRO]",
+      "titleTurkish": "KUKA Olay Günlüğü Kod Çözücü ve Görüntüleyici (.evt) [PRO]",
+      "category": "KRL",
+      "icon": "$(history)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@4"
+        },
+        {
+          "location": "explorer/context",
+          "when": "resourceExtname == .evt || resourceExtname == .EVT",
+          "group": "1_krl_industrial@1"
+        }
+      ]
+    },
+    {
+      "command": "krl.openAllEventLogs",
+      "title": "Open All KUKA Event Logs (Unified Timeline) [PRO]",
+      "titleRussian": "Все логи событий KUKA (Единый таймлайн) [PRO]",
+      "titleTurkish": "Tüm KUKA Olay Günlüklerini Aç (Birleşik Zaman Çizelgesi) [PRO]",
+      "category": "KRL",
+      "icon": "$(history)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "false",
+          "group": null
+        },
+        {
+          "location": "explorer/context",
+          "when": "explorerResourceIsFolder || resourceExtname == .zip || resourceExtname == .ZIP || resourceExtname == .evt || resourceExtname == .EVT || resourceExtname == .vcmx || resourceExtname == .VCMX || resourceExtname == .wvs || resourceExtname == .WVS || resourceExtname == .wvps || resourceExtname == .WVPS || resourceExtname == .tar || resourceExtname == .TAR || resourceExtname == .tgz || resourceExtname == .TGZ",
+          "group": "1_krl_industrial@2"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.toggleAutoSelectSymbol",
+      "title": "Toggle Smart Symbol Auto-Selection (Click/Right-Click)",
+      "titleRussian": "Переключить умное автовыделение символов (клик/ПКМ)",
+      "titleTurkish": "Akıllı Sembol Otomatik Seçimini Aç/Kapat (Tıklama/Sağ Tık)",
+      "category": "KRL",
+      "icon": "$(check)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openBackupZipExplorer",
+      "title": "Open & Inspect KRC Backup Archive (.zip) [PRO]",
+      "titleRussian": "Открыть и исследовать архив бэкапа KRC (.zip) [PRO]",
+      "titleTurkish": "KRC Yedek Arşivini Aç ve İncele (.zip) [PRO]",
+      "category": "KRL",
+      "icon": "$(archive)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.mountBackupZipAsProject",
+      "title": "Open KRC Backup .ZIP as Live Project (Auto-Sync to Archive) [PRO]",
+      "titleRussian": "Открыть бэкап .ZIP как проект (с авто-сохранением в архив) [PRO]",
+      "titleTurkish": "KRC Yedek .ZIP'ini Proje Olarak Aç (Otomatik Eşitleme) [PRO]",
+      "category": "KRL",
+      "icon": "$(folder)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": true,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@5"
+        },
+        {
+          "location": "explorer/context",
+          "when": "resourceExtname == .zip || resourceExtname == .ZIP || resourceExtname == .vcmx || resourceExtname == .VCMX || resourceExtname == .wvs || resourceExtname == .WVS || resourceExtname == .wvps || resourceExtname == .WVPS || resourceExtname == .tar || resourceExtname == .TAR || resourceExtname == .tgz || resourceExtname == .TGZ || resourceExtname == .krcdiag || resourceExtname == .KRCDIAG",
+          "group": "1_krl_industrial@0"
+        }
+      ]
+    },
+    {
+      "command": "krl.syncAllToBackupZip",
+      "title": "Sync All Workspace Changes to Original Backup .ZIP [PRO]",
+      "titleRussian": "Синхронизировать все изменения проекта с .ZIP архивом [PRO]",
+      "titleTurkish": "Tüm Değişiklikleri Yedek .ZIP Arşivine Eşitle [PRO]",
+      "category": "KRL",
+      "icon": "$(sync)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.generateAcceptanceReport",
+      "title": "Generate Robot Acceptance Protocol (Abnahmeprotokoll) [PRO]",
+      "titleRussian": "Сформировать протокол приёмки робота (Abnahmeprotokoll) [PRO]",
+      "titleTurkish": "Robot Kabul Protokolü Oluştur (Abnahmeprotokoll) [PRO]",
+      "category": "KRL",
+      "icon": "$(verified)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.showFlowchart",
+      "title": "Show Control Flow Graph (Flowchart) [PRO]",
+      "titleRussian": "Интерактивная блок-схема KRL (Flowchart) [PRO]",
+      "titleTurkish": "Etkileşimli KRL Akış Şeması (Flowchart) [PRO]",
+      "category": "KRL",
+      "icon": "$(git-merge)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "navigation@3"
+        },
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@6"
+        }
+      ]
+    },
+    {
+      "command": "krl.activateLicense",
+      "title": "Activate Pro License",
+      "titleRussian": "Активировать Pro-лицензию",
+      "titleTurkish": "Pro Lisansını Etkinleştir",
+      "category": "KRL",
+      "icon": "$(key)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.deactivateLicense",
+      "title": "Deactivate Pro License",
+      "titleRussian": "Деактивировать Pro-лицензию",
+      "titleTurkish": "Pro Lisansını Devre Dışı Bırak",
+      "category": "KRL",
+      "icon": "$(lock)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.checkLicenseStatus",
+      "title": "Check License Status",
+      "titleRussian": "Проверить статус лицензии",
+      "titleTurkish": "Lisans Durumunu Kontrol Et",
+      "category": "KRL",
+      "icon": "$(info)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openCustomerPortal",
+      "title": "Open Customer Portal & Invoices (Dodo Payments)",
+      "titleRussian": "Личный кабинет и инвойсы (Dodo Payments)",
+      "titleTurkish": "Müşteri Portalı ve Faturaları Aç (Dodo Payments)",
+      "category": "KRL",
+      "icon": "$(credit-card)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.manageSubscription",
+      "title": "Manage Subscription / Support (Cancel / Refund / Invoices)",
+      "titleRussian": "Управление подпиской и поддержка (Отмена / Возврат / Инвойсы)",
+      "titleTurkish": "Abonelik ve Destek Yönetimi (İptal / İade / Faturalar)",
+      "category": "KRL",
+      "icon": "$(credit-card)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.startTrial",
+      "title": "Start 14-Day Pro Free Trial",
+      "titleRussian": "Активировать 14-дневный бесплатный Pro триал",
+      "titleTurkish": "14 Günlük Pro Ücretsiz Deneme Başlat",
+      "category": "KRL",
+      "icon": "$(rocket)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openPricingPlans",
+      "title": "View Pricing Plans & Upgrade Options",
+      "titleRussian": "Сравнить тарифы и купить Pro (-30% LAUNCH30)",
+      "titleTurkish": "Pro Planlarını Karşılaştır & Yükselt (-%30 LAUNCH30)",
+      "category": "KRL",
+      "icon": "$(credit-card)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.requestCorporateInvoice",
+      "title": "Request Corporate Quote / Invoice (Angebot)",
+      "titleRussian": "Запросить официальный B2B счет / Angebot (PDF & EU VAT 0%)",
+      "titleTurkish": "Kurumsal Teklif / Fatura Talep Et (Angebot)",
+      "category": "KRL",
+      "icon": "$(file-text)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.downloadLatestInvoice",
+      "title": "Download Latest Dodo Corporate Invoice (PDF)",
+      "titleRussian": "Скачать последний официальный B2B инвойс Dodo (PDF)",
+      "titleTurkish": "En Son Resmi Dodo Kurumsal Faturasını İndir (PDF)",
+      "category": "KRL",
+      "icon": "$(file-pdf)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.manageInvoices",
+      "title": "Corporate Invoices & Quotes",
+      "titleRussian": "Управление счетами и коммерческими предложениями (B2B)",
+      "titleTurkish": "Kurumsal Faturalar ve Teklifleri Yönet (B2B)",
+      "category": "KRL",
+      "icon": "$(file-pdf)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.validateEkiXml",
+      "title": "Validate EthernetKRL (EKI) XML Schema [PRO]",
+      "titleRussian": "Валидатор XML-схем EthernetKRL (EKI) [PRO]",
+      "titleTurkish": "EthernetKRL (EKI) XML Şemasını Doğrula [PRO]",
+      "category": "KRL",
+      "icon": "$(file-code)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "2_safety@1"
+        }
+      ]
+    },
+    {
+      "command": "krl.generateEkiCode",
+      "title": "Generate EthernetKRL Communication Handler [PRO]",
+      "titleRussian": "Генератор KRL-обработчика EthernetKRL [PRO]",
+      "titleTurkish": "EthernetKRL İletişim İşleyicisi Oluştur [PRO]",
+      "category": "KRL",
+      "icon": "$(symbol-interface)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "2_safety@2"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openControlCenter",
+      "title": "Open KUKA Control Center",
+      "titleRussian": "Открыть KUKA Control Center",
+      "titleTurkish": "KUKA Control Center'ı Aç",
+      "category": "KRL",
+      "icon": "$(dashboard)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "resourceLangId == krl && !krl.isReviewActive && !krl.hasActiveDiff",
+          "group": "1_tools@1"
+        },
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@1"
+        }
+      ]
+    },
+    {
+      "command": "krl.compareKrcBackup",
+      "title": "Compare File & Point Deltas with KRC Backup Archive (.zip) [PRO]",
+      "titleRussian": "Сравнить файлы и координаты с бэкапом KRC (.zip) [PRO]",
+      "titleTurkish": "KRC Yedek Arşivi (.zip) ile Dosya ve Nokta Farklarını Karşılaştır [PRO]",
+      "category": "KRL",
+      "icon": "$(diff)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@7"
+        }
+      ]
+    },
+    {
+      "command": "krl.scaffoldKrcFiles",
+      "title": "Initialize KRC Workspace Structure",
+      "titleRussian": "Инициализировать структуру проекта KRC",
+      "titleTurkish": "KRC Çalışma Alanı Yapısını Başlat",
+      "category": "KRL",
+      "icon": "$(file-submodule)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.setOrganization",
+      "title": "Set Organization for Usage Analytics",
+      "titleRussian": "Указать организацию для аналитики",
+      "titleTurkish": "Kullanım analitiği için kuruluş belirle",
+      "category": "KRL",
+      "icon": "$(briefcase)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": []
+    },
+    {
+      "command": "krl.sendSelectionToChat",
+      "title": "Send Selection to KUKA AI Copilot",
+      "titleRussian": "Отправить выделенный фрагмент в KUKA AI Copilot",
+      "titleTurkish": "Seçimi KUKA AI Copilot'a Gönder",
+      "category": "KRL",
+      "icon": "$(comment-discussion)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/context",
+          "when": "editorHasSelection",
+          "group": "krl_ai@2"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openTelegramChat",
+      "title": "Direct Engineering Support",
+      "titleRussian": "Прямой чат с инженером-разработчиком",
+      "titleTurkish": "Doğrudan Mühendislik Desteği",
+      "category": "KRL",
+      "icon": "$(comment-discussion)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.exportBackupZip",
+      "title": "Export Project KRL Backup (.zip)",
+      "titleRussian": "Выгрузить бэкап проекта KRL (.zip)",
+      "titleTurkish": "KRL Proje Yedeğini Dışa Aktar (.zip)",
+      "category": "KRL",
+      "icon": "$(archive)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.checkSupportStatus",
+      "title": "Check Support Gateway Status",
+      "titleRussian": "Проверить статус шлюза поддержки",
+      "titleTurkish": "Destek Ağ Geçidi Durumunu Kontrol Et",
+      "category": "KRL",
+      "icon": "$(globe)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.viewFileHistory",
+      "title": "View KRL File History & Compare Revisions [PRO]",
+      "titleRussian": "История изменений файла и сравнение ревизий (Git) [PRO]",
+      "titleTurkish": "KRL Dosya Geçmişini Görüntüle ve Karşılaştır (Git) [PRO]",
+      "category": "KRL",
+      "icon": "$(history)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "5_git@3"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.viewGitGraph",
+      "title": "Open KRL Revision Graph & Point Timeline [PRO]",
+      "titleRussian": "Открыть граф ревизий KRL и таймлайн точек [PRO]",
+      "titleTurkish": "KRL Revizyon Grafiği ve Nokta Zaman Çizelgesini Aç [PRO]",
+      "category": "KRL",
+      "icon": "$(source-control)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.showLineBlameDetails",
+      "title": "Show KRL Line Git Blame Details [PRO]",
+      "titleRussian": "Детали автора строки KRL (Git Blame) [PRO]",
+      "titleTurkish": "KRL Satır Yazarı Detaylarını Göster (Git Blame) [PRO]",
+      "category": "KRL",
+      "icon": "$(git-commit)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.convertToIiqkaFold",
+      "title": "Migrate Backup to Target KSS [PRO]",
+      "titleRussian": "Мигрировать бекап на целевую KSS [PRO]",
+      "titleTurkish": "Yedeği Hedef KSS'ye Taşı [PRO]",
+      "category": "KRL",
+      "icon": "$(fold)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.convertLegacyToSpline",
+      "title": "Convert Legacy Motions to Modern Splines (KSS 8.6+ / 8.7) [PRO]",
+      "titleRussian": "Конвертировать в сплайны (KSS 8.6+ / 8.7) [PRO]",
+      "titleTurkish": "Eski Hareketleri Modern Spline'a Dönüştür (KSS 8.6+ / 8.7) [PRO]",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@8"
+        }
+      ]
+    },
+    {
+      "command": "krl.unwrapFold",
+      "title": "Unwrap / Strip FOLD Envelopes",
+      "titleRussian": "Развернуть / Очистить FOLD-оболочки",
+      "titleTurkish": "FOLD Kabuklarını Çöz / Kaldır",
+      "category": "KRL",
+      "icon": "$(unfold)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@10"
+        }
+      ]
+    },
+    {
+      "command": "krl.insertCollisionGuard",
+      "title": "Insert CollisionGuard / Torque Envelope [PRO]",
+      "titleRussian": "Вставить защиту от коллизий (CollisionGuard) [PRO]",
+      "titleTurkish": "Çarpışma Koruması Ekle (CollisionGuard) [PRO]",
+      "category": "KRL",
+      "icon": "$(shield)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@11"
+        }
+      ]
+    },
+    {
+      "command": "krl.insertSplineBlock",
+      "title": "Wrap in Modern SPLINE Block [PRO]",
+      "titleRussian": "Обернуть в сплайн-блок (SPLINE Block) [PRO]",
+      "titleTurkish": "Modern SPLINE Bloğu İçine Al [PRO]",
+      "category": "KRL",
+      "icon": "$(symbol-namespace)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@12"
+        }
+      ]
+    },
+    {
+      "command": "krl.errorLens.toggle",
+      "title": "Error Lens: Toggle (Enable/Disable)",
+      "titleRussian": "Error Lens: Включить/выключить подсветку",
+      "titleTurkish": "Error Lens: Aç/Kapat",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.errorLens.toggleInlineMessage",
+      "title": "Error Lens: Toggle Inline Message Text",
+      "titleRussian": "Error Lens: Включить/выключить текст в строке",
+      "titleTurkish": "Error Lens: Satır İçi Metni Aç/Kapat",
+      "category": "KRL",
+      "icon": "$(edit)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.errorLens.copyProblemMessage",
+      "title": "Error Lens: Copy Problem Message",
+      "titleRussian": "Error Lens: Скопировать текст ошибки",
+      "titleTurkish": "Error Lens: Hata Mesajını Kopyala",
+      "category": "KRL",
+      "icon": "$(edit)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.errorLens.copyProblemCode",
+      "title": "Error Lens: Copy Problem Code",
+      "titleRussian": "Error Lens: Скопировать код ошибки",
+      "titleTurkish": "Error Lens: Hata Kodunu Kopyala",
+      "category": "KRL",
+      "icon": "$(file-code)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.errorLens.searchForProblem",
+      "title": "Error Lens: Search Problem on Web",
+      "titleRussian": "Error Lens: Найти решение ошибки в интернете",
+      "titleTurkish": "Error Lens: Hatayı Web'de Ara",
+      "category": "KRL",
+      "icon": "$(globe)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.errorLens.disableLine",
+      "title": "Error Lens: Suppress Diagnostic on Current Line",
+      "titleRussian": "Error Lens: Подавить предупреждение на текущей строке",
+      "titleTurkish": "Error Lens: Geçerli satırdaki tanıyı gizle",
+      "category": "KRL",
+      "icon": "$(clear-all)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.diffWithPrevious",
+      "title": "Compare Line with Previous Commit Revision (Diff)",
+      "titleRussian": "Сравнить строку с предыдущей ревизией коммита (Diff)",
+      "titleTurkish": "Satırı önceki commit revizyonuyla karşılaştır (Diff)",
+      "category": "KRL",
+      "icon": "$(diff)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.copyCommitMessage",
+      "title": "Copy Commit Message",
+      "titleRussian": "Скопировать сообщение коммита",
+      "titleTurkish": "Commit mesajını kopyala",
+      "category": "KRL",
+      "icon": "$(edit)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.toggleGitLensInlineBlame",
+      "title": "Toggle GitLens Inline Blame Annotations",
+      "titleRussian": "Включить/выключить строку автора GitLens в коде",
+      "titleTurkish": "GitLens satır içi yazar bilgisini aç/kapat",
+      "category": "KRL",
+      "icon": "$(git-commit)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.viewLineHistory",
+      "title": "View Selected Lines History (git log -L)",
+      "titleRussian": "История изменений выделенных строк (git log -L)",
+      "titleTurkish": "Seçili satırların geçmişini görüntüle (git log -L)",
+      "category": "KRL",
+      "icon": "$(history)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/context",
+          "when": "editorHasSelection && resourceLangId == krl",
+          "group": "krl_git@1"
+        },
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "5_git@1"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.compareTwoRevisions",
+      "title": "Compare Any Two Commit Revisions (Diff)",
+      "titleRussian": "Сравнить две любые ревизии файла (Diff)",
+      "titleTurkish": "Herhangi iki commit revizyonunu karşılaştır (Diff)",
+      "category": "KRL",
+      "icon": "$(git-merge)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "5_git@2"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.sendToDeveloper",
+      "title": "Send to Developer…",
+      "titleRussian": "Отправить разработчику…",
+      "titleTurkish": "Geliştiriciye gönder…",
+      "category": "KRL",
+      "icon": "$(comment-discussion)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "1_main@11"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.switchLanguage",
+      "title": "Switch Interface Language",
+      "titleRussian": "Сменить язык интерфейса",
+      "titleTurkish": "Arayüz Dilini Değiştir",
+      "category": "KRL",
+      "icon": "$(globe)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.review.accept",
+      "title": "Accept Change",
+      "titleRussian": "[OK] Принять изменение",
+      "titleTurkish": "[OK] Değişikliği Kabul Et",
+      "category": "KRL",
+      "icon": {
+        "light": "./client/icons/review-accept.svg",
+        "dark": "./client/icons/review-accept.svg"
+      },
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "krl.hasActiveDiff || krl.isReviewActive",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    {
+      "command": "krl.review.acceptAll",
+      "title": "Accept All Changes in All Files",
+      "titleRussian": "[OK][OK] Принять все изменения во всех документах",
+      "titleTurkish": "[OK][OK] Tüm Belgelerdeki Değişiklikleri Kabul Et",
+      "category": "KRL",
+      "icon": {
+        "light": "./client/icons/review-accept-all.svg",
+        "dark": "./client/icons/review-accept-all.svg"
+      },
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "krl.hasMultipleDiffs && (krl.hasActiveDiff || krl.isReviewActive)",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    {
+      "command": "krl.review.reject",
+      "title": "Reject Change",
+      "titleRussian": "[X] Отклонить изменение",
+      "titleTurkish": "[X] Değişikliği Reddet",
+      "category": "KRL",
+      "icon": {
+        "light": "./client/icons/review-reject.svg",
+        "dark": "./client/icons/review-reject.svg"
+      },
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "krl.hasActiveDiff || krl.isReviewActive",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    {
+      "command": "krl.review.rejectAll",
+      "title": "Reject All Changes in All Files",
+      "titleRussian": "[X][X] Отклонить все изменения во всех документах",
+      "titleTurkish": "[X][X] Tüm Belgelerdeki Değişiklikleri Reddet",
+      "category": "KRL",
+      "icon": {
+        "light": "./client/icons/review-reject-all.svg",
+        "dark": "./client/icons/review-reject-all.svg"
+      },
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "krl.hasMultipleDiffs && (krl.hasActiveDiff || krl.isReviewActive)",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    {
+      "command": "krl.review.showPanel",
+      "title": "Show All Changed Files (KRL Review)",
+      "titleRussian": "Показать все измененные файлы (KRL Review)",
+      "titleTurkish": "Değiştirilen Tüm Dosyaları Göster (KRL Review)",
+      "category": "KRL",
+      "icon": "$(list-flat)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "editor/title",
+          "when": "krl.hasMultipleDiffs && (krl.hasActiveDiff || krl.isReviewActive)",
+          "group": "navigation@5"
+        }
+      ]
+    },
+    {
+      "command": "krl.safetyLens.toggle",
+      "title": "Toggle KRL Inline Safety Lens",
+      "titleRussian": "Переключить KRL Inline Safety Lens",
+      "titleTurkish": "KRL Satır İçi Güvenlik Merceğini Aç/Kapat (Safety Lens)",
+      "category": "KRL",
+      "icon": "$(shield)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.activateOfflineLicense",
+      "title": "Activate Air-Gapped Offline License",
+      "titleRussian": "Активировать Air-Gapped офлайн-лицензию",
+      "titleTurkish": "Air-Gapped Çevrimdışı Lisansı Etkinleştir",
+      "category": "KRL",
+      "icon": "$(key)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.importOfflineLicenseFile",
+      "title": "Import Offline License File (.lic)",
+      "titleRussian": "Загрузить файл офлайн-лицензии (.lic)",
+      "titleTurkish": "Çevrimdışı Lisans Dosyasını İçe Aktar (.lic)",
+      "category": "KRL",
+      "icon": "$(file-code)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.exportHardwareIdFile",
+      "title": "Export Machine Hardware ID Request File (.lic)",
+      "titleRussian": "Экспортировать запрос Hardware ID в файл (.lic)",
+      "titleTurkish": "Donanım Kimliği (HWID) İstek Dosyasını Dışa Aktar (.lic)",
+      "category": "KRL",
+      "icon": "$(file-text)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.copyMachineFingerprint",
+      "title": "Copy Machine Fingerprint (Hardware ID)",
+      "titleRussian": "Скопировать Hardware ID (отпечаток ПК)",
+      "titleTurkish": "Donanım Kimliğini (Hardware ID) Kopyala",
+      "category": "KRL",
+      "icon": "$(verified)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.fleetExplorer.refresh",
+      "title": "Refresh KUKA Fleet Robot Explorer",
+      "titleRussian": "Обновить KUKA Fleet Robot Explorer",
+      "titleTurkish": "KUKA Fleet Robot Explorer'ı Yenile",
+      "category": "KRL",
+      "icon": "$(refresh)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": []
+    },
+    {
+      "command": "krl.promptVkrcPro",
+      "title": "Volkswagen KUKA Robot Controller (VKRC) Actions...",
+      "titleRussian": "Действия контроллера робота Volkswagen KUKA (VKRC)...",
+      "titleTurkish": "Volkswagen KUKA Robot Kontrolörü (VKRC) Eylemleri...",
+      "category": "KRL",
+      "icon": "$(verified)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.checkVkrcStatus",
+      "title": "Check VKRC / VASS Automotive Environment Status [PRO]",
+      "titleRussian": "Проверить статус автомобильного окружения VKRC / VASS [PRO]",
+      "titleTurkish": "VKRC / VASS Otomotiv Ortam Durumunu Denetle [PRO]",
+      "category": "KRL",
+      "icon": "$(info)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.viewRobotImage",
+      "title": "View KUKA Robot Model Image (Controller)",
+      "titleRussian": "Просмотр изображения модели робота KUKA (Controller)",
+      "titleTurkish": "KUKA Robot Model Görselini Görüntüle (Controller)",
+      "category": "KRL",
+      "icon": "$(file-media)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.configureRobotImageCatalogPath",
+      "title": "Configure KUKA Controller Path...",
+      "titleRussian": "Настроить путь к KUKA Controller...",
+      "titleTurkish": "KUKA Controller Yolunu Yapılandır...",
+      "category": "KRL",
+      "icon": "$(folder)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.live.connect",
+      "title": "Connect to Live KRC Controller [PRO]",
+      "titleRussian": "Подключиться к онлайн-контроллеру KRC [PRO]",
+      "titleTurkish": "Canlı KRC Denetleyicisine Bağlan [PRO]",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.live.disconnect",
+      "title": "Disconnect Live KRC Controller [PRO]",
+      "titleRussian": "Отключить связь с контроллером KRC [PRO]",
+      "titleTurkish": "Canlı KRC Denetleyici Bağlantısını Kes [PRO]",
+      "category": "KRL",
+      "icon": "$(close)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.live.fetchBackup",
+      "title": "Autonomous Online Backup from KRC (.zip) [PRO]",
+      "titleRussian": "Автономный горячий бэкап с KRC (.zip) [PRO]",
+      "titleTurkish": "KRC'den Otonom Sıcak Yedek Al (.zip) [PRO]",
+      "category": "KRL",
+      "icon": "$(cloud-download)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.live.openDashboard",
+      "title": "Open Live KRC Controller Dashboard [PRO]",
+      "titleRussian": "Открыть панель управления онлайн-контроллером KRC [PRO]",
+      "titleTurkish": "Canlı KRC Denetleyici Gösterge Panelini Aç [PRO]",
+      "category": "KRL",
+      "icon": "$(dashboard)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.live.openMessages",
+      "title": "Open Live SmartPAD Messages [PRO]",
+      "titleRussian": "Открыть окно сообщений SmartPAD [PRO]",
+      "titleTurkish": "Canlı SmartPAD Mesajlarını Aç [PRO]",
+      "category": "KRL",
+      "icon": "$(comment-discussion)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.mirrorTrajectory",
+      "title": "Mirror Trajectory & Coordinates (6D Kinematics) [PRO]",
+      "titleRussian": "Зеркалирование траектории и координат (6D) [PRO]",
+      "titleTurkish": "Yörünge ve Koordinat Aynalama (6D) [PRO]",
+      "category": "KRL",
+      "icon": "$(split-horizontal)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@13"
+        }
+      ]
+    },
+    {
+      "command": "krl.batchShiftPoints",
+      "title": "Batch Shift Points (Tool/Base/Vector) [PRO]",
+      "titleRussian": "Пакетное смещение точек (Tool/Base/Vector) [PRO]",
+      "titleTurkish": "Toplu Nokta Kaydırma (Tool/Base/Vektör) [PRO]",
+      "category": "KRL",
+      "icon": "$(move)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@14"
+        }
+      ]
+    },
+    {
+      "command": "krl.reverseTrajectory",
+      "title": "Reverse Motion Trajectory (Path Inversion) [PRO]",
+      "titleRussian": "Реверс траектории движения [PRO]",
+      "titleTurkish": "Ters Yörünge Yürütme [PRO]",
+      "category": "KRL",
+      "icon": "$(history)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@15"
+        }
+      ]
+    },
+    {
+      "command": "krl.renumberPoints",
+      "title": "Renumber Points & Synchronize .dat [PRO]",
+      "titleRussian": "Перенумерация точек и синхронизация .dat [PRO]",
+      "titleTurkish": "Noktaları Yeniden Numaralandır ve .dat Eşitle [PRO]",
+      "category": "KRL",
+      "icon": "$(list-ordered)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_code@16"
+        }
+      ]
+    },
+    {
+      "command": "krl.toolBaseOverview",
+      "title": "Tool & Base Coordinate Overview (TOOL/BASE_DATA) [PRO]",
+      "titleRussian": "Обзор координат Tool и Base (TOOL/BASE_DATA) [PRO]",
+      "titleTurkish": "Tool ve Base Koordinat Genel Bakış (TOOL/BASE_DATA) [PRO]",
+      "category": "KRL",
+      "icon": "$(symbol-interface)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "3_code@17"
+        }
+      ]
+    },
+    {
+      "command": "krl.splitProgram",
+      "title": "Split Large CAM Program into Subprograms [PRO]",
+      "titleRussian": "Разделить большую CAM-программу на подпрограммы [PRO]",
+      "titleTurkish": "Büyük CAM Programını Alt Programlara Böl [PRO]",
+      "category": "KRL CAM",
+      "icon": "$(split-vertical)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_cam@1"
+        }
+      ]
+    },
+    {
+      "command": "krl.linToCircArcFitting",
+      "title": "LIN → CIRC 3D Arc Fitting (Chordal Tolerance) [PRO]",
+      "titleRussian": "Аппроксимация полилиний LIN → дуги CIRC (3D) [PRO]",
+      "titleTurkish": "LIN → CIRC 3B Yay Uydurma (Kiriş Toleransı) [PRO]",
+      "category": "KRL CAM",
+      "icon": "$(circle-large-outline)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "3_cam@2"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.radiusCompensation",
+      "title": "2D Contour Tool Radius Compensation (G41/G42) [PRO]",
+      "titleRussian": "Коррекция 2D-контура на радиус инструмента (G41/G42) [PRO]",
+      "titleTurkish": "2B Kontur Takım Yarıçapı Telafisi (G41/G42) [PRO]",
+      "category": "KRL CAM",
+      "icon": "$(symbol-ruler)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "3_cam@3"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.adjustVelocities",
+      "title": "Batch Scale & Cap Program Velocities (.src/.dat) [PRO]",
+      "titleRussian": "Пакетное масштабирование скоростей (.src/.dat) [PRO]",
+      "titleTurkish": "Program Hızlarını Toplu Ölçekle ve Sınırla (.src/.dat) [PRO]",
+      "category": "KRL CAM",
+      "icon": "$(dashboard)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "3_cam@4"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.editStatusTurn",
+      "title": "Visual Status (S) & Turn (T) Bitmask Editor [PRO]",
+      "titleRussian": "Визуальный редактор битов Status (S) и Turn (T) [PRO]",
+      "titleTurkish": "Görsel Status (S) ve Turn (T) Bit Maskesi Düzenleyici [PRO]",
+      "category": "KRL CAM",
+      "icon": "$(symbol-boolean)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_cam@5"
+        }
+      ]
+    },
+    {
+      "command": "krl.arrayAssistant",
+      "title": "KRL Array Assistant (1D/2D/3D Generator) [PRO]",
+      "titleRussian": "Мастер создания массивов KRL (1D/2D/3D) [PRO]",
+      "titleTurkish": "KRL Dizi Sihirbazı (1B/2B/3B Oluşturucu) [PRO]",
+      "category": "KRL",
+      "icon": "$(symbol-array)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": null,
+          "group": "3_code@18"
+        },
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.generateSetupSheet",
+      "title": "Generate Robot Setup Sheet (Rüstplan) [PRO]",
+      "titleRussian": "Сформировать карту наладки (Setup Sheet / Rüstplan) [PRO]",
+      "titleTurkish": "Robot Kurulum Formu Oluştur (Setup Sheet / Rüstplan) [PRO]",
+      "category": "KRL CAM",
+      "icon": "$(note)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": true,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "krl.contextSubmenu",
+          "when": "resourceLangId == krl",
+          "group": "3_cam@6"
+        },
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.inspectWorkcellLayout",
+      "title": "Inspect Workcell Simulator / VCMX Simulation Workcell (.vcmx / layout.rsc) [PRO]",
+      "titleRussian": "Инспектор 3D-ячейки Workcell Simulator / Workcell Package (.vcmx / layout.rsc) [PRO]",
+      "titleTurkish": "Workcell Simulator / VCMX Simülasyon Hücresini İncele (.vcmx / layout.rsc) [PRO]",
+      "category": "KRL",
+      "icon": "$(file-media)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.validateWorkcellSimulation",
+      "title": "Validate & Auto-Repair Workcell Simulator VCMX Simulation (VCMX001-VCMX004) [PRO]",
+      "titleRussian": "Аудит и авторемонт симуляции Workcell Simulator VCMX (VCMX001-VCMX004) [PRO]",
+      "titleTurkish": "Workcell Simulator VCMX Simülasyonunu Doğrula ve Onar (VCMX001-VCMX004) [PRO]",
+      "category": "KRL",
+      "icon": "$(shield)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.exportWorkcellToKrl",
+      "title": "Export Workcell Simulator VCMX Trajectories to KUKA KRL (.src/.dat) [PRO]",
+      "titleRussian": "Экспорт траекторий Workcell Simulator VCMX в KUKA KRL (.src/.dat) [PRO]",
+      "titleTurkish": "Workcell Simulator VCMX Yörüngelerini KUKA KRL'ye Aktar (.src/.dat) [PRO]",
+      "category": "KRL",
+      "icon": "$(file-code)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.validateRsiXml",
+      "title": "Validate KUKA.RobotSensorInterface (RSI) XML Configuration [PRO]",
+      "titleRussian": "Проверить XML-конфигурацию KUKA.RobotSensorInterface (RSI) [PRO]",
+      "titleTurkish": "KUKA.RobotSensorInterface (RSI) XML Yapılandırmasını Doğrula [PRO]",
+      "category": "KRL",
+      "icon": "$(pulse)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.generateRsiCode",
+      "title": "Generate KUKA.RSI 4ms Real-Time KRL Driver & XML [PRO]",
+      "titleRussian": "Сгенерировать 4 мс KRL-драйвер и XML для KUKA.RSI [PRO]",
+      "titleTurkish": "KUKA.RSI 4ms Gerçek Zamanlı KRL Sürücüsü ve XML Oluştur [PRO]",
+      "category": "KRL",
+      "icon": "$(rocket)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.importGcodeToKrl",
+      "title": "Import CAM CNC G-Code (.nc/.gcode) or Vector SVG (.svg) to KRL [PRO]",
+      "titleRussian": "Импорт CAM CNC G-Code (.nc/.gcode) и контуров SVG (.svg) в KRL [PRO]",
+      "titleTurkish": "CAM CNC G-Code (.nc/.gcode) veya Vektör SVG'yi (.svg) KRL'ye Aktar [PRO]",
+      "category": "KRL",
+      "icon": "$(symbol-ruler)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.generateVisionCalibration",
+      "title": "Generate 2D/3D Vision Hand-Eye Calibration Grid (9-Pose Pyramid) [PRO]",
+      "titleRussian": "Мастер калибровки технического зрения Hand-Eye (9 точек) [PRO]",
+      "titleTurkish": "2D/3D Görüntü İşleme El-Göz Kalibrasyon Izgarası Oluştur (9 Poz) [PRO]",
+      "category": "KRL",
+      "icon": "$(beaker)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.exportPlcTags",
+      "title": "Export PLC Fieldbus Tags (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+      "titleRussian": "Экспорт тегов ПЛК (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+      "titleTurkish": "PLC Etiketlerini Dışa Aktar (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+      "category": "KRL",
+      "icon": "$(split-horizontal)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.inspectFieldbusTopology",
+      "title": "Inspect Controller (.wvs) Bus Topology & KOP Catalogs [PRO]",
+      "titleRussian": "Инспектор топологии шин и KOP опций Controller (.wvs) [PRO]",
+      "titleTurkish": "Controller (.wvs) Veriyolu Topolojisi ve KOP Denetleyicisi [PRO]",
+      "category": "KRL",
+      "icon": "$(file-submodule)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.syncPointsToDat",
+      "title": "Auto-Sync Missing Points & Inline Forms to .dat [PRO]",
+      "titleRussian": "Авто-синхронизация недостающих точек и Inline Forms в .dat [PRO]",
+      "titleTurkish": "Eksik Noktaları ve Satıriçi Formları .dat Dosyasına Otomatik Eşitle [PRO]",
+      "category": "KRL",
+      "icon": "$(sync)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.mcp.copyConfig",
+      "title": "Copy MCP Configuration (Cursor, Claude, Antigravity)",
+      "titleRussian": "Копировать конфигурацию MCP (Cursor, Claude, Antigravity)",
+      "titleTurkish": "Model Context Protocol (MCP) Konfigürasyonunu Kopyala",
+      "category": "KRL AI",
+      "icon": "$(plug)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.mcp.status",
+      "title": "Show MCP Bridge Status",
+      "titleRussian": "Показать статус локального моста MCP",
+      "titleTurkish": "Model Context Protocol (MCP) Durumunu Göster",
+      "category": "KRL AI",
+      "icon": "$(server-process)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl || workspaceFolderCount > 0",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openPointTableEditor",
+      "title": "Open KRL Point Table & FK/IK Live Editor (Tool/Base Recalculation) [PRO]",
+      "titleRussian": "Открыть таблицу точек KRL и FK/IK редактор (Пересчет Tool/Base) [PRO]",
+      "titleTurkish": "KRL Nokta Tablosu ve Canlı FK/IK Düzenleyicisini Aç (Tool/Base Hesaplama) [PRO]",
+      "category": "KRL",
+      "icon": "$(table)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.toggleProtectFolds",
+      "title": "Toggle Protect Folds Mode (Lock ;FOLD Interior)",
+      "titleRussian": "Переключить режим защиты фолдов (Protect Folds)",
+      "titleTurkish": "Protect Folds Modunu Aç/Kapat (;FOLD İçini Kilitle)",
+      "category": "KRL",
+      "icon": "$(lock)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.smartDuplicateMotionFold",
+      "title": "Smart Duplicate Motion Fold (Auto-Create New Point in .dat) [PRO]",
+      "titleRussian": "Умное дублирование фолда движения (Авто-создание новой точки в .dat) [PRO]",
+      "titleTurkish": "Akıllı Hareket Fold Kopyalama (.dat İçinde Yeni Nokta Oluştur) [PRO]",
+      "category": "KRL",
+      "icon": "$(copy)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.openKfdCommandDialog",
+      "title": "Insert / Edit KFD Inline Command Form (KRL Command Catalog) [PRO]",
+      "titleRussian": "Вставить / Редактировать KFD Inline-форму (Каталог команд KRL) [PRO]",
+      "titleTurkish": "KFD Satıriçi Komut Formu Ekle / Düzenle (KRL Komut Kataloğu) [PRO]",
+      "category": "KRL",
+      "icon": "$(symbol-event)",
+      "inPalette": false,
+      "paletteHidden": true,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "false",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.insertPointOnPath",
+      "title": "Insert Point on Path at Distance (mm / %, LIN & CIRC SLERP) [PRO]",
+      "titleRussian": "Вставить точку на траектории на расстоянии (мм / %, LIN и CIRC SLERP) [PRO]",
+      "titleTurkish": "Yörünge Üzerine Mesafede Nokta Ekle (mm / %, LIN & CIRC SLERP) [PRO]",
+      "category": "KRL",
+      "icon": "$(add)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.analyzePointDeviations",
+      "title": "Analyze Point Deviation from Neighbours (Seam Jitter & Deflection) [PRO]",
+      "titleRussian": "Анализ отклонения точек от соседей (Излом и смещение шва) [PRO]",
+      "titleTurkish": "Komşu Noktalardan Sapmayı Analiz Et [PRO]",
+      "category": "KRL",
+      "icon": "$(graph-scatter)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.calibrateBaseNPointSvd",
+      "title": "Calibrate Base from N Reference Points (Laser Tracker SVD Solver) [PRO]",
+      "titleRussian": "Калибровка базы по N реперным точкам (Лазерный трекер / SVD) [PRO]",
+      "titleTurkish": "N Referans Noktasından Base Kalibrasyonu (Lazer İzleyici SVD) [PRO]",
+      "category": "KRL",
+      "icon": "$(compass)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.convertKrcVkrc",
+      "title": "Convert Program KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+      "titleRussian": "Конвертер программ KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+      "titleTurkish": "Programı Dönüştür KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+      "category": "KRL",
+      "icon": "$(arrow-swap)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.semanticInterlockDiff",
+      "title": "Compare Backup Interlock Zones (mm Path Length) & Tech Points [PRO]",
+      "titleRussian": "Сверка зон блокировок (длина в мм) и тех-точек с бэкапом [PRO]",
+      "titleTurkish": "Yedek Kilitleme Bölgelerini (mm Yörünge) ve Teknoloji Noktalarını Karşılaştır [PRO]",
+      "category": "KRL",
+      "icon": "$(diff)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": true,
+      "placements": []
+    },
+    {
+      "command": "krl.resolveDataIntegrity3Way",
+      "title": "Synchronize 3-Way Motion Data Integrity (Fold <-> .DAT) [PRO]",
+      "titleRussian": "Трехсторонняя синхронизация целостности точек (Fold <-> .DAT) [PRO]",
+      "titleTurkish": "3 Yönlü Veri Bütünlüğünü Eşitle (Fold <-> .DAT) [PRO]",
+      "category": "KRL",
+      "icon": "$(sync)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": [
+        {
+          "location": "commandPalette",
+          "when": "resourceLangId == krl",
+          "group": null
+        }
+      ]
+    },
+    {
+      "command": "krl.vkrcIndustrialSuite",
+      "title": "Volkswagen VKRC / VASS6 Industrial Automation Suite (WPS, Sammelmerker, Longtext, Controller Data Audit) [PRO]",
+      "titleRussian": "Промышленный комбайн Volkswagen VKRC / VASS6 (A33 WPS, Sammelmerker, Longtext, Аудит данных контроллера) [PRO]",
+      "titleTurkish": "Volkswagen VKRC / VASS6 Endüstriyel Otomasyon Paketi (A33 WPS, Sammelmerker, Longtext, Denetleyici veri denetimi) [PRO]",
+      "category": "KRL",
+      "icon": "$(tools)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": true,
+      "inTreeView": false,
+      "placements": []
+    },
+    {
+      "command": "krl.checkForUpdates",
+      "title": "Check for Updates",
+      "titleRussian": "Проверить обновления",
+      "titleTurkish": "Güncellemeleri Kontrol Et",
+      "category": "KRL",
+      "icon": "$(cloud-download)",
+      "inPalette": true,
+      "paletteHidden": false,
+      "inEditor": false,
+      "inExplorer": false,
+      "inControlCenter": false,
+      "inTreeView": true,
+      "placements": []
+    }
+  ]
+}

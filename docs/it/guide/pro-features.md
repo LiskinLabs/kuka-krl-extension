@@ -3,14 +3,14 @@
 Advanced static code analysis, logic visualization, industrial safety compliance, and fleet maintenance suite.
 
 
-> **Novità v1.9.33:** Tutti i **68 comandi industriali PRO** con video HD, GIF, screenshot Prima/Dopo e applicazioni reali sono disponibili nel [Riferimento Completo 137 Comandi](/it/guide/command-reference).
+> **Novità v1.10.3:** Tutti i **71 comandi industriali PRO** con video HD, GIF, screenshot Prima/Dopo e applicazioni reali sono disponibili nel [Riferimento Completo 140 Comandi](/it/guide/command-reference).
 
 ---
 
 ### 16. KUKA Control Center Dashboard (`krl.openControlCenter`)
 Fluent UI command center providing 1-click access to all Pro diagnostics, backup analytics, trajectory builders, and licensing.
 
-![KUKA Control Center Demo](/media/v1932/free/control-center/control_center_teaser.gif)
+![KUKA Control Center Demo](/media/v1103/free/control-center/control_center_teaser.gif)
 
 ---
 
@@ -22,7 +22,7 @@ Embedded support chat window directly inside the IDE connected with our dedicate
 ### 18. KRC Fleet Backups & Point Delta Spatial Inspector (`krl.compareKrcBackup`)
 Compare physical SmartPAD `.zip` backups directly without manual extraction. Calculates 6-axis spatial coordinate deltas (ΔX, ΔY, ΔZ, ΔA, ΔB, ΔC) between teaching versions and highlights hazardous point shifts exceeding safety tolerances.
 
-![KRC Backup Diff Demo](/media/v1932/pro/krc-backup-diff/krc_backup_diff.gif)
+![KRC Backup Diff Demo](/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif)
 
 ---
 
@@ -44,8 +44,8 @@ Strict architectural segregation between standard legacy movements (`PTP`, `LIN`
 ### 22. Interactive Flowchart Viewer & Control Flow Graph (`krl.showFlowchart`)
 Transforms intricate `.src` subroutine logic into interactive Mermaid SVG diagrams in real time. Features bidirectional navigation (clicking graph nodes jumps directly to the source line) and 1-click vector SVG export for customer documentation and acceptance reports.
 
-![Control Flow Graph Demo](/media/v1932/pro/flowchart-viewer/flowchart_viewer.gif)
-![Cell Flowchart SVG](/media/v1932/pro/flowchart-viewer/flowchart_cell_src.png)
+![Control Flow Graph Demo](/media/v1103/pro/flowchart-viewer/flowchart_viewer.gif)
+![Cell Flowchart SVG](/media/v1103/pro/flowchart-viewer/flowchart_cell_src.png)
 
 ---
 

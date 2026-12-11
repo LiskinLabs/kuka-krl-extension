@@ -30,13 +30,13 @@ Er bringt Hallen-Telemetrie, 6-Achs-Drehmomentanzeigen, kartesische TCP-Verfolgu
 
 ---
 
-## v1.9.33 Live-Vorschau: SCADA Dashboard, SmartPAD & Virtuelle Steuerung
+## v1.10.3 Live-Vorschau: SCADA Dashboard, SmartPAD & Virtuelle Steuerung
 
-![Live Controller Monitor Dashboard](/media/v1932/pro/kuka-live-bridge/live_dashboard.png)
-![Live SmartPAD Messages](/media/v1932/pro/kuka-live-bridge/live_smartpad_messages.png)
-![Virtual Controller Status](/media/v1932/free/virtual-controller-setup/virtual_controller_status.png)
+![Live Controller Monitor Dashboard](/media/v1103/pro/kuka-live-bridge/live_dashboard.png)
+![Live SmartPAD Messages](/media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png)
+![Virtual Controller Status](/media/v1103/free/virtual-controller-setup/virtual_controller_status.png)
 
-<video src="/media/v1932/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 
 ## v1.10.x Tutorial: Online-Verbindung, Backup, Deploy & Zwei-Wege-Sync
@@ -48,7 +48,7 @@ Durchgehendes Praxisbeispiel auf einem virtuellen **KUKA KR 50 R2500 (`iiQKA.OS 
 3. **Bearbeiten & `Deploy → Robot`**: geschützt durch Workspace Trust, Bestätigungsdialog (`T1, drives OFF`, Dateizuordnung `R1/cell.src → KRC:/R1/cell.src`), **SHA-256-Prüfung** und **SPOC**-Bestätigung.
 4. **Direkt auf der Steuerung (`iiQKA.UI`) ändern** und anschließend mit **`Sync ← Robot`** über eine interaktive **Accept / Reject**-Diff-Ansicht sicher zurück in VS Code übernehmen.
 
-<video src="/media/v110/kuka_live_deploy_sync_tutorial.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
+<video src="/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:10px;"></video>
 
 ---
 

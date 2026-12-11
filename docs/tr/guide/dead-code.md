@@ -4,7 +4,7 @@
 
 Kod tabanınızın otomotiv üreticilerinin (VASS, BMW, Stellantis) yüksek standartlarını karşıladığından emin olun. Endüstriyel standartlar, sıfır kullanılmayan değişken içeren temiz ve optimize edilmiş kod tabanları gerektirir.
 
-![Kullanılmayan Kod Analizi Gösterimi](/media/v1932/free/control-center/control_center_teaser.gif)
+![Kullanılmayan Kod Analizi Gösterimi](/media/v1103/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
 
 ## Nasıl Çalışır
 
@@ -20,12 +20,12 @@ Kodun optimize edilmiş, temiz ve güvenli olduğunu müşterinize veya baş mü
 
 ---
 
-## v1.9.33 Ölü Kod Temizliği, Sıralama ve Git Hijyeni
+## v1.10.3 Ölü Kod Temizliği, Sıralama ve Git Hijyeni
 
-![Clean Unused Variables Diff](/media/v1932/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif)
-![Declarations Before Sorting](/media/v1932/free/sort-declarations/sort_before.png)
-![Declarations After Sorting](/media/v1932/free/sort-declarations/sort_after.png)
-![Acceptance Report ISO 10218](/media/v1932/pro/reports-and-acceptance/acceptance_report.png)
+![Otomatik Onarım ve Ölü Kod Önizlemesi](/media/v1103/pro/safe-autorepair-and-cleanup/autorepair_preview.png)
+![Declarations Before Sorting](/media/v1103/free/sort-declarations/sort_before.png)
+![Declarations After Sorting](/media/v1103/free/sort-declarations/sort_after.png)
+![Acceptance Report ISO 10218](/media/v1103/pro/reports-and-acceptance/acceptance_report.png)
 
 
 > [Tam Komut Başvuru Kılavuzuna Git →](/tr/guide/command-reference#suite-pro-safe-autorepair-and-cleanup)

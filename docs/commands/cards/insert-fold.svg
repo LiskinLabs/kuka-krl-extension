@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Вставить FOLD-регион">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2633" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4da3ff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#4da3ff" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0b1017"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.7"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#4da3ff"/>
+  <text x="96" y="72" class="brand">LISKIN LABS</text>
+  <text x="96" y="104" class="sub">KUKA KRL INDUSTRIAL EXTENSION</text>
+  <rect x="900" y="44" width="204" height="44" rx="8" fill="url(#fade)" stroke="#4da3ff" stroke-opacity="0.55"/>
+  <text x="920" y="73" class="chip">KRL</text>
+  <text x="96" y="214" class="title">Вставить FOLD-регион</text>
+  <text x="96" y="304" class="enTitle">Insert FOLD Region</text>
+  <text x="96" y="370" class="desc">Обернуть выделенный код в промышленный блок FOLD ...</text><text x="96" y="404" class="desc">ENDFOLD</text>
+  <g><rect x="96" y="470" width="190" height="42" rx="8" class="badge"/><text x="110" y="497" class="badgeText">FREE</text></g><g><rect x="306" y="470" width="190" height="42" rx="8" class="badge"/><text x="320" y="497" class="badgeText">PALETTE</text></g><g><rect x="516" y="470" width="190" height="42" rx="8" class="badge"/><text x="530" y="497" class="badgeText">TREE</text></g><g><rect x="726" y="470" width="190" height="42" rx="8" class="badge"/><text x="740" y="497" class="badgeText">CONTROL CENTER</text></g>
+  <text x="96" y="570" class="command">krl.insertFold</text>
+  <text x="96" y="604" class="foot">client/src/main.ts</text>
+  <rect x="860" y="170" width="250" height="250" rx="24" fill="url(#fade)" stroke="#4da3ff" stroke-opacity="0.45"/>
+  <text x="985" y="330" text-anchor="middle" class="glyph">В</text>
+  <style>
+    .brand { fill: #ffffff; font: 700 28px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.5px; }
+    .sub { fill: #8fa3b8; font: 500 15px 'Segoe UI', Arial, sans-serif; letter-spacing: 2px; }
+    .chip { fill: #4da3ff; font: 700 16px 'Segoe UI', Arial, sans-serif; letter-spacing: 1px; }
+    .title { fill: #ffffff; font: 700 54px 'Segoe UI', Arial, sans-serif; }
+    .enTitle { fill: #b7c7d8; font: 500 24px 'Segoe UI', Arial, sans-serif; }
+    .desc { fill: #d2dce7; font: 400 22px 'Segoe UI', Arial, sans-serif; }
+    .badge { fill: #121b25; stroke: #2a3a4d; }
+    .badgeText { fill: #4da3ff; font: 700 14px 'Segoe UI', Arial, sans-serif; letter-spacing: 1px; }
+    .command { fill: #7f93a8; font: 500 16px 'Consolas', monospace; }
+    .foot { fill: #55677a; font: 400 14px 'Consolas', monospace; }
+    .glyph { fill: #4da3ff; font: 700 150px 'Segoe UI', Arial, sans-serif; opacity: 0.75; }
+  </style>
+</svg>

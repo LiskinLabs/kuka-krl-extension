@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "startedAt": "2026-11-03T20:00:31.570Z",
+  "finishedAt": "2026-11-03T20:00:48.756Z",
+  "mode": "dev",
+  "workspace": "<scratch-workspace>",
+  "notes": {
+    "inputBoxCalls": 2,
+    "liveLicenseAudit": {
+      "activated": true,
+      "proUnlocked": true
+    },
+    "liveDeactivationAudit": {
+      "deactivated": true,
+      "reactivated": true
+    },
+    "extensionPath": "<installed-extension>"
+  },
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "name": "live license activation with a valid key unlocks Pro",
+      "ok": true,
+      "ms": 7444
+    },
+    {
+      "name": "live deactivation clears the cache and the key can be activated again",
+      "ok": true,
+      "ms": 9739
+    }
+  ]
+}

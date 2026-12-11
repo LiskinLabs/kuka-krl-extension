@@ -7,8 +7,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     tier: 'free',
     i18n: {
       en: {
-        title: 'KUKA Control Center & 6-Language UI Switcher',
-        summary: 'Unified engineering hub for diagnostics, rules, keyboard shortcuts, licensing, and instant 6-language switching.',
+        title: 'KUKA Control Center v1.10.3 & 6-Language UI Switcher',
+        summary: 'Unified Industrial Edition hub (11/11 Modules Active) for diagnostics, rules, keyboard shortcuts, licensing, and instant 6-language switching.',
         howItWorks: 'Clicking the KUKA Activity Bar icon opens KUKA Commands; Control Center opens in the active editor group with 4 tabs (Overview & Tools, Diagnostics & Rules, Shortcuts Reference, Account & Support). krl.switchLanguage updates krl.locale live across EN/RU/DE/ES/IT/TR.',
         useCases: [
           'International commissioning teams sharing one laptop and switching between DE, EN, RU, TR, ES, or IT mid-shift.',
@@ -19,8 +19,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
         afterText: 'Single tabbed Control Center with live 6-language switching and 1-click access to all active FREE and PRO tools.'
       },
       ru: {
-        title: 'KUKA Control Center и переключатель языка (6 языков)',
-        summary: 'Единый центр управления для диагностики, правил, горячих клавиш, лицензии и переключения языка интерфейса.',
+        title: 'KUKA Control Center v1.10.3 и переключатель языка (6 языков)',
+        summary: 'Единый центр Industrial Edition (11/11 активных модулей) для диагностики, правил, горячих клавиш, лицензии и переключения языка интерфейса.',
         howItWorks: 'Открывает панель Control Center с 4 вкладками (Overview & Tools, Diagnostics & Rules, Shortcuts Reference, Account & Support). Команда krl.switchLanguage и выпадающий список меняют krl.locale без перезагрузки IDE (EN/RU/DE/ES/IT/TR).',
         useCases: [
           'Международные пусконаладки, где с одним ноутбуком работают инженеры из разных стран (DE/EN/RU/TR/ES/IT).',
@@ -480,8 +480,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     i18n: {
       en: {
         title: 'KRL Error Lens & Line Ignore',
-        summary: 'Displays compiler errors and warnings inline right on the offending line, with copy/search/ignore actions.',
-        howItWorks: 'Error Lens mirrors LSP diagnostics directly onto editor lines (toggleable via krl.errorLens.toggle and krl.errorLens.toggleInlineMessage). Built-in commands let engineers copy messages/codes, web-search errors, or suppress false positives with ; @krl-ignore.',
+        summary: 'Displays compiler errors, warnings, and PB15142 Tech ILF parameter-range checks inline on the offending line, with copy/search/ignore actions.',
+        howItWorks: 'Error Lens mirrors LSP diagnostics and the v1.10.3 Tech ILF Bounds Linter (krl-ilf-param-range for Gripper SET/SYN and SPOT) directly onto editor lines (toggleable via krl.errorLens.toggle and krl.errorLens.toggleInlineMessage). Built-in commands copy messages/codes, search errors, or suppress lines with ; @krl-ignore.',
         useCases: [
           'Spotting syntax errors or $OV_PRO / $ADVANCE limit mistakes immediately while typing without watching the bottom panel.',
           'Annotating intentional OEM-specific legacy constructs with ; @krl-ignore via krl.errorLens.disableLine.'
@@ -491,8 +491,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
       },
       ru: {
         title: 'Встроенные ошибки (Error Lens) и подавление на строке',
-        summary: 'Показывает текст ошибок и предупреждений прямо в строке кода с командами копирования, поиска и ; @krl-ignore.',
-        howItWorks: 'Error Lens дублирует диагностики LSP справа от проблемной строки (krl.errorLens.toggle, toggleInlineMessage). Команды копирования кода/сообщения, поиска и подавления (; @krl-ignore) ускоряют разбор отчётов.',
+        summary: 'Показывает ошибки компилятора и проверки границ ILF PB15142 прямо в строке кода с командами копирования, поиска и ; @krl-ignore.',
+        howItWorks: 'Error Lens дублирует диагностики LSP и линтер границ техпакетов krl-ilf-param-range (PB15142: Gripper SET/SYN, SPOT) справа от проблемной строки (krl.errorLens.toggle, toggleInlineMessage). Команды копирования кода/сообщения, поиска и ; @krl-ignore ускоряют разбор.',
         useCases: [
           'Мгновенное выявление опечаток и выхода за допустимые лимиты ($OV_PRO, $ADVANCE) при наборе кода.',
           'Точечное отключение предупреждения на нестандартной строке OEM через ; @krl-ignore (krl.errorLens.disableLine).'
@@ -1293,8 +1293,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     i18n: {
       en: {
         title: 'Direct Engineering Support, Diagnostics Archive & Updates',
-        summary: 'Chat directly with Liskin Labs engineers inside VS Code, attach selected KRL code or sanitized project ZIP backups, set organization tags, and check updates.',
-        howItWorks: 'Combines 7 commands: krl.openTelegramChat (in-IDE chat), krl.sendSelectionToChat, krl.sendToDeveloper, krl.exportBackupZip (packs KRL files safely), krl.setOrganization, krl.checkSupportStatus (Cloudflare relay health), and krl.checkForUpdates.',
+        summary: 'Chat directly with Liskin Labs engineers inside VS Code with live Cloudflare Relay status (Online/Offline), Sending/Delivered/Failed delivery states, 1-click Retry, clean ZIP export, and update checks.',
+        howItWorks: 'Combines 7 commands: krl.openTelegramChat (in-IDE chat with 15s/30s retry & Cloudflare Relay Online/Offline indicator), krl.sendSelectionToChat, krl.sendToDeveloper, krl.exportBackupZip, krl.setOrganization, krl.checkSupportStatus, and krl.checkForUpdates.',
         useCases: [
           'Sending a tricky KRL interrupt snippet straight from the editor to developer support while troubleshooting a cell.',
           'Packaging a clean KRL project ZIP archive (krl.exportBackupZip) to share internally or attach to a support ticket.'
@@ -1304,8 +1304,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
       },
       ru: {
         title: 'Прямая техподдержка (Telegram Gateway), экспорт ZIP и обновления',
-        summary: 'Встроенный чат с поддержкой прямо в VS Code, отправка выделенного фрагмента, привязка организации, чистый экспорт ZIP и проверка обновлений.',
-        howItWorks: '7 команд поддержки и сервиса: krl.openTelegramChat, krl.sendSelectionToChat, krl.sendToDeveloper, krl.exportBackupZip, krl.setOrganization, krl.checkSupportStatus и krl.checkForUpdates.',
+        summary: 'Встроенный чат с поддержкой прямо в VS Code (индикатор Cloudflare Relay: Online/Offline, статусы Delivered/Failed и кнопка Retry), отправка кода, чистый ZIP и проверка обновлений.',
+        howItWorks: '7 команд поддержки и сервиса: krl.openTelegramChat (чат с индикатором Cloudflare Relay Online/Offline и кнопкой Retry при сбое), krl.sendSelectionToChat, krl.sendToDeveloper, krl.exportBackupZip, krl.setOrganization, krl.checkSupportStatus и krl.checkForUpdates.',
         useCases: [
           'Отправка проблемного куска KRL-логики напрямую в чат техподдержки с сохранением подсветки и контекста.',
           'Быстрая упаковка всех KRL-модулей проекта в чистый ZIP-архив без мусора и .git.'
@@ -1587,8 +1587,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     i18n: {
       en: {
         title: 'KRL Syntax Highlighting, KSS IntelliSense & Semantic Error Fix',
-        summary: 'Full KUKA KRL TextMate grammar, real-time KSS system variable IntelliSense, block folding, code formatter, and instant Quick-Fix diagnostics.',
-        howItWorks: 'The KRL Language Server analyzes control flow (IF/ENDIF, FOR/ENDFOR, ;FOLD/;ENDFOLD), offers context-aware $VEL/$TOOL/$BASE completion via Ctrl+Space, flags intentional syntax/compiler bugs inline, and formats/fixes code in one click.',
+        summary: 'Full KUKA KRL TextMate grammar, real-time KSS system variable IntelliSense, PB15142 Tech ILF Bounds Linter (krl-ilf-param-range), block folding, code formatter, and instant Quick-Fix diagnostics.',
+        howItWorks: 'The KRL Language Server analyzes control flow (IF/ENDIF, FOR/ENDFOR, ;FOLD/;ENDFOLD), checks Gripper SET/SYN and SPOT inline-form bounds against KUKA PB15142 (krl-ilf-param-range), offers context-aware $VEL/$TOOL/$BASE completion via Ctrl+Space, and formats/fixes code in one click.',
         useCases: [
           'Spotting missing ENDIF, ENDFOR, or unbalanced ;FOLD blocks before copying modules to KRC4 / KRC5.',
           'Accelerating offline KRL coding with verified KSS $VEL, $ACC, $APO, and system subprogram completions.',
@@ -1599,8 +1599,8 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
       },
       ru: {
         title: 'Подсветка синтаксиса KRL, IntelliSense и автоисправление ошибок',
-        summary: 'Подсветка KUKA KRL (KSS 8.x/9.3), автодополнение системных переменных, сворачивание блоков (;FOLD/IF), форматтер и живые семантические ошибки.',
-        howItWorks: 'Языковой сервер KRL проверяет баланс блоков (IF/ENDIF, ;FOLD/;ENDFOLD), подсказывает переменные $VEL/$TOOL/$BASE по Ctrl+Space, подсвечивает ошибки прямо в строке и исправляет их через Quick-Fix и Format Document.',
+        summary: 'Подсветка KUKA KRL (KSS 8.x/9.3), автодополнение системных переменных, линтер границ ILF PB15142 (krl-ilf-param-range), сворачивание блоков, форматтер и Quick-Fix.',
+        howItWorks: 'Языковой сервер KRL проверяет баланс блоков (IF/ENDIF, ;FOLD/;ENDFOLD), контролирует параметры Gripper SET/SYN и SPOT по правилам PB15142 (krl-ilf-param-range), подсказывает $VEL/$TOOL/$BASE по Ctrl+Space и исправляет ошибки через Quick-Fix и Format Document.',
         useCases: [
           'Мгновенное выявление пропущенных ENDIF/ENDFOR и незакрытых ;FOLD ещё до загрузки на KRC4/KRC5.',
           'Быстрый ввод системных структур ($VEL.CP, $APO, $TOOL) с документацией KSS.',

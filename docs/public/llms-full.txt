@@ -1,0 +1,1200 @@
+# KRL Engineering Toolkit v1.10.3 — Full AI Reference
+
+Canonical Product: KRL Engineering Toolkit for KUKA (`LiskinLabs.kuka-krl-extension`) by Liskin Labs (https://liskinlabs.com).
+Install CLI: `code --install-extension LiskinLabs.kuka-krl-extension` | Marketplace: https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension
+Total commands: 140 (131 active, 1 hidden, 5 removed, 3 portal-only).
+Free commands: 60 | Pro commands: 71 | Scenarios: 55 | Media assets: 192.
+Supported Controllers & OS: KR C2, KR C4, KR C5, KSS 5.4-8.7, VSS (VKRC), iiQKA.OS2 9.0-9.3, local VRC & OfficeLite.
+
+## Key Differentiators vs Plain KRL Syntax Highlighters & Windows-Only Tools
+- Runs cross-platform inside Visual Studio Code (Windows, macOS, Linux) with 100% offline static analysis and Ed25519 Air-Gap `.lic` activation.
+- Benchmarked on 108 real robot backups (4.13M lines of KRL): AST safety checks, Vorlaufstopp detection, PB15142 ILF bounds linter (`krl-ilf-param-range`), and 7-threat Safe Auto-Repair.
+- Zero-unpack SmartPAD `.zip`/`.ibz` Explorer with `PASS`/`WARN` Completeness Score, 6D point delta diff, SS9705 System File Guard migration, analytical FK/IK Point Table, SVD calibration, `.wvs` (21 KOP), `.vcmx` (`VCMX001-004`), TIA Portal/TwinCAT 3 export, and Live VRC Sync/Diff-Deploy/Compile Gate.
+
+## Quick Actions & Workspace (https://liskinlabs.com/guide/commands/quick-actions-workspace)
+
+### krl.activateFileIcons
+- Title (EN): Activate KRL File Icons (.src, .dat, .sub, .kfd)
+- Title (RU): Включить иконки файлов KRL (.src, .dat, .sub, .kfd)
+- Tier: FREE | Visibility: active | Scenario: free/file-icons-and-scaffold
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-activatefileicons
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/file-icons-and-scaffold/scaffold_krc_project.gif, /media/v1103/free/file-icons-and-scaffold/file_icons_and_scaffold.mp4, /media/v1103/free/file-icons-and-scaffold/file_icons_explorer.png, /media/v1103/free/file-icons-and-scaffold/scaffold_krc_result.png
+
+### krl.refreshIOView
+- Title (EN): Refresh I/O View
+- Title (RU): Обновить панель I/O
+- Tier: FREE | Visibility: active | Scenario: free/io-panel-and-rename
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-refreshioview
+- Invoke via: Command Palette (Ctrl+Shift+P); Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/io-panel-and-rename/io_panel_and_rename.gif, /media/v1103/free/io-panel-and-rename/io_panel_and_rename.mp4, /media/v1103/free/io-panel-and-rename/io_tree_view.png
+
+### krl.renameSignal
+- Title (EN): Rename Signal (Set Alias)
+- Title (RU): Переименовать сигнал (алиас)
+- Tier: FREE | Visibility: active | Scenario: free/io-panel-and-rename
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-renamesignal
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/io-panel-and-rename/io_panel_and_rename.gif, /media/v1103/free/io-panel-and-rename/io_panel_and_rename.mp4, /media/v1103/free/io-panel-and-rename/io_tree_view.png
+
+### krl.openSnippetGenerator
+- Title (EN): KRL Snippet & Motion Generator
+- Title (RU): Генератор сниппетов и траекторий KRL
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-opensnippetgenerator
+- Invoke via: KRL Context Submenu; Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.convertHandwrittenToSnippets
+- Title (EN): Handwritten KRL Code -> Snippets (;FOLD Inline Forms)
+- Title (RU): Рукописный код -> Сниппеты (;FOLD Inline Forms)
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-converthandwrittentosnippets
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.selectSnippetVersionFilter
+- Title (EN): Filter Snippets by KSS Version
+- Title (RU): Фильтр сниппетов по версии KSS
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-selectsnippetversionfilter
+- Invoke via: Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.refreshSnippetsView
+- Title (EN): Refresh User .KFD / XML Forms
+- Title (RU): Обновить формы .KFD / XML
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-refreshsnippetsview
+- Invoke via: Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.editCatalogSnippet
+- Title (EN): Open in Visual ILF Builder
+- Title (RU): Открыть в визуальном редакторе ILF
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-editcatalogsnippet
+- Invoke via: Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.insertCatalogSnippet
+- Title (EN): Insert ILF Snippet
+- Title (RU): Вставить сниппет ILF
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-insertcatalogsnippet
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.insertUserKfdForm
+- Title (EN): Insert Custom KFD / UserTech Form
+- Title (RU): Вставить форму KFD / UserTech
+- Tier: FREE | Visibility: active | Scenario: free/snippets-and-kfd
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-insertuserkfdform
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/snippets-and-kfd/handwritten_to_ilf.gif, /media/v1103/free/snippets-and-kfd/snippets_and_kfd_walkthrough.mp4, /media/v1103/free/snippets-and-kfd/snippets_sidebar.png
+
+### krl.toggleAutoSelectSymbol
+- Title (EN): Toggle Smart Symbol Auto-Selection (Click/Right-Click)
+- Title (RU): Переключить умное автовыделение символов (клик/ПКМ)
+- Tier: FREE | Visibility: active | Scenario: free/smart-symbol-selection
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-toggleautoselectsymbol
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/smart-symbol-selection/smart_symbol_selection.gif, /media/v1103/free/smart-symbol-selection/smart_symbol_selection.mp4, /media/v1103/free/smart-symbol-selection/smart_symbol_selection.png
+
+### krl.openControlCenter
+- Title (EN): Open KUKA Control Center
+- Title (RU): Открыть KUKA Control Center
+- Tier: FREE | Visibility: active | Scenario: free/control-center
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-opencontrolcenter
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Editor Title Toolbar; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/control-center/control_center_teaser.gif, /media/v1103/free/control-center/control_center_walkthrough.mp4, /media/v1103/free/control-center/control_center_overview.png
+
+### krl.scaffoldKrcFiles
+- Title (EN): Initialize KRC Workspace Structure
+- Title (RU): Инициализировать структуру проекта KRC
+- Tier: FREE | Visibility: active | Scenario: free/file-icons-and-scaffold
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-scaffoldkrcfiles
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/file-icons-and-scaffold/scaffold_krc_project.gif, /media/v1103/free/file-icons-and-scaffold/file_icons_and_scaffold.mp4, /media/v1103/free/file-icons-and-scaffold/file_icons_explorer.png, /media/v1103/free/file-icons-and-scaffold/scaffold_krc_result.png
+
+### krl.switchLanguage
+- Title (EN): Switch Interface Language
+- Title (RU): Сменить язык интерфейса
+- Tier: FREE | Visibility: active | Scenario: free/control-center
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-switchlanguage
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/control-center/control_center_teaser.gif, /media/v1103/free/control-center/control_center_walkthrough.mp4, /media/v1103/free/control-center/control_center_overview.png
+
+### krl.fleetExplorer.refresh
+- Title (EN): Refresh KUKA Fleet Robot Explorer
+- Title (RU): Обновить KUKA Fleet Robot Explorer
+- Tier: FREE | Visibility: active | Scenario: free/fleet-and-robot-catalog
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-fleetexplorer-refresh
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.gif, /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.mp4, /media/v1103/free/fleet-and-robot-catalog/fleet_explorer.png, /media/v1103/free/fleet-and-robot-catalog/fleet_robot_icons.png
+
+### krl.promptVkrcPro
+- Title (EN): Volkswagen KUKA Robot Controller (VKRC) Actions...
+- Title (RU): Действия контроллера робота Volkswagen KUKA (VKRC)...
+- Tier: FREE | Visibility: removed | Scenario: free/fleet-and-robot-catalog
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-promptvkrcpro
+- Invoke via: Hidden / Legacy Alias
+- Media: /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.gif, /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.mp4, /media/v1103/free/fleet-and-robot-catalog/fleet_explorer.png, /media/v1103/free/fleet-and-robot-catalog/fleet_robot_icons.png
+
+### krl.viewRobotImage
+- Title (EN): View KUKA Robot Model Image (Controller)
+- Title (RU): Просмотр изображения модели робота KUKA (Controller)
+- Tier: FREE | Visibility: removed | Scenario: free/fleet-and-robot-catalog
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-viewrobotimage
+- Invoke via: Hidden / Legacy Alias
+- Media: /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.gif, /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.mp4, /media/v1103/free/fleet-and-robot-catalog/fleet_explorer.png, /media/v1103/free/fleet-and-robot-catalog/fleet_robot_icons.png
+
+### krl.configureRobotImageCatalogPath
+- Title (EN): Configure KUKA Controller Path...
+- Title (RU): Настроить путь к KUKA Controller...
+- Tier: FREE | Visibility: removed | Scenario: free/fleet-and-robot-catalog
+- URL: https://liskinlabs.com/guide/commands/quick-actions-workspace#krl-configurerobotimagecatalogpath
+- Invoke via: Hidden / Legacy Alias
+- Media: /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.gif, /media/v1103/free/fleet-and-robot-catalog/fleet_and_catalog.mp4, /media/v1103/free/fleet-and-robot-catalog/fleet_explorer.png, /media/v1103/free/fleet-and-robot-catalog/fleet_robot_icons.png
+
+## Syntax, Safety & Diagnostics (https://liskinlabs.com/guide/commands/syntax-safety-diagnostics)
+
+### krl.validateWorkspace
+- Title (EN): Check All Files
+- Title (RU): Проверить все файлы
+- Tier: FREE | Visibility: active | Scenario: free/workspace-validation
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-validateworkspace
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Editor Title Toolbar; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/workspace-validation/workspace_validation.gif, /media/v1103/free/workspace-validation/workspace_validation.mp4, /media/v1103/free/workspace-validation/workspace_problems_panel.png
+
+### krl.cleanupUnusedVariables
+- Title (EN): Clean Up Unused Variables [PRO]
+- Title (RU): Удалить неиспользуемые переменные [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/safe-autorepair-and-cleanup
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-cleanupunusedvariables
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif, /media/v1103/pro/safe-autorepair-and-cleanup/safe_autorepair_and_cleanup.mp4, /media/v1103/pro/safe-autorepair-and-cleanup/autorepair_preview.png
+
+### krl.fixAllSafeIssuesInFile
+- Title (EN): Fix All Safe KRL Issues in File (with Diff Review) [PRO]
+- Title (RU): Исправить все безопасные ошибки KRL в файле (с Diff Review) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/safe-autorepair-and-cleanup
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-fixallsafeissuesinfile
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/safe-autorepair-and-cleanup/cleanup_unused_vars.gif, /media/v1103/pro/safe-autorepair-and-cleanup/safe_autorepair_and_cleanup.mp4, /media/v1103/pro/safe-autorepair-and-cleanup/autorepair_preview.png
+
+### krl.runDynamicAnalysis
+- Title (EN): Run Dynamic Trajectory & Singularity Analysis [PRO]
+- Title (RU): Динамический анализ траектории и сингулярностей [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/dynamic-analysis
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-rundynamicanalysis
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/dynamic-analysis/dynamic_analysis.gif, /media/v1103/pro/dynamic-analysis/dynamic_analysis.mp4, /media/v1103/pro/dynamic-analysis/dynamic_analysis_chart.png
+
+### krl.insertCollisionGuard
+- Title (EN): Insert CollisionGuard / Torque Envelope [PRO]
+- Title (RU): Вставить защиту от коллизий (CollisionGuard) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/collision-guard
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-insertcollisionguard
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/collision-guard/collision_guard_insert.gif, /media/v1103/pro/collision-guard/collision_guard.mp4, /media/v1103/pro/collision-guard/collision_guard_code.png
+
+### krl.errorLens.toggle
+- Title (EN): Error Lens: Toggle (Enable/Disable)
+- Title (RU): Error Lens: Включить/выключить подсветку
+- Tier: FREE | Visibility: active | Scenario: free/error-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-errorlens-toggle
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/error-lens/error_lens_inline.gif, /media/v1103/free/error-lens/error_lens_walkthrough.mp4, /media/v1103/free/error-lens/error_lens_actions.png, /media/v1103/free/error-lens/ilf_param_range_linter.png
+
+### krl.errorLens.toggleInlineMessage
+- Title (EN): Error Lens: Toggle Inline Message Text
+- Title (RU): Error Lens: Включить/выключить текст в строке
+- Tier: FREE | Visibility: active | Scenario: free/error-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-errorlens-toggleinlinemessage
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/error-lens/error_lens_inline.gif, /media/v1103/free/error-lens/error_lens_walkthrough.mp4, /media/v1103/free/error-lens/error_lens_actions.png, /media/v1103/free/error-lens/ilf_param_range_linter.png
+
+### krl.errorLens.copyProblemMessage
+- Title (EN): Error Lens: Copy Problem Message
+- Title (RU): Error Lens: Скопировать текст ошибки
+- Tier: FREE | Visibility: active | Scenario: free/error-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-errorlens-copyproblemmessage
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/error-lens/error_lens_inline.gif, /media/v1103/free/error-lens/error_lens_walkthrough.mp4, /media/v1103/free/error-lens/error_lens_actions.png, /media/v1103/free/error-lens/ilf_param_range_linter.png
+
+### krl.errorLens.copyProblemCode
+- Title (EN): Error Lens: Copy Problem Code
+- Title (RU): Error Lens: Скопировать код ошибки
+- Tier: FREE | Visibility: active | Scenario: free/error-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-errorlens-copyproblemcode
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/error-lens/error_lens_inline.gif, /media/v1103/free/error-lens/error_lens_walkthrough.mp4, /media/v1103/free/error-lens/error_lens_actions.png, /media/v1103/free/error-lens/ilf_param_range_linter.png
+
+### krl.errorLens.searchForProblem
+- Title (EN): Error Lens: Search Problem on Web
+- Title (RU): Error Lens: Найти решение ошибки в интернете
+- Tier: FREE | Visibility: active | Scenario: free/error-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-errorlens-searchforproblem
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/error-lens/error_lens_inline.gif, /media/v1103/free/error-lens/error_lens_walkthrough.mp4, /media/v1103/free/error-lens/error_lens_actions.png, /media/v1103/free/error-lens/ilf_param_range_linter.png
+
+### krl.errorLens.disableLine
+- Title (EN): Error Lens: Suppress Diagnostic on Current Line
+- Title (RU): Error Lens: Подавить предупреждение на текущей строке
+- Tier: FREE | Visibility: active | Scenario: free/error-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-errorlens-disableline
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/error-lens/error_lens_inline.gif, /media/v1103/free/error-lens/error_lens_walkthrough.mp4, /media/v1103/free/error-lens/error_lens_actions.png, /media/v1103/free/error-lens/ilf_param_range_linter.png
+
+### krl.safetyLens.toggle
+- Title (EN): Toggle KRL Inline Safety Lens
+- Title (RU): Переключить KRL Inline Safety Lens
+- Tier: PRO | Visibility: active | Scenario: pro/safety-lens
+- URL: https://liskinlabs.com/guide/commands/syntax-safety-diagnostics#krl-safetylens-toggle
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/safety-lens/safety_lens_inline.gif, /media/v1103/pro/safety-lens/safety_lens.mp4, /media/v1103/pro/safety-lens/safety_lens.png
+
+## Fold, Sort & Git KRL (https://liskinlabs.com/guide/commands/fold-sort-git)
+
+### krl.foldAll
+- Title (EN): Fold All
+- Title (RU): Свернуть всё
+- Tier: FREE | Visibility: active | Scenario: free/fold-tools
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-foldall
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/fold-tools/fold_tools_demo.gif, /media/v1103/free/fold-tools/fold_tools_walkthrough.mp4, /media/v1103/free/fold-tools/fold_all_collapsed.png
+
+### krl.unfoldAll
+- Title (EN): Unfold All
+- Title (RU): Развернуть всё
+- Tier: FREE | Visibility: active | Scenario: free/fold-tools
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-unfoldall
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/fold-tools/fold_tools_demo.gif, /media/v1103/free/fold-tools/fold_tools_walkthrough.mp4, /media/v1103/free/fold-tools/fold_all_collapsed.png
+
+### krl.cleanGitMetadata
+- Title (EN): Clean Controller Git Metadata
+- Title (RU): Очистка Git-метаданных Controller
+- Tier: FREE | Visibility: active | Scenario: free/git-metadata-cleaner
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-cleangitmetadata
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/git-metadata-cleaner/git_metadata_cleaner.gif, /media/v1103/free/git-metadata-cleaner/git_metadata_cleaner.mp4, /media/v1103/free/git-metadata-cleaner/git_metadata_diff.png
+
+### krl.sortDeclarations
+- Title (EN): Sort Declarations
+- Title (RU): Сортировать объявления
+- Tier: FREE | Visibility: active | Scenario: free/sort-declarations
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-sortdeclarations
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/sort-declarations/sort_declarations.gif, /media/v1103/free/sort-declarations/sort_declarations_walkthrough.mp4, /media/v1103/free/sort-declarations/sort_after.png, /media/v1103/free/sort-declarations/sort_before.png
+
+### krl.insertFold
+- Title (EN): Insert FOLD Region
+- Title (RU): Вставить FOLD-регион
+- Tier: FREE | Visibility: active | Scenario: free/fold-tools
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-insertfold
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/fold-tools/fold_tools_demo.gif, /media/v1103/free/fold-tools/fold_tools_walkthrough.mp4, /media/v1103/free/fold-tools/fold_all_collapsed.png
+
+### krl.viewFileHistory
+- Title (EN): View KRL File History & Compare Revisions [PRO]
+- Title (RU): История изменений файла и сравнение ревизий (Git) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/git-graph-and-blame
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-viewfilehistory
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/git-graph-and-blame/git_graph_krl.gif, /media/v1103/pro/git-graph-and-blame/git_graph_krl.mp4, /media/v1103/pro/git-graph-and-blame/git_graph_panel.png
+
+### krl.viewGitGraph
+- Title (EN): Open KRL Revision Graph & Point Timeline [PRO]
+- Title (RU): Открыть граф ревизий KRL и таймлайн точек [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/git-graph-and-blame
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-viewgitgraph
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/git-graph-and-blame/git_graph_krl.gif, /media/v1103/pro/git-graph-and-blame/git_graph_krl.mp4, /media/v1103/pro/git-graph-and-blame/git_graph_panel.png
+
+### krl.showLineBlameDetails
+- Title (EN): Show KRL Line Git Blame Details [PRO]
+- Title (RU): Детали автора строки KRL (Git Blame) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/git-graph-and-blame
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-showlineblamedetails
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/git-graph-and-blame/git_graph_krl.gif, /media/v1103/pro/git-graph-and-blame/git_graph_krl.mp4, /media/v1103/pro/git-graph-and-blame/git_graph_panel.png
+
+### krl.unwrapFold
+- Title (EN): Unwrap / Strip FOLD Envelopes
+- Title (RU): Развернуть / Очистить FOLD-оболочки
+- Tier: FREE | Visibility: active | Scenario: free/fold-tools
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-unwrapfold
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/fold-tools/fold_tools_demo.gif, /media/v1103/free/fold-tools/fold_tools_walkthrough.mp4, /media/v1103/free/fold-tools/fold_all_collapsed.png
+
+### krl.diffWithPrevious
+- Title (EN): Compare Line with Previous Commit Revision (Diff)
+- Title (RU): Сравнить строку с предыдущей ревизией коммита (Diff)
+- Tier: FREE | Visibility: hidden | Scenario: free/gitlens-krl
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-diffwithprevious
+- Invoke via: PRO Git Graph Panel
+- Media: /media/v1103/free/gitlens-krl/gitlens_krl_blame_diff.gif, /media/v1103/free/gitlens-krl/gitlens_revisions.mp4, /media/v1103/free/gitlens-krl/gitlens_inline_blame.png
+
+### krl.copyCommitMessage
+- Title (EN): Copy Commit Message
+- Title (RU): Скопировать сообщение коммита
+- Tier: FREE | Visibility: removed | Scenario: free/gitlens-krl
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-copycommitmessage
+- Invoke via: Hidden / Legacy Alias
+- Media: /media/v1103/free/gitlens-krl/gitlens_krl_blame_diff.gif, /media/v1103/free/gitlens-krl/gitlens_revisions.mp4, /media/v1103/free/gitlens-krl/gitlens_inline_blame.png
+
+### krl.toggleGitLensInlineBlame
+- Title (EN): Toggle GitLens Inline Blame Annotations
+- Title (RU): Включить/выключить строку автора GitLens в коде
+- Tier: FREE | Visibility: removed | Scenario: free/gitlens-krl
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-togglegitlensinlineblame
+- Invoke via: Hidden / Legacy Alias
+- Media: /media/v1103/free/gitlens-krl/gitlens_krl_blame_diff.gif, /media/v1103/free/gitlens-krl/gitlens_revisions.mp4, /media/v1103/free/gitlens-krl/gitlens_inline_blame.png
+
+### krl.viewLineHistory
+- Title (EN): View Selected Lines History (git log -L)
+- Title (RU): История изменений выделенных строк (git log -L)
+- Tier: FREE | Visibility: active | Scenario: free/gitlens-krl
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-viewlinehistory
+- Invoke via: KRL Context Submenu; Editor Context Menu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/gitlens-krl/gitlens_krl_blame_diff.gif, /media/v1103/free/gitlens-krl/gitlens_revisions.mp4, /media/v1103/free/gitlens-krl/gitlens_inline_blame.png
+
+### krl.compareTwoRevisions
+- Title (EN): Compare Any Two Commit Revisions (Diff)
+- Title (RU): Сравнить две любые ревизии файла (Diff)
+- Tier: FREE | Visibility: active | Scenario: free/gitlens-krl
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-comparetworevisions
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/gitlens-krl/gitlens_krl_blame_diff.gif, /media/v1103/free/gitlens-krl/gitlens_revisions.mp4, /media/v1103/free/gitlens-krl/gitlens_inline_blame.png
+
+### krl.review.accept
+- Title (EN): Accept Change
+- Title (RU): [OK] Принять изменение
+- Tier: FREE | Visibility: active | Scenario: free/inline-diff-review
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-review-accept
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center; Shortcut (ctrl+enter)
+- Media: /media/v1103/free/inline-diff-review/inline_diff_review.gif, /media/v1103/free/inline-diff-review/inline_diff_review.mp4, /media/v1103/free/inline-diff-review/review_panel.png
+
+### krl.review.acceptAll
+- Title (EN): Accept All Changes in All Files
+- Title (RU): [OK][OK] Принять все изменения во всех документах
+- Tier: FREE | Visibility: active | Scenario: free/inline-diff-review
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-review-acceptall
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center; Shortcut (ctrl+alt+enter)
+- Media: /media/v1103/free/inline-diff-review/inline_diff_review.gif, /media/v1103/free/inline-diff-review/inline_diff_review.mp4, /media/v1103/free/inline-diff-review/review_panel.png
+
+### krl.review.reject
+- Title (EN): Reject Change
+- Title (RU): [X] Отклонить изменение
+- Tier: FREE | Visibility: active | Scenario: free/inline-diff-review
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-review-reject
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center; Shortcut (escape)
+- Media: /media/v1103/free/inline-diff-review/inline_diff_review.gif, /media/v1103/free/inline-diff-review/inline_diff_review.mp4, /media/v1103/free/inline-diff-review/review_panel.png
+
+### krl.review.rejectAll
+- Title (EN): Reject All Changes in All Files
+- Title (RU): [X][X] Отклонить все изменения во всех документах
+- Tier: FREE | Visibility: active | Scenario: free/inline-diff-review
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-review-rejectall
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center; Shortcut (ctrl+alt+escape)
+- Media: /media/v1103/free/inline-diff-review/inline_diff_review.gif, /media/v1103/free/inline-diff-review/inline_diff_review.mp4, /media/v1103/free/inline-diff-review/review_panel.png
+
+### krl.review.showPanel
+- Title (EN): Show All Changed Files (KRL Review)
+- Title (RU): Показать все измененные файлы (KRL Review)
+- Tier: FREE | Visibility: active | Scenario: free/inline-diff-review
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-review-showpanel
+- Invoke via: Command Palette (Ctrl+Shift+P); Editor Title Toolbar; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/inline-diff-review/inline_diff_review.gif, /media/v1103/free/inline-diff-review/inline_diff_review.mp4, /media/v1103/free/inline-diff-review/review_panel.png
+
+### krl.toggleProtectFolds
+- Title (EN): Toggle Protect Folds Mode (Lock ;FOLD Interior)
+- Title (RU): Переключить режим защиты фолдов (Protect Folds)
+- Tier: FREE | Visibility: active | Scenario: free/fold-tools
+- URL: https://liskinlabs.com/guide/commands/fold-sort-git#krl-toggleprotectfolds
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/free/fold-tools/fold_tools_demo.gif, /media/v1103/free/fold-tools/fold_tools_walkthrough.mp4, /media/v1103/free/fold-tools/fold_all_collapsed.png
+
+## Points, Kinematics & CAM (https://liskinlabs.com/guide/commands/points-kinematics-cam)
+
+### krl.showCalculator
+- Title (EN): KRL Frame Calculator
+- Title (RU): Калькулятор фреймов KUKA
+- Tier: FREE | Visibility: active | Scenario: free/frame-calculator
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-showcalculator
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/frame-calculator/frame_calculator.gif, /media/v1103/free/frame-calculator/frame_calculator.mp4, /media/v1103/free/frame-calculator/frame_calculator_ui.png
+
+### krl.estimateMotionStats
+- Title (EN): Trajectory Path Length & Motion Stats [PRO]
+- Title (RU): Длина траектории и статистика движений/сварки [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/motion-stats
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-estimatemotionstats
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Editor Title Toolbar; Explorer Context Menu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/motion-stats/motion_stats.gif, /media/v1103/pro/motion-stats/motion_stats.mp4, /media/v1103/pro/motion-stats/motion_stats_summary.png
+
+### krl.productionMotionAutomation
+- Title (EN): Production Motion Automation - Spline + Triggers + APO [PRO]
+- Title (RU): Автоматизация движений - Spline + триггеры + APO [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/production-motion-automation
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-productionmotionautomation
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/production-motion-automation/motion_automation_diff.gif, /media/v1103/pro/production-motion-automation/production_motion_automation.mp4, /media/v1103/pro/production-motion-automation/production_motion_diff.png
+
+### krl.mirrorTrajectory
+- Title (EN): Mirror Trajectory & Coordinates (6D Kinematics) [PRO]
+- Title (RU): Зеркалирование траектории и координат (6D) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-trajectory-transform
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-mirrortrajectory
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-trajectory-transform/mirror_and_shift.gif, /media/v1103/pro/cam-trajectory-transform/cam_trajectory_transform.mp4
+
+### krl.batchShiftPoints
+- Title (EN): Batch Shift Points (Tool/Base/Vector) [PRO]
+- Title (RU): Пакетное смещение точек (Tool/Base/Vector) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-trajectory-transform
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-batchshiftpoints
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-trajectory-transform/mirror_and_shift.gif, /media/v1103/pro/cam-trajectory-transform/cam_trajectory_transform.mp4
+
+### krl.reverseTrajectory
+- Title (EN): Reverse Motion Trajectory (Path Inversion) [PRO]
+- Title (RU): Реверс траектории движения [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-trajectory-transform
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-reversetrajectory
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-trajectory-transform/mirror_and_shift.gif, /media/v1103/pro/cam-trajectory-transform/cam_trajectory_transform.mp4
+
+### krl.renumberPoints
+- Title (EN): Renumber Points & Synchronize .dat [PRO]
+- Title (RU): Перенумерация точек и синхронизация .dat [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-trajectory-transform
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-renumberpoints
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-trajectory-transform/mirror_and_shift.gif, /media/v1103/pro/cam-trajectory-transform/cam_trajectory_transform.mp4
+
+### krl.toolBaseOverview
+- Title (EN): Tool & Base Coordinate Overview (TOOL/BASE_DATA) [PRO]
+- Title (RU): Обзор координат Tool и Base (TOOL/BASE_DATA) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/tool-base-and-svd-calibration
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-toolbaseoverview
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/tool-base-and-svd-calibration/svd_calibration.gif, /media/v1103/pro/tool-base-and-svd-calibration/svd_calibration.mp4, /media/v1103/pro/tool-base-and-svd-calibration/svd_rms_result.png, /media/v1103/pro/tool-base-and-svd-calibration/tool_base_overview.png
+
+### krl.splitProgram
+- Title (EN): Split Large CAM Program into Subprograms [PRO]
+- Title (RU): Разделить большую CAM-программу на подпрограммы [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-program-optimization
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-splitprogram
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-program-optimization/cam_optimization.gif, /media/v1103/pro/cam-program-optimization/cam_optimization.mp4, /media/v1103/pro/cam-program-optimization/lin_to_circ_fitting.png
+
+### krl.linToCircArcFitting
+- Title (EN): LIN → CIRC 3D Arc Fitting (Chordal Tolerance) [PRO]
+- Title (RU): Аппроксимация полилиний LIN → дуги CIRC (3D) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-program-optimization
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-lintocircarcfitting
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-program-optimization/cam_optimization.gif, /media/v1103/pro/cam-program-optimization/cam_optimization.mp4, /media/v1103/pro/cam-program-optimization/lin_to_circ_fitting.png
+
+### krl.radiusCompensation
+- Title (EN): 2D Contour Tool Radius Compensation (G41/G42) [PRO]
+- Title (RU): Коррекция 2D-контура на радиус инструмента (G41/G42) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-program-optimization
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-radiuscompensation
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-program-optimization/cam_optimization.gif, /media/v1103/pro/cam-program-optimization/cam_optimization.mp4, /media/v1103/pro/cam-program-optimization/lin_to_circ_fitting.png
+
+### krl.adjustVelocities
+- Title (EN): Batch Scale & Cap Program Velocities (.src/.dat) [PRO]
+- Title (RU): Пакетное масштабирование скоростей (.src/.dat) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/cam-trajectory-transform
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-adjustvelocities
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/cam-trajectory-transform/mirror_and_shift.gif, /media/v1103/pro/cam-trajectory-transform/cam_trajectory_transform.mp4
+
+### krl.editStatusTurn
+- Title (EN): Visual Status (S) & Turn (T) Bitmask Editor [PRO]
+- Title (RU): Визуальный редактор битов Status (S) и Turn (T) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/status-turn-and-arrays
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-editstatusturn
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/status-turn-and-arrays/status_turn_and_arrays.gif, /media/v1103/pro/status-turn-and-arrays/status_turn_and_arrays.mp4, /media/v1103/pro/status-turn-and-arrays/array_assistant.png, /media/v1103/pro/status-turn-and-arrays/status_turn_editor.png
+
+### krl.arrayAssistant
+- Title (EN): KRL Array Assistant (1D/2D/3D Generator) [PRO]
+- Title (RU): Мастер создания массивов KRL (1D/2D/3D) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/status-turn-and-arrays
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-arrayassistant
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/status-turn-and-arrays/status_turn_and_arrays.gif, /media/v1103/pro/status-turn-and-arrays/status_turn_and_arrays.mp4, /media/v1103/pro/status-turn-and-arrays/array_assistant.png, /media/v1103/pro/status-turn-and-arrays/status_turn_editor.png
+
+### krl.syncPointsToDat
+- Title (EN): Auto-Sync Missing Points & Inline Forms to .dat [PRO]
+- Title (RU): Авто-синхронизация недостающих точек и Inline Forms в .dat [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/data-integrity-sync
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-syncpointstodat
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/data-integrity-sync/data_integrity_3way.gif, /media/v1103/pro/data-integrity-sync/data_integrity_sync.mp4, /media/v1103/pro/data-integrity-sync/sync_points_to_dat.png
+
+### krl.openPointTableEditor
+- Title (EN): Open KRL Point Table & FK/IK Live Editor (Tool/Base Recalculation) [PRO]
+- Title (RU): Открыть таблицу точек KRL и FK/IK редактор (Пересчет Tool/Base) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/point-table-and-fk-ik
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-openpointtableeditor
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/point-table-and-fk-ik/point_table_fk_ik.gif, /media/v1103/pro/point-table-and-fk-ik/point_table_editor.mp4, /media/v1103/pro/point-table-and-fk-ik/point_table_ui.png
+
+### krl.smartDuplicateMotionFold
+- Title (EN): Smart Duplicate Motion Fold (Auto-Create New Point in .dat) [PRO]
+- Title (RU): Умное дублирование фолда движения (Авто-создание новой точки в .dat) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/smart-duplicate-and-path-point
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-smartduplicatemotionfold
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/smart-duplicate-and-path-point/smart_duplicate_and_path.gif, /media/v1103/pro/smart-duplicate-and-path-point/point_deviations_analysis.mp4, /media/v1103/pro/smart-duplicate-and-path-point/point_deviations_analysis.png
+
+### krl.openKfdCommandDialog
+- Title (EN): Insert / Edit KFD Inline Command Form (KRL Command Catalog) [PRO]
+- Title (RU): Вставить / Редактировать KFD Inline-форму (Каталог команд KRL) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kfd-command-dialog
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-openkfdcommanddialog
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/kfd-command-dialog/kfd_command_dialog.gif, /media/v1103/pro/kfd-command-dialog/kfd_command_dialog.mp4, /media/v1103/pro/kfd-command-dialog/kfd_dialog_ui.png
+
+### krl.insertPointOnPath
+- Title (EN): Insert Point on Path at Distance (mm / %, LIN & CIRC SLERP) [PRO]
+- Title (RU): Вставить точку на траектории на расстоянии (мм / %, LIN и CIRC SLERP) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/smart-duplicate-and-path-point
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-insertpointonpath
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/smart-duplicate-and-path-point/smart_duplicate_and_path.gif, /media/v1103/pro/smart-duplicate-and-path-point/point_deviations_analysis.mp4, /media/v1103/pro/smart-duplicate-and-path-point/point_deviations_analysis.png
+
+### krl.analyzePointDeviations
+- Title (EN): Analyze Point Deviation from Neighbours (Seam Jitter & Deflection) [PRO]
+- Title (RU): Анализ отклонения точек от соседей (Излом и смещение шва) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/smart-duplicate-and-path-point
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-analyzepointdeviations
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/smart-duplicate-and-path-point/smart_duplicate_and_path.gif, /media/v1103/pro/smart-duplicate-and-path-point/point_deviations_analysis.mp4, /media/v1103/pro/smart-duplicate-and-path-point/point_deviations_analysis.png
+
+### krl.calibrateBaseNPointSvd
+- Title (EN): Calibrate Base from N Reference Points (Laser Tracker SVD Solver) [PRO]
+- Title (RU): Калибровка базы по N реперным точкам (Лазерный трекер / SVD) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/tool-base-and-svd-calibration
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-calibratebasenpointsvd
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/tool-base-and-svd-calibration/svd_calibration.gif, /media/v1103/pro/tool-base-and-svd-calibration/svd_calibration.mp4, /media/v1103/pro/tool-base-and-svd-calibration/svd_rms_result.png, /media/v1103/pro/tool-base-and-svd-calibration/tool_base_overview.png
+
+### krl.resolveDataIntegrity3Way
+- Title (EN): Synchronize 3-Way Motion Data Integrity (Fold <-> .DAT) [PRO]
+- Title (RU): Трехсторонняя синхронизация целостности точек (Fold <-> .DAT) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/data-integrity-sync
+- URL: https://liskinlabs.com/guide/commands/points-kinematics-cam#krl-resolvedataintegrity3way
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Enforces &ACCESS R / System write guard and previews changes through Diff Review before modifying workspace files.
+- Media: /media/v1103/pro/data-integrity-sync/data_integrity_3way.gif, /media/v1103/pro/data-integrity-sync/data_integrity_sync.mp4, /media/v1103/pro/data-integrity-sync/sync_points_to_dat.png
+
+## Backups, Migration & Reports (https://liskinlabs.com/guide/commands/backups-migration-reports)
+
+### krl.generateReport
+- Title (EN): Generate Project / Acceptance Report [PRO]
+- Title (RU): Сформировать отчёт / Акт приёмки [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/reports-and-acceptance
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-generatereport
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Sidebar Tree View; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/reports-and-acceptance/reports_generation.gif, /media/v1103/pro/reports-and-acceptance/reports_generation.mp4, /media/v1103/pro/reports-and-acceptance/acceptance_report.png, /media/v1103/pro/reports-and-acceptance/setup_sheet.png
+
+### krl.showIoMatrix
+- Title (EN): Visual I/O Signal Matrix & Overlap Detector [PRO]
+- Title (RU): Матрица сигналов I/O и детектор коллизий [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/io-matrix
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-showiomatrix
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Editor Title Toolbar; Explorer Context Menu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/io-matrix/io_matrix.gif, /media/v1103/pro/io-matrix/io_matrix_walkthrough.mp4, /media/v1103/pro/io-matrix/io_matrix_panel.png
+
+### krl.openEventLog
+- Title (EN): Decode & View KUKA Event Log (.evt) [PRO]
+- Title (RU): Декодер и просмотр логов KUKA (.evt) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/event-log-inspector
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-openeventlog
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Explorer Context Menu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/event-log-inspector/event_log_timeline.gif, /media/v1103/pro/event-log-inspector/event_log_inspector.mp4, /media/v1103/pro/event-log-inspector/event_log_table.png
+
+### krl.openAllEventLogs
+- Title (EN): Open All KUKA Event Logs (Unified Timeline) [PRO]
+- Title (RU): Все логи событий KUKA (Единый таймлайн) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/event-log-inspector
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-openalleventlogs
+- Invoke via: KRL Context Submenu; Explorer Context Menu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/event-log-inspector/event_log_timeline.gif, /media/v1103/pro/event-log-inspector/event_log_inspector.mp4, /media/v1103/pro/event-log-inspector/event_log_table.png
+
+### krl.openBackupZipExplorer
+- Title (EN): Open & Inspect KRC Backup Archive (.zip) [PRO]
+- Title (RU): Открыть и исследовать архив бэкапа KRC (.zip) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/backup-zip-explorer
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-openbackupzipexplorer
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/backup-zip-explorer/mount_zip_project.gif, /media/v1103/pro/backup-zip-explorer/backup_zip_explorer.mp4, /media/v1103/pro/backup-zip-explorer/backup_completeness_pass_vs_warn.png, /media/v1103/pro/backup-zip-explorer/backup_zip_ui.png
+
+### krl.mountBackupZipAsProject
+- Title (EN): Open KRC Backup .ZIP as Live Project (Auto-Sync to Archive) [PRO]
+- Title (RU): Открыть бэкап .ZIP как проект (с авто-сохранением в архив) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/backup-zip-explorer
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-mountbackupzipasproject
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Explorer Context Menu; KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/backup-zip-explorer/mount_zip_project.gif, /media/v1103/pro/backup-zip-explorer/backup_zip_explorer.mp4, /media/v1103/pro/backup-zip-explorer/backup_completeness_pass_vs_warn.png, /media/v1103/pro/backup-zip-explorer/backup_zip_ui.png
+
+### krl.syncAllToBackupZip
+- Title (EN): Sync All Workspace Changes to Original Backup .ZIP [PRO]
+- Title (RU): Синхронизировать все изменения проекта с .ZIP архивом [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/backup-zip-explorer
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-syncalltobackupzip
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/backup-zip-explorer/mount_zip_project.gif, /media/v1103/pro/backup-zip-explorer/backup_zip_explorer.mp4, /media/v1103/pro/backup-zip-explorer/backup_completeness_pass_vs_warn.png, /media/v1103/pro/backup-zip-explorer/backup_zip_ui.png
+
+### krl.generateAcceptanceReport
+- Title (EN): Generate Robot Acceptance Protocol (Abnahmeprotokoll) [PRO]
+- Title (RU): Сформировать протокол приёмки робота (Abnahmeprotokoll) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/reports-and-acceptance
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-generateacceptancereport
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/reports-and-acceptance/reports_generation.gif, /media/v1103/pro/reports-and-acceptance/reports_generation.mp4, /media/v1103/pro/reports-and-acceptance/acceptance_report.png, /media/v1103/pro/reports-and-acceptance/setup_sheet.png
+
+### krl.showFlowchart
+- Title (EN): Show Control Flow Graph (Flowchart) [PRO]
+- Title (RU): Интерактивная блок-схема KRL (Flowchart) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/flowchart-viewer
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-showflowchart
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; Editor Title Toolbar; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/flowchart-viewer/flowchart_viewer.gif, /media/v1103/pro/flowchart-viewer/flowchart_viewer.mp4, /media/v1103/pro/flowchart-viewer/flowchart_cell_src.png
+
+### krl.compareKrcBackup
+- Title (EN): Compare File & Point Deltas with KRC Backup Archive (.zip) [PRO]
+- Title (RU): Сравнить файлы и координаты с бэкапом KRC (.zip) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/krc-backup-diff
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-comparekrcbackup
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/krc-backup-diff/krc_backup_diff.gif, /media/v1103/pro/krc-backup-diff/krc_backup_diff.mp4, /media/v1103/pro/krc-backup-diff/krc_backup_delta_table.png
+
+### krl.convertToIiqkaFold
+- Title (EN): Migrate Backup to Target KSS [PRO]
+- Title (RU): Мигрировать бекап на целевую KSS [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kss-migration-and-splines
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-converttoiiqkafold
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Protected by System File Guard (SS9705): blocks blind overwrite of $machine.dat, STEU/Mada/*, $config.dat, and sps.sub.
+- Media: /media/v1103/pro/kss-migration-and-splines/legacy_to_spline.gif, /media/v1103/pro/kss-migration-and-splines/kss_migration.mp4, /media/v1103/pro/kss-migration-and-splines/kss_migration_diff.png, /media/v1103/pro/kss-migration-and-splines/kss_system_file_guard.png
+
+### krl.convertLegacyToSpline
+- Title (EN): Convert Legacy Motions to Modern Splines (KSS 8.6+ / 8.7) [PRO]
+- Title (RU): Конвертировать в сплайны (KSS 8.6+ / 8.7) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kss-migration-and-splines
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-convertlegacytospline
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Protected by System File Guard (SS9705): blocks blind overwrite of $machine.dat, STEU/Mada/*, $config.dat, and sps.sub.
+- Media: /media/v1103/pro/kss-migration-and-splines/legacy_to_spline.gif, /media/v1103/pro/kss-migration-and-splines/kss_migration.mp4, /media/v1103/pro/kss-migration-and-splines/kss_migration_diff.png, /media/v1103/pro/kss-migration-and-splines/kss_system_file_guard.png
+
+### krl.insertSplineBlock
+- Title (EN): Wrap in Modern SPLINE Block [PRO]
+- Title (RU): Обернуть в сплайн-блок (SPLINE Block) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kss-migration-and-splines
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-insertsplineblock
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Safety: Protected by System File Guard (SS9705): blocks blind overwrite of $machine.dat, STEU/Mada/*, $config.dat, and sps.sub.
+- Media: /media/v1103/pro/kss-migration-and-splines/legacy_to_spline.gif, /media/v1103/pro/kss-migration-and-splines/kss_migration.mp4, /media/v1103/pro/kss-migration-and-splines/kss_migration_diff.png, /media/v1103/pro/kss-migration-and-splines/kss_system_file_guard.png
+
+### krl.generateSetupSheet
+- Title (EN): Generate Robot Setup Sheet (Rüstplan) [PRO]
+- Title (RU): Сформировать карту наладки (Setup Sheet / Rüstplan) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/reports-and-acceptance
+- URL: https://liskinlabs.com/guide/commands/backups-migration-reports#krl-generatesetupsheet
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/reports-and-acceptance/reports_generation.gif, /media/v1103/pro/reports-and-acceptance/reports_generation.mp4, /media/v1103/pro/reports-and-acceptance/acceptance_report.png, /media/v1103/pro/reports-and-acceptance/setup_sheet.png
+
+## Live VRC, Sync, Deploy & Compile Gate (https://liskinlabs.com/guide/commands/live-controller)
+
+### krl.launchVirtualController
+- Title (EN): Launch Virtual Controller (VM) [PRO]
+- Title (RU): Запуск виртуального контроллера (VM) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/virtual-controller-run
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-launchvirtualcontroller
+- Invoke via: KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/virtual-controller-run/virtual_controller_deploy.gif, /media/v1103/pro/virtual-controller-run/virtual_controller_deploy.mp4, /media/v1103/pro/virtual-controller-run/vc_deploy_result.png
+
+### krl.checkVirtualControllerStatus
+- Title (EN): Check Virtual Controller Status
+- Title (RU): Проверить статус виртуального контроллера
+- Tier: FREE | Visibility: active | Scenario: free/virtual-controller-setup
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-checkvirtualcontrollerstatus
+- Invoke via: KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/free/virtual-controller-setup/virtual_controller_setup.gif, /media/v1103/free/virtual-controller-setup/virtual_controller_setup.mp4, /media/v1103/free/virtual-controller-setup/virtual_controller_status.png
+
+### krl.deployToVirtualController
+- Title (EN): Deploy Active Program to Virtual Controller [PRO]
+- Title (RU): Деплой активной программы в виртуальный контроллер [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/virtual-controller-run
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-deploytovirtualcontroller
+- Invoke via: KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/virtual-controller-run/virtual_controller_deploy.gif, /media/v1103/pro/virtual-controller-run/virtual_controller_deploy.mp4, /media/v1103/pro/virtual-controller-run/vc_deploy_result.png
+
+### krl.configureVirtualController
+- Title (EN): Configure Virtual Controller Path...
+- Title (RU): Настроить путь к виртуальному контроллеру...
+- Tier: FREE | Visibility: active | Scenario: free/virtual-controller-setup
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-configurevirtualcontroller
+- Invoke via: KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/free/virtual-controller-setup/virtual_controller_setup.gif, /media/v1103/free/virtual-controller-setup/virtual_controller_setup.mp4, /media/v1103/free/virtual-controller-setup/virtual_controller_status.png
+
+### krl.live.connect
+- Title (EN): Connect to Live KRC Controller [PRO]
+- Title (RU): Подключиться к онлайн-контроллеру KRC [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-connect
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.disconnect
+- Title (EN): Disconnect Live KRC Controller [PRO]
+- Title (RU): Отключить связь с контроллером KRC [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-disconnect
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.fetchBackup
+- Title (EN): Autonomous Online Backup from KRC (.zip) [PRO]
+- Title (RU): Автономный горячий бэкап с KRC (.zip) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-fetchbackup
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.syncFromController
+- Title (EN): Sync Changes from Live Controller (Diff Review) [PRO]
+- Title (RU): Синхронизировать изменения с контроллера (Diff Review) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/live-sync-deploy-compile-gate
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-syncfromcontroller
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Requires #T1/#T2 mode with drives OFF (physical cell movements blocked during deploy). Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif, /media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.mp4, /media/v1103/pro/live-sync-deploy-compile-gate/compile_gate_pass_and_rollback.png, /media/v1103/pro/live-sync-deploy-compile-gate/deploy_virtual_controller_spoc.png, /media/v1103/pro/live-sync-deploy-compile-gate/sync_from_controller_diff.png
+
+### krl.live.deployToController
+- Title (EN): Deploy Changed Files to Live Controller (Diff + Compile Gate) [PRO]
+- Title (RU): Отправить изменения на контроллер (Diff + Compile Gate) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/live-sync-deploy-compile-gate
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-deploytocontroller
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Requires #T1/#T2 mode with drives OFF (physical cell movements blocked during deploy). Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif, /media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.mp4, /media/v1103/pro/live-sync-deploy-compile-gate/compile_gate_pass_and_rollback.png, /media/v1103/pro/live-sync-deploy-compile-gate/deploy_virtual_controller_spoc.png, /media/v1103/pro/live-sync-deploy-compile-gate/sync_from_controller_diff.png
+
+### krl.live.runCompileGate
+- Title (EN): Run KSS Compile Gate on Live Controller [PRO]
+- Title (RU): Проверить компиляцию на контроллере (KSS Compile Gate) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/live-sync-deploy-compile-gate
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-runcompilegate
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Requires #T1/#T2 mode with drives OFF (physical cell movements blocked during deploy). Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif, /media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.mp4, /media/v1103/pro/live-sync-deploy-compile-gate/compile_gate_pass_and_rollback.png, /media/v1103/pro/live-sync-deploy-compile-gate/deploy_virtual_controller_spoc.png, /media/v1103/pro/live-sync-deploy-compile-gate/sync_from_controller_diff.png
+
+### krl.live.openDashboard
+- Title (EN): Open Live KRC Controller Dashboard [PRO]
+- Title (RU): Открыть панель управления онлайн-контроллером KRC [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-opendashboard
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.openMessages
+- Title (EN): Open Live SmartPAD Messages [PRO]
+- Title (RU): Открыть окно сообщений SmartPAD [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-openmessages
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.scan
+- Title (EN): Scan & Select KUKA Robot in Network [PRO]
+- Title (RU): Поиск и выбор робота KUKA в сети [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-scan
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.restoreDhcp
+- Title (EN): Restore Ethernet Adapter to Auto (DHCP) [PRO]
+- Title (RU): Вернуть сетевой адаптер в режим Авто (DHCP) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-restoredhcp
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.changeCredentials
+- Title (EN): Change Live KRC Controller Credentials [PRO]
+- Title (RU): Сменить логин и пароль онлайн-контроллера KRC [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/kuka-live-bridge
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-changecredentials
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/pro/kuka-live-bridge/live_telemetry.gif, /media/v1103/pro/kuka-live-bridge/kuka_live_bridge.mp4, /media/v1103/pro/kuka-live-bridge/live_dashboard.png, /media/v1103/pro/kuka-live-bridge/live_smartpad_messages.png
+
+### krl.live.clearTrustedCertificates
+- Title (EN): Clear Trusted Controller Certificates
+- Title (RU): Очистить доверенные сертификаты контроллеров
+- Tier: FREE | Visibility: active | Scenario: free/live-certificate-trust
+- URL: https://liskinlabs.com/guide/commands/live-controller#krl-live-cleartrustedcertificates
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Verify target IP/port badge (VIRTUAL CONTROLLER vs PHYSICAL) and certificate SHA-256 pin before writing.
+- Media: /media/v1103/free/live-certificate-trust/live_cert_trust_before_after.gif, /media/v1103/free/live-certificate-trust/live_cert_trust.mp4, /media/v1103/free/live-certificate-trust/live_cert_trust_confirm.png, /media/v1103/free/live-certificate-trust/live_cert_trust_result.png
+
+## External Tools (.wvs, .vcmx, PLC, CAM) (https://liskinlabs.com/guide/commands/external-tools)
+
+### krl.inspectWorkcellLayout
+- Title (EN): Inspect Workcell Simulator / VCMX Simulation Workcell (.vcmx / layout.rsc) [PRO]
+- Title (RU): Инспектор 3D-ячейки Workcell Simulator / Workcell Package (.vcmx / layout.rsc) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/workcell-simulator-vcmx
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-inspectworkcelllayout
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_suite.gif, /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4, /media/v1103/pro/workcell-simulator-vcmx/workcell_layout_inspector.png, /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_audit.png
+
+### krl.validateWorkcellSimulation
+- Title (EN): Validate & Auto-Repair Workcell Simulator VCMX Simulation (VCMX001-VCMX004) [PRO]
+- Title (RU): Аудит и авторемонт симуляции Workcell Simulator VCMX (VCMX001-VCMX004) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/workcell-simulator-vcmx
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-validateworkcellsimulation
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_suite.gif, /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4, /media/v1103/pro/workcell-simulator-vcmx/workcell_layout_inspector.png, /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_audit.png
+
+### krl.exportWorkcellToKrl
+- Title (EN): Export Workcell Simulator VCMX Trajectories to KUKA KRL (.src/.dat) [PRO]
+- Title (RU): Экспорт траекторий Workcell Simulator VCMX в KUKA KRL (.src/.dat) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/workcell-simulator-vcmx
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-exportworkcelltokrl
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_suite.gif, /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_suite.mp4, /media/v1103/pro/workcell-simulator-vcmx/workcell_layout_inspector.png, /media/v1103/pro/workcell-simulator-vcmx/workcell_vcmx_audit.png
+
+### krl.importGcodeToKrl
+- Title (EN): Import CAM CNC G-Code (.nc/.gcode) or Vector SVG (.svg) to KRL [PRO]
+- Title (RU): Импорт CAM CNC G-Code (.nc/.gcode) и контуров SVG (.svg) в KRL [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/gcode-svg-import
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-importgcodetokrl
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/gcode-svg-import/svg_import_preview.gif, /media/v1103/pro/gcode-svg-import/gcode_svg_to_krl.mp4, /media/v1103/pro/gcode-svg-import/svg_import_result.png
+
+### krl.generateVisionCalibration
+- Title (EN): Generate 2D/3D Vision Hand-Eye Calibration Grid (9-Pose Pyramid) [PRO]
+- Title (RU): Мастер калибровки технического зрения Hand-Eye (9 точек) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/vision-and-plc-export
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-generatevisioncalibration
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/vision-and-plc-export/vision_and_plc.gif, /media/v1103/pro/vision-and-plc-export/vision_and_plc.mp4, /media/v1103/pro/vision-and-plc-export/plc_tags_export.png, /media/v1103/pro/vision-and-plc-export/vision_calibration_9pt.png
+
+### krl.exportPlcTags
+- Title (EN): Export PLC Fieldbus Tags (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]
+- Title (RU): Экспорт тегов ПЛК (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/vision-and-plc-export
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-exportplctags
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/vision-and-plc-export/vision_and_plc.gif, /media/v1103/pro/vision-and-plc-export/vision_and_plc.mp4, /media/v1103/pro/vision-and-plc-export/plc_tags_export.png, /media/v1103/pro/vision-and-plc-export/vision_calibration_9pt.png
+
+### krl.inspectFieldbusTopology
+- Title (EN): Inspect Controller (.wvs) Bus Topology & KOP Catalogs [PRO]
+- Title (RU): Инспектор топологии шин и KOP опций Controller (.wvs) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/fieldbus-topology-wvs
+- URL: https://liskinlabs.com/guide/commands/external-tools#krl-inspectfieldbustopology
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Safety: Read-only archive parsing by default; original .zip/.wvs/.vcmx archives are never modified in place.
+- Media: /media/v1103/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.gif, /media/v1103/pro/fieldbus-topology-wvs/fieldbus_topology_wvs.mp4, /media/v1103/pro/fieldbus-topology-wvs/fieldbus_wvs_panel.png
+
+## EKI, RSI & VKRC (https://liskinlabs.com/guide/commands/eki-rsi-vkrc)
+
+### krl.validateEkiXml
+- Title (EN): Validate EthernetKRL (EKI) XML Schema [PRO]
+- Title (RU): Валидатор XML-схем EthernetKRL (EKI) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/eki-validator-and-codegen
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-validateekixml
+- Invoke via: Command Palette (Ctrl+Shift+P); KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/eki-validator-and-codegen/eki_validator_codegen.gif, /media/v1103/pro/eki-validator-and-codegen/eki_validator_codegen.mp4, /media/v1103/pro/eki-validator-and-codegen/eki_xml_check.png
+
+### krl.generateEkiCode
+- Title (EN): Generate EthernetKRL Communication Handler [PRO]
+- Title (RU): Генератор KRL-обработчика EthernetKRL [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/eki-validator-and-codegen
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-generateekicode
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/eki-validator-and-codegen/eki_validator_codegen.gif, /media/v1103/pro/eki-validator-and-codegen/eki_validator_codegen.mp4, /media/v1103/pro/eki-validator-and-codegen/eki_xml_check.png
+
+### krl.checkVkrcStatus
+- Title (EN): Check VKRC / VASS Automotive Environment Status [PRO]
+- Title (RU): Проверить статус автомобильного окружения VKRC / VASS [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/vkrc-and-vass-suite
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-checkvkrcstatus
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/vkrc-and-vass-suite/krc_vkrc_converter.gif, /media/v1103/pro/vkrc-and-vass-suite/vkrc_vass_suite.mp4, /media/v1103/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png
+
+### krl.validateRsiXml
+- Title (EN): Validate KUKA.RobotSensorInterface (RSI) XML Configuration [PRO]
+- Title (RU): Проверить XML-конфигурацию KUKA.RobotSensorInterface (RSI) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/rsi-validator-and-codegen
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-validatersixml
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/rsi-validator-and-codegen/rsi_codegen_and_validate.gif, /media/v1103/pro/rsi-validator-and-codegen/rsi_codegen_and_validate.mp4, /media/v1103/pro/rsi-validator-and-codegen/rsi_driver_code.png
+
+### krl.generateRsiCode
+- Title (EN): Generate KUKA.RSI 4ms Real-Time KRL Driver & XML [PRO]
+- Title (RU): Сгенерировать 4 мс KRL-драйвер и XML для KUKA.RSI [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/rsi-validator-and-codegen
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-generatersicode
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/rsi-validator-and-codegen/rsi_codegen_and_validate.gif, /media/v1103/pro/rsi-validator-and-codegen/rsi_codegen_and_validate.mp4, /media/v1103/pro/rsi-validator-and-codegen/rsi_driver_code.png
+
+### krl.convertKrcVkrc
+- Title (EN): Convert Program KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]
+- Title (RU): Конвертер программ KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/vkrc-and-vass-suite
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-convertkrcvkrc
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/vkrc-and-vass-suite/krc_vkrc_converter.gif, /media/v1103/pro/vkrc-and-vass-suite/vkrc_vass_suite.mp4, /media/v1103/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png
+
+### krl.semanticInterlockDiff
+- Title (EN): Compare Backup Interlock Zones (mm Path Length) & Tech Points [PRO]
+- Title (RU): Сверка зон блокировок (длина в мм) и тех-точек с бэкапом [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/vkrc-and-vass-suite
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-semanticinterlockdiff
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/vkrc-and-vass-suite/krc_vkrc_converter.gif, /media/v1103/pro/vkrc-and-vass-suite/vkrc_vass_suite.mp4, /media/v1103/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png
+
+### krl.vkrcIndustrialSuite
+- Title (EN): Volkswagen VKRC / VASS6 Industrial Automation Suite (WPS, Sammelmerker, Longtext, Controller Data Audit) [PRO]
+- Title (RU): Промышленный комбайн Volkswagen VKRC / VASS6 (A33 WPS, Sammelmerker, Longtext, Аудит данных контроллера) [PRO]
+- Tier: PRO | Visibility: active | Scenario: pro/vkrc-and-vass-suite
+- URL: https://liskinlabs.com/guide/commands/eki-rsi-vkrc#krl-vkrcindustrialsuite
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/vkrc-and-vass-suite/krc_vkrc_converter.gif, /media/v1103/pro/vkrc-and-vass-suite/vkrc_vass_suite.mp4, /media/v1103/pro/vkrc-and-vass-suite/vkrc_industrial_panel.png
+
+## MCP AI Bridge (https://liskinlabs.com/guide/commands/mcp-bridge)
+
+### krl.mcp.copyConfig
+- Title (EN): Copy MCP Configuration (Cursor, Claude, Antigravity)
+- Title (RU): Копировать конфигурацию MCP (Cursor, Claude, Antigravity)
+- Tier: FREE | Visibility: active | Scenario: free/mcp-config-copy
+- URL: https://liskinlabs.com/guide/commands/mcp-bridge#krl-mcp-copyconfig
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/mcp-config-copy/mcp_copy_config.gif, /media/v1103/free/mcp-config-copy/mcp_copy_config.mp4, /media/v1103/free/mcp-config-copy/mcp_config_json.png
+
+### krl.mcp.status
+- Title (EN): Show MCP Bridge Status
+- Title (RU): Показать статус локального моста MCP
+- Tier: FREE | Visibility: active | Scenario: pro/mcp-bridge-status
+- URL: https://liskinlabs.com/guide/commands/mcp-bridge#krl-mcp-status
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/pro/mcp-bridge-status/mcp_bridge_status.gif, /media/v1103/pro/mcp-bridge-status/mcp_bridge_status.mp4, /media/v1103/pro/mcp-bridge-status/mcp_bridge_status.png, /media/v1103/pro/mcp-bridge-status/mcp_pro_deep_audit.png
+
+## Licensing, Air-Gap & Support (https://liskinlabs.com/guide/commands/licensing-support)
+
+### krl.activateLicense
+- Title (EN): Activate Pro License
+- Title (RU): Активировать Pro-лицензию
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-activatelicense
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.deactivateLicense
+- Title (EN): Deactivate Pro License
+- Title (RU): Деактивировать Pro-лицензию
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-deactivatelicense
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.checkLicenseStatus
+- Title (EN): Check License Status
+- Title (RU): Проверить статус лицензии
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-checklicensestatus
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.openCustomerPortal
+- Title (EN): Open Customer Portal & Invoices (Dodo Payments)
+- Title (RU): Личный кабинет и инвойсы (Dodo Payments)
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-opencustomerportal
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.manageSubscription
+- Title (EN): Manage Subscription / Support (Cancel / Refund / Invoices)
+- Title (RU): Управление подпиской и поддержка (Отмена / Возврат / Инвойсы)
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-managesubscription
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.startTrial
+- Title (EN): Start 14-Day Pro Free Trial
+- Title (RU): Активировать 14-дневный бесплатный Pro триал
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-starttrial
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.openPricingPlans
+- Title (EN): View Pricing Plans & Upgrade Options
+- Title (RU): Сравнить тарифы и купить Pro (-30% LAUNCH30)
+- Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-openpricingplans
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/licensing-and-trial/start_trial_and_status.gif, /media/v1103/free/licensing-and-trial/licensing_flow.mp4, /media/v1103/free/licensing-and-trial/pricing_plans_view.png
+
+### krl.requestCorporateInvoice
+- Title (EN): Request Corporate Quote / Invoice (Angebot)
+- Title (RU): Запросить официальный B2B счет / Angebot (PDF & EU VAT 0%)
+- Tier: FREE | Visibility: portal-only | Scenario: free/b2b-invoices
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-requestcorporateinvoice
+- Invoke via: Dodo Payments Web Portal (via Control Center)
+- Media: /media/v1103/free/b2b-invoices/b2b_invoices_flow.gif, /media/v1103/free/b2b-invoices/b2b_invoices_flow.mp4, /media/v1103/free/b2b-invoices/b2b_portal_entry.png
+
+### krl.downloadLatestInvoice
+- Title (EN): Download Latest Dodo Corporate Invoice (PDF)
+- Title (RU): Скачать последний официальный B2B инвойс Dodo (PDF)
+- Tier: FREE | Visibility: portal-only | Scenario: free/b2b-invoices
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-downloadlatestinvoice
+- Invoke via: Dodo Payments Web Portal (via Control Center)
+- Media: /media/v1103/free/b2b-invoices/b2b_invoices_flow.gif, /media/v1103/free/b2b-invoices/b2b_invoices_flow.mp4, /media/v1103/free/b2b-invoices/b2b_portal_entry.png
+
+### krl.manageInvoices
+- Title (EN): Corporate Invoices & Quotes
+- Title (RU): Управление счетами и коммерческими предложениями (B2B)
+- Tier: FREE | Visibility: portal-only | Scenario: free/b2b-invoices
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-manageinvoices
+- Invoke via: Dodo Payments Web Portal (via Control Center)
+- Media: /media/v1103/free/b2b-invoices/b2b_invoices_flow.gif, /media/v1103/free/b2b-invoices/b2b_invoices_flow.mp4, /media/v1103/free/b2b-invoices/b2b_portal_entry.png
+
+### krl.setOrganization
+- Title (EN): Set Organization for Usage Analytics
+- Title (RU): Указать организацию для аналитики
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-setorganization
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png
+
+### krl.sendSelectionToChat
+- Title (EN): Send Selection to Support Chat
+- Title (RU): Отправить выделенный фрагмент в чат поддержки
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-sendselectiontochat
+- Invoke via: Editor Context Menu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png
+
+### krl.openTelegramChat
+- Title (EN): Direct Engineering Support
+- Title (RU): Прямой чат с инженером-разработчиком
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-opentelegramchat
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png
+
+### krl.exportBackupZip
+- Title (EN): Export Project KRL Backup (.zip)
+- Title (RU): Выгрузить бэкап проекта KRL (.zip)
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-exportbackupzip
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png
+
+### krl.checkSupportStatus
+- Title (EN): Check Support Gateway Status
+- Title (RU): Проверить статус шлюза поддержки
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-checksupportstatus
+- Invoke via: KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png
+
+### krl.sendToDeveloper
+- Title (EN): Send to Developer…
+- Title (RU): Отправить разработчику…
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-sendtodeveloper
+- Invoke via: KRL Context Submenu; KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png
+
+### krl.activateOfflineLicense
+- Title (EN): Activate Air-Gapped Offline License
+- Title (RU): Активировать Air-Gapped офлайн-лицензию
+- Tier: FREE | Visibility: active | Scenario: free/airgap-offline-licensing
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-activateofflinelicense
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/airgap-offline-licensing/airgap_offline_activation.mp4, /media/v1103/free/airgap-offline-licensing/airgap_dialog.png
+
+### krl.importOfflineLicenseFile
+- Title (EN): Import Offline License File (.lic)
+- Title (RU): Загрузить файл офлайн-лицензии (.lic)
+- Tier: FREE | Visibility: active | Scenario: free/airgap-offline-licensing
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-importofflinelicensefile
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/airgap-offline-licensing/airgap_offline_activation.mp4, /media/v1103/free/airgap-offline-licensing/airgap_dialog.png
+
+### krl.exportHardwareIdFile
+- Title (EN): Export Machine Hardware ID Request File (.lic)
+- Title (RU): Экспортировать запрос Hardware ID в файл (.lic)
+- Tier: FREE | Visibility: active | Scenario: free/airgap-offline-licensing
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-exporthardwareidfile
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/airgap-offline-licensing/airgap_offline_activation.mp4, /media/v1103/free/airgap-offline-licensing/airgap_dialog.png
+
+### krl.copyMachineFingerprint
+- Title (EN): Copy Machine Fingerprint (Hardware ID)
+- Title (RU): Скопировать Hardware ID (отпечаток ПК)
+- Tier: FREE | Visibility: active | Scenario: free/airgap-offline-licensing
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-copymachinefingerprint
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/airgap-offline-licensing/airgap_offline_activation.mp4, /media/v1103/free/airgap-offline-licensing/airgap_dialog.png
+
+### krl.checkForUpdates
+- Title (EN): Check for Updates
+- Title (RU): Проверить обновления
+- Tier: FREE | Visibility: active | Scenario: free/support-and-telegram
+- URL: https://liskinlabs.com/guide/commands/licensing-support#krl-checkforupdates
+- Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
+- Media: /media/v1103/free/support-and-telegram/send_selection_to_support.gif, /media/v1103/free/support-and-telegram/support_tools.mp4, /media/v1103/free/support-and-telegram/support_relay_delivery_states.png, /media/v1103/free/support-and-telegram/telegram_support_chat.png

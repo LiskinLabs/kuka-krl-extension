@@ -1,0 +1,2699 @@
+{
+  "generatedAt": "2026-12-02T21:32:19.117Z",
+  "extensionVersion": "1.9.33",
+  "totals": {
+    "version": "1.9.33",
+    "total": 137,
+    "pro": 68,
+    "free": 61,
+    "portalOnly": 3,
+    "removed": 5,
+    "scenariosCount": 54,
+    "mediaCount": 175
+  },
+  "commands": [
+    {
+      "id": "krl.validateWorkspace",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/workspace-validation",
+      "titles": {
+        "en": "Check All Files",
+        "ru": "Проверить все файлы",
+        "de": "Alle Dateien prüfen",
+        "es": "Comprobar todos los archivos",
+        "it": "Controlla tutti i file",
+        "tr": "Tüm Dosyaları Kontrol Et"
+      }
+    },
+    {
+      "id": "krl.foldAll",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/fold-tools",
+      "titles": {
+        "en": "Fold All",
+        "ru": "Свернуть всё",
+        "de": "Alle falten",
+        "es": "Plegar todo (Contraer FOLD)",
+        "it": "Raggruppa tutto (Chiudi FOLD)",
+        "tr": "Tümünü Katla"
+      }
+    },
+    {
+      "id": "krl.unfoldAll",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/fold-tools",
+      "titles": {
+        "en": "Unfold All",
+        "ru": "Развернуть всё",
+        "de": "Alle entfalten",
+        "es": "Desplegar todo (Expandir FOLD)",
+        "it": "Espandi tutto (Apri FOLD)",
+        "tr": "Tümünü Aç"
+      }
+    },
+    {
+      "id": "krl.activateFileIcons",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/file-icons-and-scaffold",
+      "titles": {
+        "en": "Activate KRL File Icons (.src, .dat, .sub, .kfd)",
+        "ru": "Включить иконки файлов KRL (.src, .dat, .sub, .kfd)",
+        "de": "KRL-Dateisymbole aktivieren (.src, .dat, .sub, .kfd)",
+        "es": "Activar iconos de archivo KRL (.src, .dat, .sub, .kfd)",
+        "it": "Attiva icone file KRL (.src, .dat, .sub, .kfd)",
+        "tr": "KRL Dosya Simgelerini Etkinleştir (.src, .dat, .sub, .kfd)"
+      }
+    },
+    {
+      "id": "krl.cleanGitMetadata",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/git-metadata-cleaner",
+      "titles": {
+        "en": "Clean Controller Git Metadata",
+        "ru": "Очистка Git-метаданных Controller",
+        "de": "Controller-Git-Metadaten bereinigen",
+        "es": "Limpiar metadatos Git de Controller",
+        "it": "Pulisci metadati Git di Controller",
+        "tr": "Controller Git Üst Bilgilerini Temizle"
+      }
+    },
+    {
+      "id": "krl.sortDeclarations",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/sort-declarations",
+      "titles": {
+        "en": "Sort Declarations",
+        "ru": "Сортировать объявления",
+        "de": "Deklarationen sortieren",
+        "es": "Ordenar declaraciones KRL",
+        "it": "Ordina dichiarazioni",
+        "tr": "Bildirimleri Sırala"
+      }
+    },
+    {
+      "id": "krl.insertFold",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/fold-tools",
+      "titles": {
+        "en": "Insert FOLD Region",
+        "ru": "Вставить FOLD-регион",
+        "de": "FOLD-Region einfügen",
+        "es": "Insertar región ;FOLD",
+        "it": "Inserisci regione ;FOLD",
+        "tr": "FOLD Bölgesi Ekle"
+      }
+    },
+    {
+      "id": "krl.refreshIOView",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/io-panel-and-rename",
+      "titles": {
+        "en": "Refresh I/O View",
+        "ru": "Обновить панель I/O",
+        "de": "E/A-Ansicht aktualisieren",
+        "es": "Actualizar vista de E/S ($IN/$OUT)",
+        "it": "Aggiorna vista I/O",
+        "tr": "I/O Görünümünü Yenile"
+      }
+    },
+    {
+      "id": "krl.cleanupUnusedVariables",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/safe-autorepair-and-cleanup",
+      "titles": {
+        "en": "Clean Up Unused Variables [PRO]",
+        "ru": "Удалить неиспользуемые переменные [PRO]",
+        "de": "Unbenutzte Variablen bereinigen [PRO]",
+        "es": "Limpiar variables no utilizadas [PRO]",
+        "it": "Pulisci variabili non utilizzate [PRO]",
+        "tr": "Kullanılmayan Değişkenleri Temizle [PRO]"
+      }
+    },
+    {
+      "id": "krl.fixAllSafeIssuesInFile",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/safe-autorepair-and-cleanup",
+      "titles": {
+        "en": "Fix All Safe KRL Issues in File (with Diff Review) [PRO]",
+        "ru": "Исправить все безопасные ошибки KRL в файле (с Diff Review) [PRO]",
+        "de": "Alle sicheren KRL-Probleme in Datei beheben (mit Diff-Review) [PRO]",
+        "es": "Corregir todos los problemas seguros de KRL en el archivo (con Diff Review) [PRO]",
+        "it": "Correggi tutti i problemi KRL sicuri nel file (con revisione Diff) [PRO]",
+        "tr": "Dosyadaki Tüm Güvenli KRL Sorunlarını Düzelt (Diff İncelemesi ile) [PRO]"
+      }
+    },
+    {
+      "id": "krl.launchVirtualController",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/virtual-controller-run",
+      "titles": {
+        "en": "Launch Virtual Controller (VM) [PRO]",
+        "ru": "Запуск виртуального контроллера (VM) [PRO]",
+        "de": "Virtuellen Controller starten (VM) [PRO]",
+        "es": "Iniciar controlador virtual (VM) [PRO]",
+        "it": "Avvia controller virtuale (VM) [PRO]",
+        "tr": "Sanal Denetleyiciyi Başlat (VM) [PRO]"
+      }
+    },
+    {
+      "id": "krl.checkVirtualControllerStatus",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/virtual-controller-setup",
+      "titles": {
+        "en": "Check Virtual Controller Status",
+        "ru": "Проверить статус виртуального контроллера",
+        "de": "Virtuellen Controller-Status prüfen",
+        "es": "Comprobar estado del controlador virtual",
+        "it": "Controlla stato controller virtuale",
+        "tr": "Sanal Denetleyici Durumunu Kontrol Et"
+      }
+    },
+    {
+      "id": "krl.deployToVirtualController",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/virtual-controller-run",
+      "titles": {
+        "en": "Deploy Active Program to Virtual Controller [PRO]",
+        "ru": "Деплой активной программы в виртуальный контроллер [PRO]",
+        "de": "Aktives Programm im virtuellen Controller bereitstellen [PRO]",
+        "es": "Desplegar programa activo en controlador virtual [PRO]",
+        "it": "Distribuisci programma attivo nel controller virtuale [PRO]",
+        "tr": "Etkin Programı Sanal Denetleyiciye Dağıt [PRO]"
+      }
+    },
+    {
+      "id": "krl.configureVirtualController",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/virtual-controller-setup",
+      "titles": {
+        "en": "Configure Virtual Controller Path...",
+        "ru": "Настроить путь к виртуальному контроллеру...",
+        "de": "Pfad zum virtuellen Controller konfigurieren...",
+        "es": "Configurar ruta del controlador virtual...",
+        "it": "Configura percorso controller virtuale...",
+        "tr": "Sanal Denetleyici Yolunu Yapılandır..."
+      }
+    },
+    {
+      "id": "krl.runDynamicAnalysis",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/dynamic-analysis",
+      "titles": {
+        "en": "Run Dynamic Trajectory & Singularity Analysis [PRO]",
+        "ru": "Динамический анализ траектории и сингулярностей [PRO]",
+        "de": "Dynamische Bahn- und Singularitätsanalyse ausführen [PRO]",
+        "es": "Ejecutar análisis dinámico de trayectoria y singularidades [PRO]",
+        "it": "Esegui analisi dinamica traiettoria e singolarità [PRO]",
+        "tr": "Dinamik Yörünge ve Tekillik Analizini Çalıştır [PRO]"
+      }
+    },
+    {
+      "id": "krl.showCalculator",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/frame-calculator",
+      "titles": {
+        "en": "KRL Frame Calculator",
+        "ru": "Калькулятор фреймов KUKA",
+        "de": "KRL-Rahmenrechner",
+        "es": "Calculadora de sistemas de coordenadas KRL (Base/Tool)",
+        "it": "Calcolatore coordinate KRL (Base/Tool)",
+        "tr": "KRL Frame Hesaplayıcı"
+      }
+    },
+    {
+      "id": "krl.renameSignal",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/io-panel-and-rename",
+      "titles": {
+        "en": "Rename Signal (Set Alias)",
+        "ru": "Переименовать сигнал (алиас)",
+        "de": "Signal umbenennen (Alias setzen)",
+        "es": "Renombrar señal (Asignar alias de E/S)",
+        "it": "Rinomina segnale (Imposta alias I/O)",
+        "tr": "Sinyali Yeniden Adlandır (Alias)"
+      }
+    },
+    {
+      "id": "krl.openSnippetGenerator",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "KRL Snippet & Motion Generator",
+        "ru": "Генератор сниппетов и траекторий KRL",
+        "de": "KRL-Snippet- & Bewegungsgenerator",
+        "es": "Generador de snippets y movimientos KRL",
+        "it": "Generatore di snippet e movimenti KRL",
+        "tr": "KRL Kod Parçacığı & Yörünge Oluşturucu"
+      }
+    },
+    {
+      "id": "krl.convertHandwrittenToSnippets",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "Handwritten KRL Code -> Snippets (;FOLD Inline Forms)",
+        "ru": "Рукописный код -> Сниппеты (;FOLD Inline Forms)",
+        "de": "Handgeschriebener KRL-Code -> Snippets (;FOLD Inline Forms)",
+        "es": "Código KRL manual -> Snippets (;FOLD Inline Forms)",
+        "it": "Codice KRL manuale -> Snippet (;FOLD Inline Forms)",
+        "tr": "El Yazısı KRL Kodu -> Snippet'ler (;FOLD Inline Forms)"
+      }
+    },
+    {
+      "id": "krl.selectSnippetVersionFilter",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Internal / Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "Filter Snippets by KSS Version",
+        "ru": "Фильтр сниппетов по версии KSS",
+        "de": "Snippets nach KSS-Version filtern",
+        "es": "Filtrar fragmentos por versión KSS",
+        "it": "Filtra snippet per versione KSS",
+        "tr": "Kod Parçacıklarını KSS Sürümüne Göre Filtrele"
+      }
+    },
+    {
+      "id": "krl.refreshSnippetsView",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Internal / Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "Refresh User .KFD / XML Forms",
+        "ru": "Обновить формы .KFD / XML",
+        "de": "Benutzer-.KFD / XML neu laden",
+        "es": "Recargar formularios .KFD / XML",
+        "it": "Aggiorna moduli .KFD / XML",
+        "tr": "Kullanıcı .KFD / XML Formlarını Yenile"
+      }
+    },
+    {
+      "id": "krl.editCatalogSnippet",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Internal / Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "Open in Visual ILF Builder",
+        "ru": "Открыть в визуальном редакторе ILF",
+        "de": "Im visuellen ILF-Editor öffnen",
+        "es": "Abrir en el editor visual ILF",
+        "it": "Apri nell'editor visuale ILF",
+        "tr": "Görsel ILF Düzenleyicide Aç"
+      }
+    },
+    {
+      "id": "krl.insertCatalogSnippet",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Internal / Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "Insert ILF Snippet",
+        "ru": "Вставить сниппет ILF",
+        "de": "ILF-Snippet einfügen",
+        "es": "Insertar fragmento ILF",
+        "it": "Inserisci snippet ILF",
+        "tr": "ILF Parçacığı Ekle"
+      }
+    },
+    {
+      "id": "krl.insertUserKfdForm",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Internal / Context"
+      ],
+      "scenario": "free/snippets-and-kfd",
+      "titles": {
+        "en": "Insert Custom KFD / UserTech Form",
+        "ru": "Вставить форму KFD / UserTech",
+        "de": "Benutzer-KFD / UserTech-Formular einfügen",
+        "es": "Insertar formulario KFD / UserTech",
+        "it": "Inserisci modulo KFD / UserTech",
+        "tr": "Özel KFD / UserTech Formu Ekle"
+      }
+    },
+    {
+      "id": "krl.generateReport",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/reports-and-acceptance",
+      "titles": {
+        "en": "Generate Project / Acceptance Report [PRO]",
+        "ru": "Сформировать отчёт / Акт приёмки [PRO]",
+        "de": "Projektbericht / Abnahmeprotokoll generieren [PRO]",
+        "es": "Generar informe de proyecto / Protocolo de aceptación [PRO]",
+        "it": "Genera report di progetto / Verbale di collaudo [PRO]",
+        "tr": "Proje / Kabul Raporu Oluştur [PRO]"
+      }
+    },
+    {
+      "id": "krl.showIoMatrix",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context",
+        "Explorer Context"
+      ],
+      "scenario": "pro/io-matrix",
+      "titles": {
+        "en": "Visual I/O Signal Matrix & Overlap Detector [PRO]",
+        "ru": "Матрица сигналов I/O и детектор коллизий [PRO]",
+        "de": "Visuelle E/A-Signalmatrix & Adresskollisionsprüfung [PRO]",
+        "es": "Matriz Visual de Señales E/S y Detector de Solapamientos [PRO]",
+        "it": "Matrice Visiva dei Segnali I/O e Rilevatore di Sovrapposizioni [PRO]",
+        "tr": "Görsel G/Ç Sinyal Matrisi ve Çakışma Dedektörü [PRO]"
+      }
+    },
+    {
+      "id": "krl.estimateMotionStats",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context",
+        "Explorer Context"
+      ],
+      "scenario": "pro/motion-stats",
+      "titles": {
+        "en": "Trajectory Path Length & Motion Stats [PRO]",
+        "ru": "Длина траектории и статистика движений/сварки [PRO]",
+        "de": "Trajektorien-Pfadlänge & Bewegungs-/Schweißstatistiken [PRO]",
+        "es": "Longitud de Trayectoria y Estadísticas de Movimiento/Soldadura [PRO]",
+        "it": "Lunghezza Traiettoria e Statistiche di Movimento/Saldatura [PRO]",
+        "tr": "Yörünge Yol Uzunluğu ve Hareket/Kaynak İstatistikleri [PRO]"
+      }
+    },
+    {
+      "id": "krl.openEventLog",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center",
+        "Editor Context",
+        "Explorer Context"
+      ],
+      "scenario": "pro/event-log-inspector",
+      "titles": {
+        "en": "Decode & View KUKA Event Log (.evt) [PRO]",
+        "ru": "Декодер и просмотр логов KUKA (.evt) [PRO]",
+        "de": "KUKA Ereignisprotokoll decodieren & anzeigen (.evt) [PRO]",
+        "es": "Decodificar y Ver Registro de Eventos KUKA (.evt) [PRO]",
+        "it": "Decodifica e Visualizza Registro Eventi KUKA (.evt) [PRO]",
+        "tr": "KUKA Olay Günlüğü Kod Çözücü ve Görüntüleyici (.evt) [PRO]"
+      }
+    },
+    {
+      "id": "krl.openAllEventLogs",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context",
+        "Explorer Context"
+      ],
+      "scenario": "pro/event-log-inspector",
+      "titles": {
+        "en": "Open All KUKA Event Logs (Unified Timeline) [PRO]",
+        "ru": "Все логи событий KUKA (Единый таймлайн) [PRO]",
+        "de": "Alle KUKA-Ereignisprotokolle öffnen (Gemeinsame Zeitleiste) [PRO]",
+        "es": "Abrir todos los registros KUKA (Línea de tiempo unificada) [PRO]",
+        "it": "Apri tutti i registri KUKA (Cronologia unificata) [PRO]",
+        "tr": "Tüm KUKA Olay Günlüklerini Aç (Birleşik Zaman Çizelgesi) [PRO]"
+      }
+    },
+    {
+      "id": "krl.toggleAutoSelectSymbol",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/smart-symbol-selection",
+      "titles": {
+        "en": "Toggle Smart Symbol Auto-Selection (Click/Right-Click)",
+        "ru": "Переключить умное автовыделение символов (клик/ПКМ)",
+        "de": "Intelligente Symbol-Auto-Auswahl umschalten (Klick/Rechtsklick)",
+        "es": "Alternar selección automática inteligente de símbolos (clic/clic derecho)",
+        "it": "Attiva/disattiva selezione automatica intelligente dei simboli (clic/clic destro)",
+        "tr": "Akıllı Sembol Otomatik Seçimini Aç/Kapat (Tıklama/Sağ Tık)"
+      }
+    },
+    {
+      "id": "krl.openBackupZipExplorer",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/backup-zip-explorer",
+      "titles": {
+        "en": "Open & Inspect KRC Backup Archive (.zip) [PRO]",
+        "ru": "Открыть и исследовать архив бэкапа KRC (.zip) [PRO]",
+        "de": "KRC-Sicherungsarchiv öffnen und prüfen (.zip) [PRO]",
+        "es": "Abrir e inspeccionar archivo de respaldo KRC (.zip) [PRO]",
+        "it": "Apri e ispeziona archivio di backup KRC (.zip) [PRO]",
+        "tr": "KRC Yedek Arşivini Aç ve İncele (.zip) [PRO]"
+      }
+    },
+    {
+      "id": "krl.mountBackupZipAsProject",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context",
+        "Explorer Context"
+      ],
+      "scenario": "pro/backup-zip-explorer",
+      "titles": {
+        "en": "Open KRC Backup .ZIP as Live Project (Auto-Sync to Archive) [PRO]",
+        "ru": "Открыть бэкап .ZIP как проект (с авто-сохранением в архив) [PRO]",
+        "de": "KRC-Sicherung .ZIP als Live-Projekt öffnen (Auto-Sync) [PRO]",
+        "es": "Abrir respaldo .ZIP como proyecto activo (Auto-Sync) [PRO]",
+        "it": "Apri backup .ZIP come progetto live (Auto-Sync) [PRO]",
+        "tr": "KRC Yedek .ZIP'ini Proje Olarak Aç (Otomatik Eşitleme) [PRO]"
+      }
+    },
+    {
+      "id": "krl.syncAllToBackupZip",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/backup-zip-explorer",
+      "titles": {
+        "en": "Sync All Workspace Changes to Original Backup .ZIP [PRO]",
+        "ru": "Синхронизировать все изменения проекта с .ZIP архивом [PRO]",
+        "de": "Alle Änderungen in Sicherungs-.ZIP synchronisieren [PRO]",
+        "es": "Sincronizar todos los cambios al archivo .ZIP [PRO]",
+        "it": "Sincronizza tutte le modifiche nell'archivio .ZIP [PRO]",
+        "tr": "Tüm Değişiklikleri Yedek .ZIP Arşivine Eşitle [PRO]"
+      }
+    },
+    {
+      "id": "krl.generateAcceptanceReport",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/reports-and-acceptance",
+      "titles": {
+        "en": "Generate Robot Acceptance Protocol (Abnahmeprotokoll) [PRO]",
+        "ru": "Сформировать протокол приёмки робота (Abnahmeprotokoll) [PRO]",
+        "de": "Robot-Abnahmeprotokoll erstellen [PRO]",
+        "es": "Generar protocolo de aceptación del robot (Abnahmeprotokoll) [PRO]",
+        "it": "Genera protocollo di accettazione del robot (Abnahmeprotokoll) [PRO]",
+        "tr": "Robot Kabul Protokolü Oluştur (Abnahmeprotokoll) [PRO]"
+      }
+    },
+    {
+      "id": "krl.showFlowchart",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/flowchart-viewer",
+      "titles": {
+        "en": "Show Control Flow Graph (Flowchart) [PRO]",
+        "ru": "Интерактивная блок-схема KRL (Flowchart) [PRO]",
+        "de": "Steuerungsflussdiagramm anzeigen [PRO]",
+        "es": "Mostrar gráfico de flujo de control (Diagrama) [PRO]",
+        "it": "Mostra diagramma di flusso di controllo (Flowchart) [PRO]",
+        "tr": "Etkileşimli KRL Akış Şeması (Flowchart) [PRO]"
+      }
+    },
+    {
+      "id": "krl.activateLicense",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "Activate Pro License",
+        "ru": "Активировать Pro-лицензию",
+        "de": "Pro-Lizenz aktivieren",
+        "es": "Activar licencia Pro",
+        "it": "Attiva licenza Pro",
+        "tr": "Pro Lisansını Etkinleştir"
+      }
+    },
+    {
+      "id": "krl.deactivateLicense",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "Deactivate Pro License",
+        "ru": "Деактивировать Pro-лицензию",
+        "de": "Pro-Lizenz deaktivieren",
+        "es": "Desactivar licencia Pro",
+        "it": "Disattiva licenza Pro",
+        "tr": "Pro Lisansını Devre Dışı Bırak"
+      }
+    },
+    {
+      "id": "krl.checkLicenseStatus",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "Check License Status",
+        "ru": "Проверить статус лицензии",
+        "de": "Lizenzstatus prüfen",
+        "es": "Verificar estado de la licencia",
+        "it": "Verifica stato della licenza",
+        "tr": "Lisans Durumunu Kontrol Et"
+      }
+    },
+    {
+      "id": "krl.openCustomerPortal",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "Open Customer Portal & Invoices (Dodo Payments)",
+        "ru": "Личный кабинет и инвойсы (Dodo Payments)",
+        "de": "Kundenportal & Rechnungen öffnen (Dodo Payments)",
+        "es": "Abrir portal de cliente y facturas (Dodo Payments)",
+        "it": "Apri portale clienti e fatture (Dodo Payments)",
+        "tr": "Müşteri Portalı ve Faturaları Aç (Dodo Payments)"
+      }
+    },
+    {
+      "id": "krl.manageSubscription",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "Manage Subscription / Support (Cancel / Refund / Invoices)",
+        "ru": "Управление подпиской и поддержка (Отмена / Возврат / Инвойсы)",
+        "de": "Abonnement verwalten & Support (Kündigung / Rückerstattung / Rechnungen)",
+        "es": "Gestionar suscripción y soporte (Cancelar / Reembolso / Facturas)",
+        "it": "Gestisci abbonamento e supporto (Annulla / Rimborso / Fatture)",
+        "tr": "Abonelik ve Destek Yönetimi (İptal / İade / Faturalar)"
+      }
+    },
+    {
+      "id": "krl.startTrial",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "Start 14-Day Pro Free Trial",
+        "ru": "Активировать 14-дневный бесплатный Pro триал",
+        "de": "14-Tage-Pro-Testversion kostenlos starten",
+        "es": "Iniciar prueba gratuita Pro de 14 días",
+        "it": "Avvia prova gratuita Pro di 14 giorni",
+        "tr": "14 Günlük Pro Ücretsiz Deneme Başlat"
+      }
+    },
+    {
+      "id": "krl.openPricingPlans",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/licensing-and-trial",
+      "titles": {
+        "en": "View Pricing Plans & Upgrade Options",
+        "ru": "Сравнить тарифы и купить Pro (-30% LAUNCH30)",
+        "de": "Pro-Tarife vergleichen & Upgrade (-30 % LAUNCH30)",
+        "es": "Comparar planes Pro y mejorar (-30% LAUNCH30)",
+        "it": "Confronta piani Pro e aggiorna (-30% LAUNCH30)",
+        "tr": "Pro Planlarını Karşılaştır & Yükselt (-%30 LAUNCH30)"
+      }
+    },
+    {
+      "id": "krl.requestCorporateInvoice",
+      "category": "KRL",
+      "tier": "portal-only",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/b2b-invoices",
+      "titles": {
+        "en": "Request Corporate Quote / Invoice (Angebot)",
+        "ru": "Запросить официальный B2B счет / Angebot (PDF & EU VAT 0%)",
+        "de": "Firmenangebot / Rechnung anfordern (Angebot)",
+        "es": "Solicitar presupuesto / factura corporativa (Angebot)",
+        "it": "Richiedi preventivo / fattura aziendale (Angebot)",
+        "tr": "Kurumsal Teklif / Fatura Talep Et (Angebot)"
+      }
+    },
+    {
+      "id": "krl.downloadLatestInvoice",
+      "category": "KRL",
+      "tier": "portal-only",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/b2b-invoices",
+      "titles": {
+        "en": "Download Latest Dodo Corporate Invoice (PDF)",
+        "ru": "Скачать последний официальный B2B инвойс Dodo (PDF)",
+        "de": "Neueste offizielle Dodo-Firmenrechnung herunterladen (PDF)",
+        "es": "Descargar la última factura corporativa oficial de Dodo (PDF)",
+        "it": "Scarica l'ultima fattura aziendale ufficiale Dodo (PDF)",
+        "tr": "En Son Resmi Dodo Kurumsal Faturasını İndir (PDF)"
+      }
+    },
+    {
+      "id": "krl.manageInvoices",
+      "category": "KRL",
+      "tier": "portal-only",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/b2b-invoices",
+      "titles": {
+        "en": "Corporate Invoices & Quotes",
+        "ru": "Управление счетами и коммерческими предложениями (B2B)",
+        "de": "Unternehmensrechnungen & B2B-Angebote verwalten",
+        "es": "Gestionar facturas corporativas y presupuestos B2B",
+        "it": "Gestisci fatture aziendali e preventivi B2B",
+        "tr": "Kurumsal Faturalar ve Teklifleri Yönet (B2B)"
+      }
+    },
+    {
+      "id": "krl.validateEkiXml",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/eki-validator-and-codegen",
+      "titles": {
+        "en": "Validate EthernetKRL (EKI) XML Schema [PRO]",
+        "ru": "Валидатор XML-схем EthernetKRL (EKI) [PRO]",
+        "de": "EthernetKRL (EKI) XML-Schema validieren [PRO]",
+        "es": "Validar esquema XML de EthernetKRL (EKI) [PRO]",
+        "it": "Valida schema XML di EthernetKRL (EKI) [PRO]",
+        "tr": "EthernetKRL (EKI) XML Şemasını Doğrula [PRO]"
+      }
+    },
+    {
+      "id": "krl.generateEkiCode",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/eki-validator-and-codegen",
+      "titles": {
+        "en": "Generate EthernetKRL Communication Handler [PRO]",
+        "ru": "Генератор KRL-обработчика EthernetKRL [PRO]",
+        "de": "EthernetKRL-Kommunikationshandler generieren [PRO]",
+        "es": "Generar controlador de comunicación EthernetKRL [PRO]",
+        "it": "Genera gestore di comunicazione EthernetKRL [PRO]",
+        "tr": "EthernetKRL İletişim İşleyicisi Oluştur [PRO]"
+      }
+    },
+    {
+      "id": "krl.openControlCenter",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/control-center",
+      "titles": {
+        "en": "Open KUKA Control Center",
+        "ru": "Открыть KUKA Control Center",
+        "de": "KUKA Control Center öffnen",
+        "es": "Abrir Centro de Control KUKA",
+        "it": "Apri KUKA Control Center",
+        "tr": "KUKA Control Center'ı Aç"
+      }
+    },
+    {
+      "id": "krl.compareKrcBackup",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/krc-backup-diff",
+      "titles": {
+        "en": "Compare File & Point Deltas with KRC Backup Archive (.zip) [PRO]",
+        "ru": "Сравнить файлы и координаты с бэкапом KRC (.zip) [PRO]",
+        "de": "Datei- & Punktdeltas mit KRC-Backup-Archiv (.zip) vergleichen [PRO]",
+        "es": "Comparar archivo y deltas de puntos con copia KRC (.zip) [PRO]",
+        "it": "Confronta delta file e punti con archivio di backup KRC (.zip) [PRO]",
+        "tr": "KRC Yedek Arşivi (.zip) ile Dosya ve Nokta Farklarını Karşılaştır [PRO]"
+      }
+    },
+    {
+      "id": "krl.scaffoldKrcFiles",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/file-icons-and-scaffold",
+      "titles": {
+        "en": "Initialize KRC Workspace Structure",
+        "ru": "Инициализировать структуру проекта KRC",
+        "de": "KRC-Arbeitsbereichsstruktur initialisieren",
+        "es": "Inicializar estructura del espacio de trabajo KRC",
+        "it": "Inizializza struttura spazio di lavoro KRC",
+        "tr": "KRC Çalışma Alanı Yapısını Başlat"
+      }
+    },
+    {
+      "id": "krl.setOrganization",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Set Organization for Usage Analytics",
+        "ru": "Указать организацию для аналитики",
+        "de": "Organisation für Nutzungsanalyse festlegen",
+        "es": "Configurar organización para análisis",
+        "it": "Imposta organizzazione per le analisi",
+        "tr": "Kullanım analitiği için kuruluş belirle"
+      }
+    },
+    {
+      "id": "krl.sendSelectionToChat",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Send Selection to Support Chat",
+        "ru": "Отправить выделенный фрагмент в чат поддержки",
+        "de": "Auswahl an Support-Chat senden",
+        "es": "Enviar selección al chat de soporte",
+        "it": "Invia selezione alla chat di supporto",
+        "tr": "Seçimi Destek Sohbetine Gönder"
+      }
+    },
+    {
+      "id": "krl.openTelegramChat",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Direct Engineering Support",
+        "ru": "Прямой чат с инженером-разработчиком",
+        "de": "Direkter Engineering-Support",
+        "es": "Soporte técnico directo de ingeniería",
+        "it": "Supporto tecnico diretto",
+        "tr": "Doğrudan Mühendislik Desteği"
+      }
+    },
+    {
+      "id": "krl.exportBackupZip",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Export Project KRL Backup (.zip)",
+        "ru": "Выгрузить бэкап проекта KRL (.zip)",
+        "de": "Projekt-KRL-Backup (.zip) exportieren",
+        "es": "Exportar copia de seguridad KRL (.zip)",
+        "it": "Esporta backup KRL del progetto (.zip)",
+        "tr": "KRL Proje Yedeğini Dışa Aktar (.zip)"
+      }
+    },
+    {
+      "id": "krl.checkSupportStatus",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Check Support Gateway Status",
+        "ru": "Проверить статус шлюза поддержки",
+        "de": "Support-Gateway-Status prüfen",
+        "es": "Verificar estado de puerta de soporte",
+        "it": "Verifica stato gateway di supporto",
+        "tr": "Destek Ağ Geçidi Durumunu Kontrol Et"
+      }
+    },
+    {
+      "id": "krl.viewFileHistory",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/git-graph-and-blame",
+      "titles": {
+        "en": "View KRL File History & Compare Revisions [PRO]",
+        "ru": "История изменений файла и сравнение ревизий (Git) [PRO]",
+        "de": "KRL-Dateiverlauf anzeigen & Revisionen vergleichen [PRO]",
+        "es": "Ver historial del archivo KRL y comparar revisiones [PRO]",
+        "it": "Visualizza cronologia file KRL e confronta revisioni [PRO]",
+        "tr": "KRL Dosya Geçmişini Görüntüle ve Karşılaştır (Git) [PRO]"
+      }
+    },
+    {
+      "id": "krl.viewGitGraph",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/git-graph-and-blame",
+      "titles": {
+        "en": "Open KRL Revision Graph & Point Timeline [PRO]",
+        "ru": "Открыть граф ревизий KRL и таймлайн точек [PRO]",
+        "de": "KRL-Revisionsdiagramm & Punkt-Zeitachse öffnen [PRO]",
+        "es": "Abrir gráfico de revisiones y línea de tiempo de puntos [PRO]",
+        "it": "Apri grafico revisioni KRL e cronologia punti [PRO]",
+        "tr": "KRL Revizyon Grafiği ve Nokta Zaman Çizelgesini Aç [PRO]"
+      }
+    },
+    {
+      "id": "krl.showLineBlameDetails",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/git-graph-and-blame",
+      "titles": {
+        "en": "Show KRL Line Git Blame Details [PRO]",
+        "ru": "Детали автора строки KRL (Git Blame) [PRO]",
+        "de": "KRL-Zeilen-Git-Blame-Details anzeigen [PRO]",
+        "es": "Mostrar detalles Git Blame de la línea KRL [PRO]",
+        "it": "Mostra dettagli Git Blame della riga KRL [PRO]",
+        "tr": "KRL Satır Yazarı Detaylarını Göster (Git Blame) [PRO]"
+      }
+    },
+    {
+      "id": "krl.convertToIiqkaFold",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/kss-migration-and-splines",
+      "titles": {
+        "en": "Migrate Backup to Target KSS [PRO]",
+        "ru": "Мигрировать бекап на целевую KSS [PRO]",
+        "de": "Backup auf Ziel-KSS migrieren [PRO]",
+        "es": "Migrar copia de seguridad a KSS destino [PRO]",
+        "it": "Migra backup alla KSS di destinazione [PRO]",
+        "tr": "Yedeği Hedef KSS'ye Taşı [PRO]"
+      }
+    },
+    {
+      "id": "krl.convertLegacyToSpline",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/kss-migration-and-splines",
+      "titles": {
+        "en": "Convert Legacy Motions to Modern Splines (KSS 8.6+ / 8.7) [PRO]",
+        "ru": "Конвертировать в сплайны (KSS 8.6+ / 8.7) [PRO]",
+        "de": "Legacy-Bewegungen in moderne Splines konvertieren (KSS 8.6+/8.7) [PRO]",
+        "es": "Convertir movimientos heredados a Splines modernos (KSS 8.6+ / 8.7) [PRO]",
+        "it": "Converti movimenti tradizionali in spline moderne (KSS 8.6+ / 8.7) [PRO]",
+        "tr": "Eski Hareketleri Modern Spline'a Dönüştür (KSS 8.6+ / 8.7) [PRO]"
+      }
+    },
+    {
+      "id": "krl.productionMotionAutomation",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/production-motion-automation",
+      "titles": {
+        "en": "Production Motion Automation - Spline + Triggers + APO [PRO]",
+        "ru": "Автоматизация движений - Spline + триггеры + APO [PRO]",
+        "de": "Produktions-Motion-Automatisierung - Spline + Trigger + APO [PRO]",
+        "es": "Automatización de movimiento - Spline + triggers + APO [PRO]",
+        "it": "Automazione del movimento - Spline + trigger + APO [PRO]",
+        "tr": "Üretim Hareket Otomasyonu - Spline + Tetikleyiciler + APO [PRO]"
+      }
+    },
+    {
+      "id": "krl.unwrapFold",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/fold-tools",
+      "titles": {
+        "en": "Unwrap / Strip FOLD Envelopes",
+        "ru": "Развернуть / Очистить FOLD-оболочки",
+        "de": "FOLD-Hüllen entfernen/aufheben",
+        "es": "Desempaquetar / Eliminar envolturas FOLD",
+        "it": "Estrai / Rimuovi inviluppi FOLD",
+        "tr": "FOLD Kabuklarını Çöz / Kaldır"
+      }
+    },
+    {
+      "id": "krl.insertCollisionGuard",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/collision-guard",
+      "titles": {
+        "en": "Insert CollisionGuard / Torque Envelope [PRO]",
+        "ru": "Вставить защиту от коллизий (CollisionGuard) [PRO]",
+        "de": "CollisionGuard / Drehmomenthüllkurve einfügen [PRO]",
+        "es": "Insertar CollisionGuard / Límite de par motor [PRO]",
+        "it": "Inserisci CollisionGuard / Inviluppo di coppia [PRO]",
+        "tr": "Çarpışma Koruması Ekle (CollisionGuard) [PRO]"
+      }
+    },
+    {
+      "id": "krl.insertSplineBlock",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/kss-migration-and-splines",
+      "titles": {
+        "en": "Wrap in Modern SPLINE Block [PRO]",
+        "ru": "Обернуть в сплайн-блок (SPLINE Block) [PRO]",
+        "de": "In modernen SPLINE-Block einschließen [PRO]",
+        "es": "Envolver en bloque SPLINE moderno [PRO]",
+        "it": "Racchiudi in blocco SPLINE moderno [PRO]",
+        "tr": "Modern SPLINE Bloğu İçine Al [PRO]"
+      }
+    },
+    {
+      "id": "krl.errorLens.toggle",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/error-lens",
+      "titles": {
+        "en": "Error Lens: Toggle (Enable/Disable)",
+        "ru": "Error Lens: Включить/выключить подсветку",
+        "de": "Error Lens: Umschalten (Aktivieren/Deaktivieren)",
+        "es": "Error Lens: Alternar (Activar/Desactivar)",
+        "it": "Error Lens: Attiva/Disattiva",
+        "tr": "Error Lens: Aç/Kapat"
+      }
+    },
+    {
+      "id": "krl.errorLens.toggleInlineMessage",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/error-lens",
+      "titles": {
+        "en": "Error Lens: Toggle Inline Message Text",
+        "ru": "Error Lens: Включить/выключить текст в строке",
+        "de": "Error Lens: Inline-Meldungstext umschalten",
+        "es": "Error Lens: Alternar texto del mensaje en línea",
+        "it": "Error Lens: Attiva/Disattiva messaggio in linea",
+        "tr": "Error Lens: Satır İçi Metni Aç/Kapat"
+      }
+    },
+    {
+      "id": "krl.errorLens.copyProblemMessage",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/error-lens",
+      "titles": {
+        "en": "Error Lens: Copy Problem Message",
+        "ru": "Error Lens: Скопировать текст ошибки",
+        "de": "Error Lens: Problemmeldung kopieren",
+        "es": "Error Lens: Copiar mensaje del problema",
+        "it": "Error Lens: Copia messaggio del problema",
+        "tr": "Error Lens: Hata Mesajını Kopyala"
+      }
+    },
+    {
+      "id": "krl.errorLens.copyProblemCode",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/error-lens",
+      "titles": {
+        "en": "Error Lens: Copy Problem Code",
+        "ru": "Error Lens: Скопировать код ошибки",
+        "de": "Error Lens: Problemcode kopieren",
+        "es": "Error Lens: Copiar código del problema",
+        "it": "Error Lens: Copia codice del problema",
+        "tr": "Error Lens: Hata Kodunu Kopyala"
+      }
+    },
+    {
+      "id": "krl.errorLens.searchForProblem",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/error-lens",
+      "titles": {
+        "en": "Error Lens: Search Problem on Web",
+        "ru": "Error Lens: Найти решение ошибки в интернете",
+        "de": "Error Lens: Problem im Web suchen",
+        "es": "Error Lens: Buscar problema en la web",
+        "it": "Error Lens: Cerca problema sul Web",
+        "tr": "Error Lens: Hatayı Web'de Ara"
+      }
+    },
+    {
+      "id": "krl.errorLens.disableLine",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/error-lens",
+      "titles": {
+        "en": "Error Lens: Suppress Diagnostic on Current Line",
+        "ru": "Error Lens: Подавить предупреждение на текущей строке",
+        "de": "Error Lens: Diagnose in aktueller Zeile unterdrücken",
+        "es": "Error Lens: Suprimir diagnóstico en la línea actual",
+        "it": "Error Lens: Ignora diagnostica sulla riga corrente",
+        "tr": "Error Lens: Geçerli satırdaki tanıyı gizle"
+      }
+    },
+    {
+      "id": "krl.diffWithPrevious",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/gitlens-krl",
+      "titles": {
+        "en": "Compare Line with Previous Commit Revision (Diff)",
+        "ru": "Сравнить строку с предыдущей ревизией коммита (Diff)",
+        "de": "Zeile mit vorheriger Commit-Revision vergleichen (Diff)",
+        "es": "Comparar línea con la revisión de commit anterior (Diff)",
+        "it": "Confronta riga con revisione commit precedente (Diff)",
+        "tr": "Satırı önceki commit revizyonuyla karşılaştır (Diff)"
+      }
+    },
+    {
+      "id": "krl.copyCommitMessage",
+      "category": "KRL",
+      "tier": "removed",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/gitlens-krl",
+      "titles": {
+        "en": "Copy Commit Message",
+        "ru": "Скопировать сообщение коммита",
+        "de": "Commit-Nachricht kopieren",
+        "es": "Copiar mensaje de commit",
+        "it": "Copia messaggio di commit",
+        "tr": "Commit mesajını kopyala"
+      }
+    },
+    {
+      "id": "krl.toggleGitLensInlineBlame",
+      "category": "KRL",
+      "tier": "removed",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/gitlens-krl",
+      "titles": {
+        "en": "Toggle GitLens Inline Blame Annotations",
+        "ru": "Включить/выключить строку автора GitLens в коде",
+        "de": "GitLens Inline-Blame-Anmerkungen umschalten",
+        "es": "Alternar anotaciones en línea GitLens Blame",
+        "it": "Attiva/Disattiva annotazioni inline GitLens Blame",
+        "tr": "GitLens satır içi yazar bilgisini aç/kapat"
+      }
+    },
+    {
+      "id": "krl.viewLineHistory",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/gitlens-krl",
+      "titles": {
+        "en": "View Selected Lines History (git log -L)",
+        "ru": "История изменений выделенных строк (git log -L)",
+        "de": "Ausgewählte Zeilenverlauf anzeigen (git log -L)",
+        "es": "Ver historial de las líneas seleccionadas (git log -L)",
+        "it": "Visualizza cronologia righe selezionate (git log -L)",
+        "tr": "Seçili satırların geçmişini görüntüle (git log -L)"
+      }
+    },
+    {
+      "id": "krl.compareTwoRevisions",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/gitlens-krl",
+      "titles": {
+        "en": "Compare Any Two Commit Revisions (Diff)",
+        "ru": "Сравнить две любые ревизии файла (Diff)",
+        "de": "Zwei beliebige Commit-Revisionen vergleichen (Diff)",
+        "es": "Comparar dos revisiones de commit cualesquiera (Diff)",
+        "it": "Confronta due qualsiasi revisioni di commit (Diff)",
+        "tr": "Herhangi iki commit revizyonunu karşılaştır (Diff)"
+      }
+    },
+    {
+      "id": "krl.sendToDeveloper",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Send to Developer…",
+        "ru": "Отправить разработчику…",
+        "de": "An Entwickler senden…",
+        "es": "Enviar al desarrollador…",
+        "it": "Invia allo sviluppatore…",
+        "tr": "Geliştiriciye gönder…"
+      }
+    },
+    {
+      "id": "krl.switchLanguage",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/control-center",
+      "titles": {
+        "en": "Switch Interface Language",
+        "ru": "Сменить язык интерфейса",
+        "de": "Oberflächensprache umschalten",
+        "es": "Cambiar idioma de la interfaz",
+        "it": "Cambia lingua interfaccia",
+        "tr": "Arayüz Dilini Değiştir"
+      }
+    },
+    {
+      "id": "krl.review.accept",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": "ctrl+enter",
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/inline-diff-review",
+      "titles": {
+        "en": "Accept Change",
+        "ru": "[OK] Принять изменение",
+        "de": "[OK] Änderung übernehmen",
+        "es": "[OK] Aceptar cambio",
+        "it": "[OK] Accetta modifica",
+        "tr": "[OK] Değişikliği Kabul Et"
+      }
+    },
+    {
+      "id": "krl.review.acceptAll",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": "ctrl+alt+enter",
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/inline-diff-review",
+      "titles": {
+        "en": "Accept All Changes in All Files",
+        "ru": "[OK][OK] Принять все изменения во всех документах",
+        "de": "[OK][OK] Alle Änderungen in allen Dokumenten übernehmen",
+        "es": "[OK][OK] Aceptar todos los cambios en todos los documentos",
+        "it": "[OK][OK] Accetta tutte le modifiche in tutti i documenti",
+        "tr": "[OK][OK] Tüm Belgelerdeki Değişiklikleri Kabul Et"
+      }
+    },
+    {
+      "id": "krl.review.reject",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": "escape",
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/inline-diff-review",
+      "titles": {
+        "en": "Reject Change",
+        "ru": "[X] Отклонить изменение",
+        "de": "[X] Änderung ablehnen",
+        "es": "[X] Rechazar cambio",
+        "it": "[X] Rifiuta modifica",
+        "tr": "[X] Değişikliği Reddet"
+      }
+    },
+    {
+      "id": "krl.review.rejectAll",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": "ctrl+alt+escape",
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/inline-diff-review",
+      "titles": {
+        "en": "Reject All Changes in All Files",
+        "ru": "[X][X] Отклонить все изменения во всех документах",
+        "de": "[X][X] Alle Änderungen in allen Dokumenten ablehnen",
+        "es": "[X][X] Rechazar todos los cambios en todos los documentos",
+        "it": "[X][X] Rifiuta tutte le modifiche in tutti i documenti",
+        "tr": "[X][X] Tüm Belgelerdeki Değişiklikleri Reddet"
+      }
+    },
+    {
+      "id": "krl.review.showPanel",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/inline-diff-review",
+      "titles": {
+        "en": "Show All Changed Files (KRL Review)",
+        "ru": "Показать все измененные файлы (KRL Review)",
+        "de": "Alle geänderten Dateien anzeigen (KRL Review)",
+        "es": "Mostrar todos los archivos modificados (KRL Review)",
+        "it": "Mostra tutti i file modificati (KRL Review)",
+        "tr": "Değiştirilen Tüm Dosyaları Göster (KRL Review)"
+      }
+    },
+    {
+      "id": "krl.safetyLens.toggle",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/safety-lens",
+      "titles": {
+        "en": "Toggle KRL Inline Safety Lens",
+        "ru": "Переключить KRL Inline Safety Lens",
+        "de": "KRL Inline Safety Lens umschalten",
+        "es": "Alternar KRL Inline Safety Lens",
+        "it": "Attiva/Disattiva KRL Inline Safety Lens",
+        "tr": "KRL Satır İçi Güvenlik Merceğini Aç/Kapat (Safety Lens)"
+      }
+    },
+    {
+      "id": "krl.activateOfflineLicense",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/airgap-offline-licensing",
+      "titles": {
+        "en": "Activate Air-Gapped Offline License",
+        "ru": "Активировать Air-Gapped офлайн-лицензию",
+        "de": "Air-Gapped Offline-Lizenz aktivieren",
+        "es": "Activar licencia Air-Gapped sin conexión",
+        "it": "Attiva licenza Air-Gapped offline",
+        "tr": "Air-Gapped Çevrimdışı Lisansı Etkinleştir"
+      }
+    },
+    {
+      "id": "krl.importOfflineLicenseFile",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/airgap-offline-licensing",
+      "titles": {
+        "en": "Import Offline License File (.lic)",
+        "ru": "Загрузить файл офлайн-лицензии (.lic)",
+        "de": "Offline-Lizenzdatei importieren (.lic)",
+        "es": "Importar archivo de licencia sin conexión (.lic)",
+        "it": "Importa file licenza offline (.lic)",
+        "tr": "Çevrimdışı Lisans Dosyasını İçe Aktar (.lic)"
+      }
+    },
+    {
+      "id": "krl.exportHardwareIdFile",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/airgap-offline-licensing",
+      "titles": {
+        "en": "Export Machine Hardware ID Request File (.lic)",
+        "ru": "Экспортировать запрос Hardware ID в файл (.lic)",
+        "de": "Hardware-ID Lizenzanfrage-Datei exportieren (.lic)",
+        "es": "Exportar archivo de solicitud de Hardware ID (.lic)",
+        "it": "Esporta file di richiesta Hardware ID (.lic)",
+        "tr": "Donanım Kimliği (HWID) İstek Dosyasını Dışa Aktar (.lic)"
+      }
+    },
+    {
+      "id": "krl.copyMachineFingerprint",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/airgap-offline-licensing",
+      "titles": {
+        "en": "Copy Machine Fingerprint (Hardware ID)",
+        "ru": "Скопировать Hardware ID (отпечаток ПК)",
+        "de": "Hardware-ID (Maschinen-Fingerprint) kopieren",
+        "es": "Copiar ID de hardware (huella digital de la máquina)",
+        "it": "Copia ID hardware (impronta digitale della macchina)",
+        "tr": "Donanım Kimliğini (Hardware ID) Kopyala"
+      }
+    },
+    {
+      "id": "krl.fleetExplorer.refresh",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "free/fleet-and-robot-catalog",
+      "titles": {
+        "en": "Refresh KUKA Fleet Robot Explorer",
+        "ru": "Обновить KUKA Fleet Robot Explorer",
+        "de": "KUKA Fleet Robot Explorer aktualisieren",
+        "es": "Actualizar KUKA Fleet Robot Explorer",
+        "it": "Aggiorna KUKA Fleet Robot Explorer",
+        "tr": "KUKA Fleet Robot Explorer'ı Yenile"
+      }
+    },
+    {
+      "id": "krl.promptVkrcPro",
+      "category": "KRL",
+      "tier": "removed",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/fleet-and-robot-catalog",
+      "titles": {
+        "en": "Volkswagen KUKA Robot Controller (VKRC) Actions...",
+        "ru": "Действия контроллера робота Volkswagen KUKA (VKRC)...",
+        "de": "Aktionen für Volkswagen KUKA Robot Controller (VKRC)...",
+        "es": "Acciones del controlador de robots Volkswagen KUKA (VKRC)...",
+        "it": "Azioni del controller robot Volkswagen KUKA (VKRC)...",
+        "tr": "Volkswagen KUKA Robot Kontrolörü (VKRC) Eylemleri..."
+      }
+    },
+    {
+      "id": "krl.checkVkrcStatus",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "pro/vkrc-and-vass-suite",
+      "titles": {
+        "en": "Check VKRC / VASS Automotive Environment Status [PRO]",
+        "ru": "Проверить статус автомобильного окружения VKRC / VASS [PRO]",
+        "de": "Status der VKRC- / VASS-Automobilumgebung prüfen [PRO]",
+        "es": "Comprobar el estado del entorno automotriz VKRC / VASS [PRO]",
+        "it": "Verifica stato dell'ambiente automobilistico VKRC / VASS [PRO]",
+        "tr": "VKRC / VASS Otomotiv Ortam Durumunu Denetle [PRO]"
+      }
+    },
+    {
+      "id": "krl.viewRobotImage",
+      "category": "KRL",
+      "tier": "removed",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/fleet-and-robot-catalog",
+      "titles": {
+        "en": "View KUKA Robot Model Image (Controller)",
+        "ru": "Просмотр изображения модели робота KUKA (Controller)",
+        "de": "KUKA Roboter-Modellbild anzeigen (Controller)",
+        "es": "Ver imagen del modelo de robot KUKA (Controller)",
+        "it": "Visualizza immagine modello robot KUKA (Controller)",
+        "tr": "KUKA Robot Model Görselini Görüntüle (Controller)"
+      }
+    },
+    {
+      "id": "krl.configureRobotImageCatalogPath",
+      "category": "KRL",
+      "tier": "removed",
+      "shortcut": null,
+      "where": [
+        "Control Center"
+      ],
+      "scenario": "free/fleet-and-robot-catalog",
+      "titles": {
+        "en": "Configure KUKA Controller Path...",
+        "ru": "Настроить путь к KUKA Controller...",
+        "de": "KUKA Controller-Pfad konfigurieren...",
+        "es": "Configurar ruta de KUKA Controller...",
+        "it": "Configura percorso KUKA Controller...",
+        "tr": "KUKA Controller Yolunu Yapılandır..."
+      }
+    },
+    {
+      "id": "krl.live.connect",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Connect to Live KRC Controller [PRO]",
+        "ru": "Подключиться к онлайн-контроллеру KRC [PRO]",
+        "de": "Mit Live-KRC-Steuerung verbinden [PRO]",
+        "es": "Conectar con controlador KRC en vivo [PRO]",
+        "it": "Connetti a controller KRC in tempo reale [PRO]",
+        "tr": "Canlı KRC Denetleyicisine Bağlan [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.disconnect",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Disconnect Live KRC Controller [PRO]",
+        "ru": "Отключить связь с контроллером KRC [PRO]",
+        "de": "Live-KRC-Steuerung trennen [PRO]",
+        "es": "Desconectar controlador KRC en vivo [PRO]",
+        "it": "Disconnetti controller KRC in tempo reale [PRO]",
+        "tr": "Canlı KRC Denetleyici Bağlantısını Kes [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.fetchBackup",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Autonomous Online Backup from KRC (.zip) [PRO]",
+        "ru": "Автономный горячий бэкап с KRC (.zip) [PRO]",
+        "de": "Autonomes Live-Backup von KRC (.zip) [PRO]",
+        "es": "Copia de seguridad en caliente autónoma de KRC (.zip) [PRO]",
+        "it": "Backup a caldo autonomo da KRC (.zip) [PRO]",
+        "tr": "KRC'den Otonom Sıcak Yedek Al (.zip) [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.openDashboard",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Open Live KRC Controller Dashboard [PRO]",
+        "ru": "Открыть панель управления онлайн-контроллером KRC [PRO]",
+        "de": "Live-KRC-Steuerungs-Dashboard öffnen [PRO]",
+        "es": "Abrir panel del controlador KRC en vivo [PRO]",
+        "it": "Apri dashboard controller KRC in tempo reale [PRO]",
+        "tr": "Canlı KRC Denetleyici Gösterge Panelini Aç [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.openMessages",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Open Live SmartPAD Messages [PRO]",
+        "ru": "Открыть окно сообщений SmartPAD [PRO]",
+        "de": "Live SmartPAD-Meldungen öffnen [PRO]",
+        "es": "Abrir mensajes SmartPAD en vivo [PRO]",
+        "it": "Apri messaggi SmartPAD live [PRO]",
+        "tr": "Canlı SmartPAD Mesajlarını Aç [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.scan",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Scan & Select KUKA Robot in Network [PRO]",
+        "ru": "Поиск и выбор робота KUKA в сети [PRO]",
+        "de": "KUKA-Roboter im Netzwerk suchen & auswählen [PRO]",
+        "es": "Buscar y seleccionar robot KUKA en la red [PRO]",
+        "it": "Cerca e seleziona robot KUKA in rete [PRO]",
+        "tr": "Ağdaki KUKA Robotunu Tara ve Seç [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.restoreDhcp",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Restore Ethernet Adapter to Auto (DHCP) [PRO]",
+        "ru": "Вернуть сетевой адаптер в режим Авто (DHCP) [PRO]",
+        "de": "Ethernet-Adapter auf Auto (DHCP) zurücksetzen [PRO]",
+        "es": "Restaurar adaptador Ethernet a Auto (DHCP) [PRO]",
+        "it": "Ripristina adattatore Ethernet su Auto (DHCP) [PRO]",
+        "tr": "Ethernet Bağdaştırıcısını Otomatik (DHCP) Moda Döndür [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.changeCredentials",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/kuka-live-bridge",
+      "titles": {
+        "en": "Change Live KRC Controller Credentials [PRO]",
+        "ru": "Сменить логин и пароль онлайн-контроллера KRC [PRO]",
+        "de": "Zugangsdaten der Live-KRC-Steuerung ändern [PRO]",
+        "es": "Cambiar credenciales del controlador KRC en vivo [PRO]",
+        "it": "Cambia credenziali controller KRC in tempo reale [PRO]",
+        "tr": "Canlı KRC Kontrolcü Kimlik Bilgilerini Değiştir [PRO]"
+      }
+    },
+    {
+      "id": "krl.live.clearTrustedCertificates",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette"
+      ],
+      "scenario": "free/live-certificate-trust",
+      "titles": {
+        "en": "Clear Trusted Controller Certificates",
+        "ru": "Очистить доверенные сертификаты контроллеров",
+        "de": "Vertrauenswürdige Controller-Zertifikate löschen",
+        "es": "Borrar certificados de controlador de confianza",
+        "it": "Cancella certificati controller attendibili",
+        "tr": "Güvenilen Kontrolör Sertifikalarını Temizle"
+      }
+    },
+    {
+      "id": "krl.mirrorTrajectory",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-trajectory-transform",
+      "titles": {
+        "en": "Mirror Trajectory & Coordinates (6D Kinematics) [PRO]",
+        "ru": "Зеркалирование траектории и координат (6D) [PRO]",
+        "de": "Bahn- & Koordinatenspiegelung (6D) [PRO]",
+        "es": "Reflejar trayectoria y coordenadas (6D) [PRO]",
+        "it": "Specchia traiettoria e coordinate (6D) [PRO]",
+        "tr": "Yörünge ve Koordinat Aynalama (6D) [PRO]"
+      }
+    },
+    {
+      "id": "krl.batchShiftPoints",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-trajectory-transform",
+      "titles": {
+        "en": "Batch Shift Points (Tool/Base/Vector) [PRO]",
+        "ru": "Пакетное смещение точек (Tool/Base/Vector) [PRO]",
+        "de": "Punkte stapelweise verschieben (Tool/Base/Vektor) [PRO]",
+        "es": "Desplazamiento por lotes de puntos (Tool/Base/Vector) [PRO]",
+        "it": "Spostamento batch dei punti (Tool/Base/Vettore) [PRO]",
+        "tr": "Toplu Nokta Kaydırma (Tool/Base/Vektör) [PRO]"
+      }
+    },
+    {
+      "id": "krl.reverseTrajectory",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-trajectory-transform",
+      "titles": {
+        "en": "Reverse Motion Trajectory (Path Inversion) [PRO]",
+        "ru": "Реверс траектории движения [PRO]",
+        "de": "Bewegungsbahn umkehren [PRO]",
+        "es": "Invertir trayectoria de movimiento [PRO]",
+        "it": "Inverti traiettoria di movimento [PRO]",
+        "tr": "Ters Yörünge Yürütme [PRO]"
+      }
+    },
+    {
+      "id": "krl.renumberPoints",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-trajectory-transform",
+      "titles": {
+        "en": "Renumber Points & Synchronize .dat [PRO]",
+        "ru": "Перенумерация точек и синхронизация .dat [PRO]",
+        "de": "Punkte umnummerieren & .dat synchronisieren [PRO]",
+        "es": "Renumerar puntos y sincronizar .dat [PRO]",
+        "it": "Rinumera punti e sincronizza .dat [PRO]",
+        "tr": "Noktaları Yeniden Numaralandır ve .dat Eşitle [PRO]"
+      }
+    },
+    {
+      "id": "krl.toolBaseOverview",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/tool-base-and-svd-calibration",
+      "titles": {
+        "en": "Tool & Base Coordinate Overview (TOOL/BASE_DATA) [PRO]",
+        "ru": "Обзор координат Tool и Base (TOOL/BASE_DATA) [PRO]",
+        "de": "Tool- & Base-Koordinatenübersicht (TOOL/BASE_DATA) [PRO]",
+        "es": "Visión general de coordenadas Tool y Base (TOOL/BASE_DATA) [PRO]",
+        "it": "Panoramica coordinate Tool e Base (TOOL/BASE_DATA) [PRO]",
+        "tr": "Tool ve Base Koordinat Genel Bakış (TOOL/BASE_DATA) [PRO]"
+      }
+    },
+    {
+      "id": "krl.splitProgram",
+      "category": "KRL CAM",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-program-optimization",
+      "titles": {
+        "en": "Split Large CAM Program into Subprograms [PRO]",
+        "ru": "Разделить большую CAM-программу на подпрограммы [PRO]",
+        "de": "Großes CAM-Programm in Unterprogramme aufteilen [PRO]",
+        "es": "Dividir programa CAM grande en subprogramas [PRO]",
+        "it": "Dividi programma CAM di grandi dimensioni in sottoprogrammi [PRO]",
+        "tr": "Büyük CAM Programını Alt Programlara Böl [PRO]"
+      }
+    },
+    {
+      "id": "krl.linToCircArcFitting",
+      "category": "KRL CAM",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-program-optimization",
+      "titles": {
+        "en": "LIN → CIRC 3D Arc Fitting (Chordal Tolerance) [PRO]",
+        "ru": "Аппроксимация полилиний LIN → дуги CIRC (3D) [PRO]",
+        "de": "LIN → CIRC 3D-Kreisbogenanpassung (Sehnensoleranz) [PRO]",
+        "es": "Ajuste de arcos 3D LIN → CIRC (Tolerancia cordal) [PRO]",
+        "it": "Adattamento archi 3D LIN → CIRC (Tolleranza cordale) [PRO]",
+        "tr": "LIN → CIRC 3B Yay Uydurma (Kiriş Toleransı) [PRO]"
+      }
+    },
+    {
+      "id": "krl.radiusCompensation",
+      "category": "KRL CAM",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-program-optimization",
+      "titles": {
+        "en": "2D Contour Tool Radius Compensation (G41/G42) [PRO]",
+        "ru": "Коррекция 2D-контура на радиус инструмента (G41/G42) [PRO]",
+        "de": "2D-Kontur-Werkzeugradiuskorrektur (G41/G42) [PRO]",
+        "es": "Compensación de radio de herramienta 2D (G41/G42) [PRO]",
+        "it": "Compensazione raggio utensile profilo 2D (G41/G42) [PRO]",
+        "tr": "2B Kontur Takım Yarıçapı Telafisi (G41/G42) [PRO]"
+      }
+    },
+    {
+      "id": "krl.adjustVelocities",
+      "category": "KRL CAM",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/cam-trajectory-transform",
+      "titles": {
+        "en": "Batch Scale & Cap Program Velocities (.src/.dat) [PRO]",
+        "ru": "Пакетное масштабирование скоростей (.src/.dat) [PRO]",
+        "de": "Programmgeschwindigkeiten stapelweise skalieren & begrenzen (.src/.dat) [PRO]",
+        "es": "Escalar y limitar velocidades por lotes (.src/.dat) [PRO]",
+        "it": "Scala e limita velocità programma in batch (.src/.dat) [PRO]",
+        "tr": "Program Hızlarını Toplu Ölçekle ve Sınırla (.src/.dat) [PRO]"
+      }
+    },
+    {
+      "id": "krl.editStatusTurn",
+      "category": "KRL CAM",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/status-turn-and-arrays",
+      "titles": {
+        "en": "Visual Status (S) & Turn (T) Bitmask Editor [PRO]",
+        "ru": "Визуальный редактор битов Status (S) и Turn (T) [PRO]",
+        "de": "Visueller Status (S) & Turn (T) Bitmasken-Editor [PRO]",
+        "es": "Editor visual de máscaras de bits Status (S) y Turn (T) [PRO]",
+        "it": "Editor visuale maschere di bit Status (S) e Turn (T) [PRO]",
+        "tr": "Görsel Status (S) ve Turn (T) Bit Maskesi Düzenleyici [PRO]"
+      }
+    },
+    {
+      "id": "krl.arrayAssistant",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/status-turn-and-arrays",
+      "titles": {
+        "en": "KRL Array Assistant (1D/2D/3D Generator) [PRO]",
+        "ru": "Мастер создания массивов KRL (1D/2D/3D) [PRO]",
+        "de": "KRL-Array-Assistent (1D/2D/3D-Generator) [PRO]",
+        "es": "Asistente de matrices KRL (Generador 1D/2D/3D) [PRO]",
+        "it": "Assistente array KRL (Generatore 1D/2D/3D) [PRO]",
+        "tr": "KRL Dizi Sihirbazı (1B/2B/3B Oluşturucu) [PRO]"
+      }
+    },
+    {
+      "id": "krl.generateSetupSheet",
+      "category": "KRL CAM",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center",
+        "Editor Context"
+      ],
+      "scenario": "pro/reports-and-acceptance",
+      "titles": {
+        "en": "Generate Robot Setup Sheet (Rüstplan) [PRO]",
+        "ru": "Сформировать карту наладки (Setup Sheet / Rüstplan) [PRO]",
+        "de": "Roboter-Rüstplan erstellen (Setup Sheet) [PRO]",
+        "es": "Generar hoja de puesta a punto del robot (Setup Sheet / Rüstplan) [PRO]",
+        "it": "Genera scheda di attrezzaggio robot (Setup Sheet / Rüstplan) [PRO]",
+        "tr": "Robot Kurulum Formu Oluştur (Setup Sheet / Rüstplan) [PRO]"
+      }
+    },
+    {
+      "id": "krl.inspectWorkcellLayout",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/workcell-simulator-vcmx",
+      "titles": {
+        "en": "Inspect Workcell Simulator / VCMX Simulation Workcell (.vcmx / layout.rsc) [PRO]",
+        "ru": "Инспектор 3D-ячейки Workcell Simulator / Workcell Package (.vcmx / layout.rsc) [PRO]",
+        "de": "Workcell Simulator / VCMX Simulationszelle inspizieren (.vcmx / layout.rsc) [PRO]",
+        "es": "Inspeccionar celda de simulación Workcell Simulator / VCMX (.vcmx / layout.rsc) [PRO]",
+        "it": "Ispeziona cella di simulazione Workcell Simulator / VCMX (.vcmx / layout.rsc) [PRO]",
+        "tr": "Workcell Simulator / VCMX Simülasyon Hücresini İncele (.vcmx / layout.rsc) [PRO]"
+      }
+    },
+    {
+      "id": "krl.validateWorkcellSimulation",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/workcell-simulator-vcmx",
+      "titles": {
+        "en": "Validate & Auto-Repair Workcell Simulator VCMX Simulation (VCMX001-VCMX004) [PRO]",
+        "ru": "Аудит и авторемонт симуляции Workcell Simulator VCMX (VCMX001-VCMX004) [PRO]",
+        "de": "Workcell Simulator VCMX Simulation prüfen & reparieren (VCMX001-VCMX004) [PRO]",
+        "es": "Validar y reparar simulación Workcell Simulator VCMX (VCMX001-VCMX004) [PRO]",
+        "it": "Convalida e ripara simulazione Workcell Simulator VCMX (VCMX001-VCMX004) [PRO]",
+        "tr": "Workcell Simulator VCMX Simülasyonunu Doğrula ve Onar (VCMX001-VCMX004) [PRO]"
+      }
+    },
+    {
+      "id": "krl.exportWorkcellToKrl",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/workcell-simulator-vcmx",
+      "titles": {
+        "en": "Export Workcell Simulator VCMX Trajectories to KUKA KRL (.src/.dat) [PRO]",
+        "ru": "Экспорт траекторий Workcell Simulator VCMX в KUKA KRL (.src/.dat) [PRO]",
+        "de": "Workcell Simulator VCMX Bahnen nach KUKA KRL exportieren (.src/.dat) [PRO]",
+        "es": "Exportar trayectorias Workcell Simulator VCMX a KUKA KRL (.src/.dat) [PRO]",
+        "it": "Esporta traiettorie Workcell Simulator VCMX in KUKA KRL (.src/.dat) [PRO]",
+        "tr": "Workcell Simulator VCMX Yörüngelerini KUKA KRL'ye Aktar (.src/.dat) [PRO]"
+      }
+    },
+    {
+      "id": "krl.validateRsiXml",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/rsi-validator-and-codegen",
+      "titles": {
+        "en": "Validate KUKA.RobotSensorInterface (RSI) XML Configuration [PRO]",
+        "ru": "Проверить XML-конфигурацию KUKA.RobotSensorInterface (RSI) [PRO]",
+        "de": "KUKA.RobotSensorInterface (RSI) XML-Konfiguration prüfen [PRO]",
+        "es": "Validar configuración XML de KUKA.RobotSensorInterface (RSI) [PRO]",
+        "it": "Convalida configurazione XML KUKA.RobotSensorInterface (RSI) [PRO]",
+        "tr": "KUKA.RobotSensorInterface (RSI) XML Yapılandırmasını Doğrula [PRO]"
+      }
+    },
+    {
+      "id": "krl.generateRsiCode",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/rsi-validator-and-codegen",
+      "titles": {
+        "en": "Generate KUKA.RSI 4ms Real-Time KRL Driver & XML [PRO]",
+        "ru": "Сгенерировать 4 мс KRL-драйвер и XML для KUKA.RSI [PRO]",
+        "de": "KUKA.RSI 4ms Echtzeit-KRL-Treiber & XML generieren [PRO]",
+        "es": "Generar controlador KRL en tiempo real (4ms) y XML para KUKA.RSI [PRO]",
+        "it": "Genera driver KRL in tempo reale (4ms) e XML per KUKA.RSI [PRO]",
+        "tr": "KUKA.RSI 4ms Gerçek Zamanlı KRL Sürücüsü ve XML Oluştur [PRO]"
+      }
+    },
+    {
+      "id": "krl.importGcodeToKrl",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/gcode-svg-import",
+      "titles": {
+        "en": "Import CAM CNC G-Code (.nc/.gcode) or Vector SVG (.svg) to KRL [PRO]",
+        "ru": "Импорт CAM CNC G-Code (.nc/.gcode) и контуров SVG (.svg) в KRL [PRO]",
+        "de": "CAM CNC G-Code (.nc/.gcode) oder Vektor-SVG (.svg) nach KRL importieren [PRO]",
+        "es": "Importar CAM CNC G-Code (.nc/.gcode) o SVG vectorial (.svg) a KRL [PRO]",
+        "it": "Importa CAM CNC G-Code (.nc/.gcode) o SVG vettoriale (.svg) in KRL [PRO]",
+        "tr": "CAM CNC G-Code (.nc/.gcode) veya Vektör SVG'yi (.svg) KRL'ye Aktar [PRO]"
+      }
+    },
+    {
+      "id": "krl.generateVisionCalibration",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/vision-and-plc-export",
+      "titles": {
+        "en": "Generate 2D/3D Vision Hand-Eye Calibration Grid (9-Pose Pyramid) [PRO]",
+        "ru": "Мастер калибровки технического зрения Hand-Eye (9 точек) [PRO]",
+        "de": "2D/3D Vision Hand-Auge-Kalibrierungsraster generieren (9 Posen) [PRO]",
+        "es": "Generar cuadrícula de calibración Hand-Eye Vision 2D/3D (9 poses) [PRO]",
+        "it": "Genera griglia di calibrazione Vision Hand-Eye 2D/3D (9 pose) [PRO]",
+        "tr": "2D/3D Görüntü İşleme El-Göz Kalibrasyon Izgarası Oluştur (9 Poz) [PRO]"
+      }
+    },
+    {
+      "id": "krl.exportPlcTags",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/vision-and-plc-export",
+      "titles": {
+        "en": "Export PLC Fieldbus Tags (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+        "ru": "Экспорт тегов ПЛК (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+        "de": "SPS-Variablen exportieren (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+        "es": "Exportar etiquetas PLC (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+        "it": "Esporta tag PLC (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]",
+        "tr": "PLC Etiketlerini Dışa Aktar (Siemens TIA Portal XML / TwinCAT 3 GVL / CSV) [PRO]"
+      }
+    },
+    {
+      "id": "krl.inspectFieldbusTopology",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/fieldbus-topology-wvs",
+      "titles": {
+        "en": "Inspect Controller (.wvs) Bus Topology & KOP Catalogs [PRO]",
+        "ru": "Инспектор топологии шин и KOP опций Controller (.wvs) [PRO]",
+        "de": "Controller (.wvs) Bustopologie- und KOP-Inspektor [PRO]",
+        "es": "Inspector de topología de bus y opciones KOP de Controller (.wvs) [PRO]",
+        "it": "Ispettore topologia bus e opzioni KOP Controller (.wvs) [PRO]",
+        "tr": "Controller (.wvs) Veriyolu Topolojisi ve KOP Denetleyicisi [PRO]"
+      }
+    },
+    {
+      "id": "krl.syncPointsToDat",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/data-integrity-sync",
+      "titles": {
+        "en": "Auto-Sync Missing Points & Inline Forms to .dat [PRO]",
+        "ru": "Авто-синхронизация недостающих точек и Inline Forms в .dat [PRO]",
+        "de": "Fehlende Punkte und Inline-Formulare automatisch in .dat synchronisieren [PRO]",
+        "es": "Sincronización automática de puntos e Inline Forms faltantes en .dat [PRO]",
+        "it": "Sincronizzazione automatica punti mancanti e Inline Form in .dat [PRO]",
+        "tr": "Eksik Noktaları ve Satıriçi Formları .dat Dosyasına Otomatik Eşitle [PRO]"
+      }
+    },
+    {
+      "id": "krl.mcp.copyConfig",
+      "category": "KRL AI",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/mcp-config-copy",
+      "titles": {
+        "en": "Copy MCP Configuration (Cursor, Claude, Antigravity)",
+        "ru": "Копировать конфигурацию MCP (Cursor, Claude, Antigravity)",
+        "de": "Model Context Protocol (MCP) Konfiguration kopieren",
+        "es": "Copiar configuración de Model Context Protocol (MCP)",
+        "it": "Copia configurazione Model Context Protocol (MCP)",
+        "tr": "Model Context Protocol (MCP) Konfigürasyonunu Kopyala"
+      }
+    },
+    {
+      "id": "krl.mcp.status",
+      "category": "KRL AI",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/mcp-bridge-status",
+      "titles": {
+        "en": "Show MCP Bridge Status",
+        "ru": "Показать статус локального моста MCP",
+        "de": "Model Context Protocol (MCP) Status anzeigen",
+        "es": "Mostrar estado de Model Context Protocol (MCP)",
+        "it": "Mostra stato di Model Context Protocol (MCP)",
+        "tr": "Model Context Protocol (MCP) Durumunu Göster"
+      }
+    },
+    {
+      "id": "krl.openPointTableEditor",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/point-table-and-fk-ik",
+      "titles": {
+        "en": "Open KRL Point Table & FK/IK Live Editor (Tool/Base Recalculation) [PRO]",
+        "ru": "Открыть таблицу точек KRL и FK/IK редактор (Пересчет Tool/Base) [PRO]",
+        "de": "KRL-Punkttabelle & FK/IK Live-Editor öffnen (Tool/Base-Umrechnung) [PRO]",
+        "es": "Abrir tabla de puntos KRL y editor FK/IK en vivo (Recálculo Tool/Base) [PRO]",
+        "it": "Apri tabella punti KRL ed editor FK/IK live (Ricalcolo Tool/Base) [PRO]",
+        "tr": "KRL Nokta Tablosu ve Canlı FK/IK Düzenleyicisini Aç (Tool/Base Hesaplama) [PRO]"
+      }
+    },
+    {
+      "id": "krl.toggleProtectFolds",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/fold-tools",
+      "titles": {
+        "en": "Toggle Protect Folds Mode (Lock ;FOLD Interior)",
+        "ru": "Переключить режим защиты фолдов (Protect Folds)",
+        "de": "Protect-Folds-Modus umschalten (;FOLD-Inhalt sperren)",
+        "es": "Alternar modo Protect Folds (Bloquear interior de ;FOLD)",
+        "it": "Attiva/disattiva modalità Protect Folds (Blocca interno ;FOLD)",
+        "tr": "Protect Folds Modunu Aç/Kapat (;FOLD İçini Kilitle)"
+      }
+    },
+    {
+      "id": "krl.smartDuplicateMotionFold",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/smart-duplicate-and-path-point",
+      "titles": {
+        "en": "Smart Duplicate Motion Fold (Auto-Create New Point in .dat) [PRO]",
+        "ru": "Умное дублирование фолда движения (Авто-создание новой точки в .dat) [PRO]",
+        "de": "Bewegungs-Fold intelligent duplizieren (Neuen Punkt in .dat anlegen) [PRO]",
+        "es": "Duplicado inteligente de Fold de movimiento (Crear nuevo punto en .dat) [PRO]",
+        "it": "Duplicazione intelligente Fold di movimento (Crea nuovo punto in .dat) [PRO]",
+        "tr": "Akıllı Hareket Fold Kopyalama (.dat İçinde Yeni Nokta Oluştur) [PRO]"
+      }
+    },
+    {
+      "id": "krl.openKfdCommandDialog",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/kfd-command-dialog",
+      "titles": {
+        "en": "Insert / Edit KFD Inline Command Form (KRL Command Catalog) [PRO]",
+        "ru": "Вставить / Редактировать KFD Inline-форму (Каталог команд KRL) [PRO]",
+        "de": "KFD Inline-Formular einfügen / bearbeiten (KRL-Befehlskatalog) [PRO]",
+        "es": "Insertar / Editar formulario en línea KFD (Catálogo de comandos KRL) [PRO]",
+        "it": "Inserisci / Modifica modulo inline KFD (Catalogo comandi KRL) [PRO]",
+        "tr": "KFD Satıriçi Komut Formu Ekle / Düzenle (KRL Komut Kataloğu) [PRO]"
+      }
+    },
+    {
+      "id": "krl.insertPointOnPath",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/smart-duplicate-and-path-point",
+      "titles": {
+        "en": "Insert Point on Path at Distance (mm / %, LIN & CIRC SLERP) [PRO]",
+        "ru": "Вставить точку на траектории на расстоянии (мм / %, LIN и CIRC SLERP) [PRO]",
+        "de": "Punkt auf Bahn in Abstand einfügen (mm / %, LIN & CIRC SLERP) [PRO]",
+        "es": "Insertar punto en trayectoria a distancia (mm / %, LIN y CIRC SLERP) [PRO]",
+        "it": "Inserisci punto su traiettoria a distanza (mm / %, LIN & CIRC SLERP) [PRO]",
+        "tr": "Yörünge Üzerine Mesafede Nokta Ekle (mm / %, LIN & CIRC SLERP) [PRO]"
+      }
+    },
+    {
+      "id": "krl.analyzePointDeviations",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/smart-duplicate-and-path-point",
+      "titles": {
+        "en": "Analyze Point Deviation from Neighbours (Seam Jitter & Deflection) [PRO]",
+        "ru": "Анализ отклонения точек от соседей (Излом и смещение шва) [PRO]",
+        "de": "Punktabweichung zu Nachbarn analysieren (Naht-Jitter & Knickwinkel) [PRO]",
+        "es": "Analizar desviación de puntos respecto a vecinos [PRO]",
+        "it": "Analizza deviazione punti rispetto ai vicini [PRO]",
+        "tr": "Komşu Noktalardan Sapmayı Analiz Et [PRO]"
+      }
+    },
+    {
+      "id": "krl.calibrateBaseNPointSvd",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/tool-base-and-svd-calibration",
+      "titles": {
+        "en": "Calibrate Base from N Reference Points (Laser Tracker SVD Solver) [PRO]",
+        "ru": "Калибровка базы по N реперным точкам (Лазерный трекер / SVD) [PRO]",
+        "de": "Base-Kalibrierung über N Referenzpunkte (Lasertracker SVD-Solver) [PRO]",
+        "es": "Calibrar Base por N puntos de referencia (Laser Tracker SVD) [PRO]",
+        "it": "Calibra Base da N punti di riferimento (Laser Tracker SVD) [PRO]",
+        "tr": "N Referans Noktasından Base Kalibrasyonu (Lazer İzleyici SVD) [PRO]"
+      }
+    },
+    {
+      "id": "krl.convertKrcVkrc",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/vkrc-and-vass-suite",
+      "titles": {
+        "en": "Convert Program KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+        "ru": "Конвертер программ KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+        "de": "Programm konvertieren KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+        "es": "Convertir programa KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+        "it": "Converti programma KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]",
+        "tr": "Programı Dönüştür KRC <-> Volkswagen VKRC (Folge / UP + FK) [PRO]"
+      }
+    },
+    {
+      "id": "krl.semanticInterlockDiff",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "pro/vkrc-and-vass-suite",
+      "titles": {
+        "en": "Compare Backup Interlock Zones (mm Path Length) & Tech Points [PRO]",
+        "ru": "Сверка зон блокировок (длина в мм) и тех-точек с бэкапом [PRO]",
+        "de": "Backup-Verriegelungszonen (mm Bahnlänge) & Technologiepunkte vergleichen [PRO]",
+        "es": "Comparar zonas de enclavamiento (mm) y puntos tecnológicos con copia [PRO]",
+        "it": "Confronta zone di interblocco (mm) e punti tecnologici con backup [PRO]",
+        "tr": "Yedek Kilitleme Bölgelerini (mm Yörünge) ve Teknoloji Noktalarını Karşılaştır [PRO]"
+      }
+    },
+    {
+      "id": "krl.resolveDataIntegrity3Way",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/data-integrity-sync",
+      "titles": {
+        "en": "Synchronize 3-Way Motion Data Integrity (Fold <-> .DAT) [PRO]",
+        "ru": "Трехсторонняя синхронизация целостности точек (Fold <-> .DAT) [PRO]",
+        "de": "3-Wege Datenintegrität synchronisieren (Fold <-> .DAT) [PRO]",
+        "es": "Sincronizar integridad de datos en 3 vías (Fold <-> .DAT) [PRO]",
+        "it": "Sincronizza integrità dati a 3 vie (Fold <-> .DAT) [PRO]",
+        "tr": "3 Yönlü Veri Bütünlüğünü Eşitle (Fold <-> .DAT) [PRO]"
+      }
+    },
+    {
+      "id": "krl.vkrcIndustrialSuite",
+      "category": "KRL",
+      "tier": "pro",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "Control Center"
+      ],
+      "scenario": "pro/vkrc-and-vass-suite",
+      "titles": {
+        "en": "Volkswagen VKRC / VASS6 Industrial Automation Suite (WPS, Sammelmerker, Longtext, Controller Data Audit) [PRO]",
+        "ru": "Промышленный комбайн Volkswagen VKRC / VASS6 (A33 WPS, Sammelmerker, Longtext, Аудит данных контроллера) [PRO]",
+        "de": "Volkswagen VKRC / VASS6 Industrie-Suite (A33 WPS, Sammelmerker, Langtexte, Controller-Datenprüfung) [PRO]",
+        "es": "Suite industrial Volkswagen VKRC / VASS6 (A33 WPS, Sammelmerker, Longtext, Auditoría de datos del controlador) [PRO]",
+        "it": "Suite industriale Volkswagen VKRC / VASS6 (A33 WPS, Sammelmerker, Longtext, Audit dati controller) [PRO]",
+        "tr": "Volkswagen VKRC / VASS6 Endüstriyel Otomasyon Paketi (A33 WPS, Sammelmerker, Longtext, Denetleyici veri denetimi) [PRO]"
+      }
+    },
+    {
+      "id": "krl.checkForUpdates",
+      "category": "KRL",
+      "tier": "free",
+      "shortcut": null,
+      "where": [
+        "Command Palette",
+        "KUKA Sidebar",
+        "Control Center"
+      ],
+      "scenario": "free/support-and-telegram",
+      "titles": {
+        "en": "Check for Updates",
+        "ru": "Проверить обновления",
+        "de": "Nach Updates suchen",
+        "es": "Buscar actualizaciones",
+        "it": "Verifica aggiornamenti",
+        "tr": "Güncellemeleri Kontrol Et"
+      }
+    }
+  ]
+}

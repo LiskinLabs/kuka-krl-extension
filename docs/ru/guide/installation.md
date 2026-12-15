@@ -12,7 +12,7 @@ description: "Установка KRL Engineering Toolkit из VS Code Marketplac
 ### Установка из VS Code Marketplace или Open VSX
 1. Откройте VS Code (`Ctrl + Shift + X` — Расширения).
 2. Найдите **`KRL Engineering Toolkit`** (Liskin Labs) и нажмите **Install**.
-3. Для цеховых ПК без интернета скачайте `kuka-krl-extension-1.10.4.vsix` и выберите **Extensions `...` → Install from VSIX...** (перезагрузка не требуется).
+3. Для цеховых ПК без интернета скачайте `kuka-krl-extension-1.10.5.vsix` и выберите **Extensions `...` → Install from VSIX...** (перезагрузка не требуется).
 
 ### Запуск Control Center и выбор языка
 Откройте **Quick Actions** в панели **KUKA Commands** или выполните **`KRL: Открыть центр управления`** (`krl.openControlCenter`). Переключайте интерфейс между **6 языками** (`EN`, `RU`, `DE`, `ES`, `IT`, `TR`) прямо в шапке или через `krl.switchLanguage`.

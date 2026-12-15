@@ -12,7 +12,7 @@ Quickstart guide for installing, configuring, and activating **KRL Engineering T
 ### Install via VS Code Marketplace or Open VSX
 1. Open VS Code (`Ctrl + Shift + X` for Extensions).
 2. Search for **`KRL Engineering Toolkit`** (Liskin Labs) and click **Install**.
-3. For offline stations, download `kuka-krl-extension-1.10.4.vsix` and run **Extensions `...` → Install from VSIX...** (zero restart required).
+3. For offline stations, download `kuka-krl-extension-1.10.5.vsix` and run **Extensions `...` → Install from VSIX...** (zero restart required).
 
 ### Open KUKA Control Center & Choose Language
 Click **Quick Actions** in the left **KUKA Commands** tree or run **`KRL: Open Control Center`** (`krl.openControlCenter`). Switch live across **6 languages** (`EN`, `RU`, `DE`, `ES`, `IT`, `TR`) using the header selector or `krl.switchLanguage`.

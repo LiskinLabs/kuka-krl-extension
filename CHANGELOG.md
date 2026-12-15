@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.10.5] - 2026-12-15
+- **Diagnostics & Control-Flow Precision:**
+  - Fixed `HALT` handling so instructions after `HALT` remain reachable (execution resumes on Operator Start per KSS manuals), eliminating false `"Unreachable code after HALT"` diagnostics and false loop-exit warnings.
+- **Industrial Safety Linter & QuickFix Improvements:**
+  - Mode-guarded `$OV_PRO` overrides (`IF ($MODE_OP == #AUT) OR ($MODE_OP == #EX)`) no longer trigger false `krl-hardcoded-override` warnings or redundant guard QuickFixes.
+  - Background `sps.sub` checks ignore non-actuator error/status helpers (e.g., `Gripper_SetError*()`, `*_Status*()`).
+  - `LOAD_DATA[i].m` checks inspect controller `$config.dat` across both `KRC/R1/System/` and `ROBOTER/KRC/R1/System/` (with POSIX case-preserving resolution) so calibrated tools with `CM`/`J` do not raise false `krl-incomplete-dynamics` notices.
+  - Clarified `krl-cont-subcall-stop` messaging for spline (`SLIN`/`SPTP`/`SCIRC`/`C_SPL`) vs classic (`PTP`/`LIN`/`CIRC`) blending behavior.
+- **UI, Reporting, Hover Docs & Snippets:**
+  - Fixed collapsed `;FOLD` inline ErrorLens badges to reflect actual diagnostic severity (`[ERROR]`/`[WARN]`/`[INFO]`/`[HINT]`) and clarified active-file vs workspace-wide counts in the status bar tooltip.
+  - Corrected `path.longSegment` report tips (`> 50 mm` seam contour guidance).
+  - Aligned KRL hover docs (`PTP`, `SPTP`, `SLIN`, `SCIRC`, `B_AND`, `CHAR`, `ABS`, `TRIGGER`), system variables (`$ACC_AXIS*`, `$ACC_EXTAX*`, `$FLAG`, `$CYCFLAG`), `ATAN2(Y, X)` parameter ordering, structured subfield hover tooltips, and repaired placeholder escaping in KRL snippets.
+
 ## [1.10.4] - 2026-12-14
 - **Dodo Payments Checkout 14-day Pro Trial & anti-bypass hardening:**
   - Replaced local/offline `TRIAL-14D-*` trial issuance with Dodo Payments Checkout (`source: "vscode_trial"`), preventing local machine-marker resets or repeated offline trials without checkout; disabled automatic offline/Air-Gap 14-day trials (`silentIndustrialMode` / untrusted workspaces require a signed B2B `.lic` evaluation certificate).

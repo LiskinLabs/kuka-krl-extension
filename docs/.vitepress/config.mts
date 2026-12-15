@@ -67,7 +67,7 @@ const enCommandSidebar = [
   { text: 'EKI, RSI & VKRC (8)', link: '/guide/commands/eki-rsi-vkrc' },
   { text: 'MCP AI Bridge (2)', link: '/guide/commands/mcp-bridge' },
   { text: 'Licensing, Air-Gap & Support (21)', link: '/guide/commands/licensing-support' },
-  { text: 'Hidden, Removed & Portal-Only (9)', link: '/guide/commands/hidden-portal-commands' },
+  { text: 'Hidden, Removed & Portal-Only (8)', link: '/guide/commands/hidden-portal-commands' },
 ]
 
 const ruCommandSidebar = [
@@ -82,7 +82,7 @@ const ruCommandSidebar = [
   { text: 'EKI, RSI и VKRC (8)', link: '/ru/guide/commands/eki-rsi-vkrc' },
   { text: 'Мост MCP для ИИ (2)', link: '/ru/guide/commands/mcp-bridge' },
   { text: 'Лицензии, Air-Gap и поддержка (21)', link: '/ru/guide/commands/licensing-support' },
-  { text: 'Скрытые и Portal-Only команды (9)', link: '/ru/guide/commands/hidden-portal-commands' },
+  { text: 'Скрытые и Portal-Only команды (8)', link: '/ru/guide/commands/hidden-portal-commands' },
 ]
 
 export default defineConfig({
@@ -151,7 +151,7 @@ export default defineConfig({
         applicationCategory: 'DeveloperApplication',
         applicationSubCategory: 'Industrial Robotics IDE Extension',
         operatingSystem: 'Windows, macOS, Linux (Visual Studio Code)',
-        softwareVersion: '1.10.3',
+        softwareVersion: '1.10.6',
         url: canonicalUrl,
         downloadUrl: 'https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension',
         installUrl: 'https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension',
@@ -217,7 +217,7 @@ export default defineConfig({
             },
             {
               q: 'Есть ли бесплатная версия для редактора KRL в VS Code?',
-              a: 'Да. Бесплатная редакция Community включает 60 активных команд: подсветку KRL, IntelliSense по системным переменным KSS, навигацию F12/References, Error Lens, линтер PB15142, 6D-калькулятор фреймов, фолдинг и локальный MCP-конфиг. Также доступен 14-дневный Pro Trial ($0 сегодня через Dodo Checkout).',
+              a: 'Да. Бесплатная редакция Community включает 61 активную команду: подсветку KRL, IntelliSense по системным переменным KSS, навигацию F12/References, Error Lens, линтер PB15142, 6D-калькулятор фреймов, фолдинг, запрос B2B-счёта Dodo и локальный MCP-конфиг. При первой установке автоматически запускается 14-дневный Pro Trial (все 71 Pro-инструмента без привязки карты, с автоматическим возвратом в Free на 15-й день).',
             },
           ]
         : [
@@ -235,7 +235,7 @@ export default defineConfig({
             },
             {
               q: 'Is there a free VS Code extension for KUKA KRL?',
-              a: 'Yes. The free Community edition includes 60 active commands: KRL syntax highlighting, KSS system variable IntelliSense, Go to Definition, Error Lens, PB15142 Tech ILF linter, ;FOLD tools, 6D Frame Calculator, and Git line history, plus a 14-day Pro Trial ($0 due today via Dodo Checkout).',
+              a: 'Yes. The free Community edition includes 61 active commands: KRL syntax highlighting, KSS system variable IntelliSense, Go to Definition, Error Lens, PB15142 Tech ILF linter, ;FOLD tools, 6D Frame Calculator, Git line history, and Dodo B2B quote requests. Fresh installations also include an automatic card-free 14-day Pro Trial of all 71 Pro tools that automatically returns to Free on day 15.',
             },
           ]
 
@@ -385,7 +385,7 @@ export default defineConfig({
           { text: 'Commands', link: '/guide/command-reference' },
           { text: 'Showcase', link: '/guide/media-gallery' },
           { text: 'Changelog', link: '/guide/changelog' },
-          { text: 'Buy Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Den&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Buy Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Den&singlePage=true&showDiscounts=true' },
           { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' },
         ],
         sidebar: [
@@ -399,7 +399,7 @@ export default defineConfig({
             ],
           },
           {
-            text: 'Engineering Workflows (v1.10.3)',
+            text: 'Engineering Workflows (v1.10.6)',
             items: [
               { text: 'Diagnostics, Error Lens & PB15142', link: '/guide/diagnostics' },
               { text: 'Live Controller, Sync & Compile Gate', link: '/guide/scada-live-monitor' },
@@ -421,7 +421,7 @@ export default defineConfig({
             text: 'Showcase & Releases',
             items: [
               { text: 'Media Gallery (55 Suites / 192 Assets)', link: '/guide/media-gallery' },
-              { text: 'Changelog (v1.9.32 → v1.10.3)', link: '/guide/changelog' },
+              { text: 'Changelog (v1.9.32 → v1.10.6)', link: '/guide/changelog' },
               { text: 'Full Features Wiki', link: '/guide/features' },
               { text: 'Community Features (Free)', link: '/guide/community-features' },
               { text: 'Pro & Industrial Features', link: '/guide/pro-features' },
@@ -448,7 +448,7 @@ export default defineConfig({
           { text: 'Команды', link: '/ru/guide/command-reference' },
           { text: 'Витрина', link: '/ru/guide/media-gallery' },
           { text: 'Релизы', link: '/ru/guide/changelog' },
-          { text: 'Купить Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dru&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Купить Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dru&singlePage=true&showDiscounts=true' },
           { text: 'Портал', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' },
         ],
         sidebar: [
@@ -462,7 +462,7 @@ export default defineConfig({
             ],
           },
           {
-            text: 'Инженерные комплексы v1.10.5',
+            text: 'Инженерные комплексы v1.10.6',
             items: [
               { text: 'Диагностика, Error Lens и PB15142', link: '/ru/guide/diagnostics' },
               { text: 'Онлайн-монитор, Sync и Compile Gate', link: '/ru/guide/scada-live-monitor' },
@@ -484,7 +484,7 @@ export default defineConfig({
             text: 'Витрина и релизы',
             items: [
               { text: 'Медиа-галерея (55 сценариев / 192 файла)', link: '/ru/guide/media-gallery' },
-              { text: 'История версий (v1.9.32 → v1.10.3)', link: '/ru/guide/changelog' },
+              { text: 'История версий (v1.9.32 → v1.10.6)', link: '/ru/guide/changelog' },
               { text: 'Полная энциклопедия функций', link: '/ru/guide/features' },
               { text: 'Бесплатные функции (Community)', link: '/ru/guide/community-features' },
               { text: 'Промышленные Pro-функции', link: '/ru/guide/pro-features' },
@@ -511,14 +511,14 @@ export default defineConfig({
           { text: 'Medya Galerisi', link: '/tr/guide/media-gallery' },
           { text: 'Canlı Monitör', link: '/tr/guide/scada-live-monitor' },
           { text: 'Wiki', link: '/tr/guide/features' },
-          { text: 'Pro Al', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Pro Al', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true' },
           { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' },
         ],
         sidebar: [
           {
             text: 'Başlangıç',
             items: [
-              { text: 'Giriş (v1.10.3)', link: '/tr/guide/' },
+              { text: 'Giriş (v1.10.6)', link: '/tr/guide/' },
               { text: 'Kurulum ve Ayarlar', link: '/tr/guide/installation' },
               { text: 'Tüm 140 Komut ve Medya', link: '/tr/guide/command-reference' },
               { text: 'Medya Galerisi (192 Dosya)', link: '/tr/guide/media-gallery' },
@@ -526,7 +526,7 @@ export default defineConfig({
             ],
           },
           {
-            text: 'v1.10.5 Mühendislik Paketleri',
+            text: 'v1.10.6 Mühendislik Paketleri',
             items: [
               { text: 'Canlı Kontrolör İzleyici ve Telemetri', link: '/tr/guide/scada-live-monitor' },
               { text: 'Nokta Tablosu ve .DAT Senkronizasyonu', link: '/tr/guide/point-synchronizer' },
@@ -572,14 +572,14 @@ export default defineConfig({
           { text: 'Mediengalerie', link: '/de/guide/media-gallery' },
           { text: 'Live Monitor', link: '/de/guide/scada-live-monitor' },
           { text: 'Wiki', link: '/de/guide/features' },
-          { text: 'Pro kaufen', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dde&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Pro kaufen', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dde&singlePage=true&showDiscounts=true' },
           { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' },
         ],
         sidebar: [
           {
             text: 'Erste Schritte',
             items: [
-              { text: 'Einführung (v1.10.3)', link: '/de/guide/' },
+              { text: 'Einführung (v1.10.6)', link: '/de/guide/' },
               { text: 'Installation & Einrichtung', link: '/de/guide/installation' },
               { text: 'Alle 140 Befehle & Medien', link: '/de/guide/command-reference' },
               { text: 'Mediengalerie (192 Dateien)', link: '/de/guide/media-gallery' },
@@ -587,7 +587,7 @@ export default defineConfig({
             ],
           },
           {
-            text: 'v1.10.5 Engineering Suites',
+            text: 'v1.10.6 Engineering Suites',
             items: [
               { text: 'Live Controller Monitor & Telemetrie', link: '/de/guide/scada-live-monitor' },
               { text: 'Punkttabelle & .DAT-Synchronisation', link: '/de/guide/point-synchronizer' },
@@ -633,14 +633,14 @@ export default defineConfig({
           { text: 'Galería Media', link: '/es/guide/media-gallery' },
           { text: 'Monitor', link: '/es/guide/scada-live-monitor' },
           { text: 'Wiki', link: '/es/guide/features' },
-          { text: 'Comprar Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Des&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Comprar Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Des&singlePage=true&showDiscounts=true' },
           { text: 'Portal', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' },
         ],
         sidebar: [
           {
             text: 'Primeros Pasos',
             items: [
-              { text: 'Introducción (v1.10.3)', link: '/es/guide/' },
+              { text: 'Introducción (v1.10.6)', link: '/es/guide/' },
               { text: 'Instalación y Configuración', link: '/es/guide/installation' },
               { text: 'Todos los 140 Comandos', link: '/es/guide/command-reference' },
               { text: 'Galería Multimedia (192)', link: '/es/guide/media-gallery' },
@@ -648,7 +648,7 @@ export default defineConfig({
             ],
           },
           {
-            text: 'v1.10.5 Suites de Ingeniería',
+            text: 'v1.10.6 Suites de Ingeniería',
             items: [
               { text: 'Monitor en Vivo y Telemetría', link: '/es/guide/scada-live-monitor' },
               { text: 'Tabla de Puntos y Sincronizador .DAT', link: '/es/guide/point-synchronizer' },
@@ -694,14 +694,14 @@ export default defineConfig({
           { text: 'Galleria Media', link: '/it/guide/media-gallery' },
           { text: 'Live Monitor', link: '/it/guide/scada-live-monitor' },
           { text: 'Wiki', link: '/it/guide/features' },
-          { text: 'Acquista Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30' },
+          { text: 'Acquista Pro', link: 'https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true' },
           { text: 'Portale', link: 'https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1' },
         ],
         sidebar: [
           {
             text: 'Guida Introduttiva',
             items: [
-              { text: 'Introduzione (v1.10.3)', link: '/it/guide/' },
+              { text: 'Introduzione (v1.10.6)', link: '/it/guide/' },
               { text: 'Installazione e Configurazione', link: '/it/guide/installation' },
               { text: 'Tutti i 140 Comandi e Media', link: '/it/guide/command-reference' },
               { text: 'Galleria Media (192 File)', link: '/it/guide/media-gallery' },
@@ -709,7 +709,7 @@ export default defineConfig({
             ],
           },
           {
-            text: 'v1.10.5 Suite Ingegneristiche',
+            text: 'v1.10.6 Suite Ingegneristiche',
             items: [
               { text: 'Live Monitor e Telemetria', link: '/it/guide/scada-live-monitor' },
               { text: 'Tabella Punti e Sincronizzatore .DAT', link: '/it/guide/point-synchronizer' },

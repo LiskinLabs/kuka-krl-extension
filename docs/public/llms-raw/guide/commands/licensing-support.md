@@ -5,7 +5,7 @@ description: "Command reference for Licensing, Air-Gap & Support: invocation pat
 
 # Licensing, Air-Gap & Support
 
-This domain covers **21 commands** (18 active, 3 hidden/removed/portal-only) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **21 commands** (19 active, 2 hidden/removed/portal-only) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## free/licensing-and-trial
 

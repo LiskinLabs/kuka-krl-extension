@@ -301,7 +301,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         {
           id: 'live-sync-compile-gate',
           label: 'Live Sync & Gate',
-          caption: 'Двусторонняя синхронизация с VRC, Diff-деплой с SPOC, SHA-256 и KSS Compile Gate (v1.10.3)',
+          caption: 'Двусторонняя синхронизация с VRC, Diff-деплой с SPOC, SHA-256 и KSS Compile Gate (v1.10.6)',
           src: '/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif',
           alt: 'Двусторонняя синхронизация с виртуальным контроллером и KSS Compile Gate'
         },
@@ -649,7 +649,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ год',
           periodMonth: '/ мес',
-          description: 'Все Pro-модули для пусконаладки и аудита. 14 дней за $0 сегодня через Dodo Checkout.',
+          description: 'Все 71 Pro-модуль для пусконаладки и аудита. Первые 14 дней бесплатно без карты (затем автопереход в Free).',
           features: [
             'Аудит Advance Run, BRAKE, VASS 26 и автоисправление',
             'Сравнение .zip бэкапов и 6D-дельты точек E6POS',
@@ -705,7 +705,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Кабинет и счета Dodo'
       },
       promoFootnote:
-        'Для первых оплат действует промокод LAUNCH30 (−30% только на первый период оплаты: 1-й месяц / 1-й год или Lifetime, применяется автоматически). Единая мировая цена в USD; суммы в EUR, RUB и TRY приведены справочно.',
+        'Единая глобальная цена в USD; суммы в EUR, RUB и TRY приведены справочно. Оплата, налоги, инвойсы и EU VAT 0% обрабатываются официально через Merchant of Record Dodo Payments.',
       procurement: {
         eyebrow: 'Для компаний и отделов закупок',
         heading: 'Закупка для команды или юридического лица',
@@ -809,20 +809,20 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Закрыть окно',
       closeBtn: 'Закрыть',
-      trialTitle: '14-дневный бесплатный доступ к Pro ($0 сегодня)',
-      trialSubtitle: 'Все 71 Pro-инструментов открываются на 14 дней через Dodo Checkout ($0 к оплате сегодня, отмена в 1 клик).',
+      trialTitle: 'Автоматический 14-дневный доступ к Pro (без карты)',
+      trialSubtitle: 'Все 71 Pro-инструмент открываются сразу при первой установке на 14 дней. На 15-й день расширение само вернётся в бесплатный режим Free.',
       trialSteps: [
         {
           step: '1. Установите расширение',
-          text: 'Откройте Visual Studio Code и установите KRL Engineering Toolkit из Marketplace.'
+          text: 'Откройте Visual Studio Code и установите KRL Engineering Toolkit из Marketplace или Open VSX.'
         },
         {
-          step: '2. Нажмите иконку KUKA слева',
-          text: 'Выберите в боковом меню Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial ($0 today).'
+          step: '2. Откройте любой KUKA KRL проект',
+          text: 'При открытии первого .src/.dat файла или бэкапа автоматически запустится 14-дневный Pro Trial — без карты и оформления подписок.'
         },
         {
-          step: '3. Оформите $0 триал в Dodo и вставьте ключ',
-          text: 'В подтверждении оплаты за $0 придёт письмо с ключом — вставьте его через Support & Service -> Activate Pro License.'
+          step: '3. Автовозврат в Free или B2B-счёт',
+          text: 'После 14 дней останется бесплатная редакция Community (61 команда). Для компании запросите официальный B2B-счёт Dodo (krl.requestCorporateInvoice).'
         }
       ],
       trialOpenVsCode: 'Открыть в VS Code',
@@ -873,7 +873,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         {
           id: 'live-sync-compile-gate',
           label: 'Live Sync & Gate',
-          caption: 'Two-way VRC Sync, SPOC Diff-Deploy, SHA-256 readback, and KSS Compile Gate (v1.10.3)',
+          caption: 'Two-way VRC Sync, SPOC Diff-Deploy, SHA-256 readback, and KSS Compile Gate (v1.10.6)',
           src: '/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif',
           alt: 'Two-way live sync and KSS Compile Gate inside Visual Studio Code'
         },
@@ -1197,7 +1197,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ year',
           periodMonth: '/ mo',
-          description: 'Full Pro commissioning and diagnostics suite. Includes a 14-day free trial ($0 due today via Dodo Checkout).',
+          description: 'Full Pro commissioning and diagnostics suite. Starts with an automatic 14-day Pro trial on first install (no card, auto-reverts to Free).',
           features: [
             'Advance Run, BRAKE, VASS 26 & Diff auto-repair',
             'Zero-unpack .zip backup diff & 6D E6POS deltas',
@@ -1253,7 +1253,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Dodo Customer Portal'
       },
       promoFootnote:
-        'Launch code LAUNCH30 (−30% on your first billing cycle only: 1st month, 1st year, or one-time Lifetime) is applied automatically at checkout. Unified global USD pricing; EUR/RUB/TRY figures are indicative.',
+        'Unified global USD pricing; EUR/RUB/TRY figures are indicative. All card/bank checkouts, tax receipts, and EU VAT 0% B2B invoices are processed officially by Dodo Payments (Merchant of Record).',
       procurement: {
         eyebrow: 'B2B & Procurement',
         heading: 'Purchasing for a team or legal entity',
@@ -1357,20 +1357,20 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Close dialog',
       closeBtn: 'Close',
-      trialTitle: '14-day free Pro trial ($0 due today)',
-      trialSubtitle: 'Evaluate all 71 Pro modules for 14 days via Dodo Checkout ($0 due today, cancel in 1 click anytime).',
+      trialTitle: 'Automatic 14-day Pro trial (No card required)',
+      trialSubtitle: 'All 71 Pro modules unlock automatically on first install for 14 days, then seamlessly transition back to Free Community on day 15.',
       trialSteps: [
         {
           step: '1. Install the extension',
-          text: 'Install KRL Engineering Toolkit from the VS Code Marketplace.'
+          text: 'Install KRL Engineering Toolkit from VS Code Marketplace or Open VSX.'
         },
         {
-          step: '2. Click KUKA icon in left sidebar',
-          text: 'Select Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.'
+          step: '2. Open any KUKA KRL workspace',
+          text: 'Your 14-day Pro trial starts automatically on first install — zero checkout or credit card required.'
         },
         {
-          step: '3. Complete $0 Dodo Checkout & paste key',
-          text: 'Copy your trial key from the confirmation email and paste it via Support & Service -> Activate Pro License.'
+          step: '3. Keep Community Free or request a B2B quote',
+          text: 'On day 15 it reverts automatically to Free Community (61 commands). Request an employer B2B invoice anytime via KUKA Control Center (krl.requestCorporateInvoice).'
         }
       ],
       trialOpenVsCode: 'Open in VS Code',
@@ -1421,7 +1421,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         {
           id: 'live-sync-compile-gate',
           label: 'Live Sync & Gate',
-          caption: 'Bidirektionaler VRC-Sync, SPOC-Diff-Deploy, SHA-256 und KSS Compile Gate (v1.10.3)',
+          caption: 'Bidirektionaler VRC-Sync, SPOC-Diff-Deploy, SHA-256 und KSS Compile Gate (v1.10.6)',
           src: '/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif',
           alt: 'Bidirektionaler Live-Sync und KSS Compile Gate in Visual Studio Code'
         },
@@ -1735,7 +1735,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ Jahr',
           periodMonth: '/ Monat',
-          description: 'Alle Pro-Werkzeuge für Inbetriebnahme und Audit. 14 Tage kostenlos testen ($0 heute fällig via Dodo Checkout).',
+          description: 'Alle Pro-Werkzeuge für Inbetriebnahme und Audit. Automatischer 14-Tage-Pro-Test bei Erstinstallation (ohne Karte, danach automatisch Free).',
           features: [
             'Vorlaufstopp-, BRAKE-, VASS-26- & Diff-Reparatur',
             '.zip Backup-Diff ohne Entpacken & 6D-Deltas',
@@ -1791,7 +1791,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Dodo Kundenportal'
       },
       promoFootnote:
-        'Der Einführungscode LAUNCH30 (−30 % ausschließlich auf den ersten Abrechnungszyklus: 1. Monat, 1. Jahr oder Lifetime) wird im Checkout automatisch angewendet. Einheitlicher globaler USD-Tarif; EUR/RUB/TRY sind Richtwerte.',
+        'Einheitlicher globaler USD-Tarif; EUR/RUB/TRY sind Richtwerte. Abrechnung, Steuerbelege und EU-Reverse-Charge (0 % USt.) erfolgen offiziell über Dodo Payments (Merchant of Record).',
       procurement: {
         eyebrow: 'B2B & Einkauf',
         heading: 'Beschaffung für Teams und Unternehmen',
@@ -1894,12 +1894,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Dialog schließen',
       closeBtn: 'Schließen',
-      trialTitle: '14 Tage Pro kostenlos testen ($0 heute fällig)',
-      trialSubtitle: 'Alle 71 Pro-Module 14 Tage lang über Dodo Checkout testen ($0 heute fällig, jederzeit per 1-Klick kündbar).',
+      trialTitle: 'Automatischer 14-Tage-Pro-Test (ohne Kreditkarte)',
+      trialSubtitle: 'Alle 71 Pro-Module starten bei Erstinstallation 14 Tage lang automatisch und wechseln an Tag 15 nahtlos zurück zu Free.',
       trialSteps: [
-        { step: '1. Erweiterung installieren', text: 'Installieren Sie KRL Engineering Toolkit über den VS Code Marketplace.' },
-        { step: '2. KUKA-Symbol links anklicken', text: 'Wählen Sie Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.' },
-        { step: '3. $0-Checkout abschließen & Schlüssel einfügen', text: 'Kopieren Sie den Schlüssel aus Ihrer Bestätigungs-E-Mail und fügen Sie ihn unter Support & Service -> Activate Pro License ein.' }
+        { step: '1. Erweiterung installieren', text: 'Installieren Sie KRL Engineering Toolkit über VS Code Marketplace oder Open VSX.' },
+        { step: '2. Beliebiges KUKA-KRL-Projekt öffnen', text: 'Beim ersten Start wird die 14-tägige Pro-Testphase automatisch aktiviert — ohne Karte und ohne Checkout.' },
+        { step: '3. Kostenlos weiterarbeiten oder B2B-Angebot anfordern', text: 'Ab Tag 15 bleibt Community Free (61 Befehle) aktiv. B2B-Rechnungen über Dodo Payments jederzeit via krl.requestCorporateInvoice.' }
       ],
       trialOpenVsCode: 'In VS Code öffnen',
       trialGotIt: 'Verstanden',
@@ -1949,7 +1949,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         {
           id: 'live-sync-compile-gate',
           label: 'Live Sync & Gate',
-          caption: 'Çift yönlü VRC eşitleme, SPOC Diff-Deploy, SHA-256 ve KSS Compile Gate (v1.10.3)',
+          caption: 'Çift yönlü VRC eşitleme, SPOC Diff-Deploy, SHA-256 ve KSS Compile Gate (v1.10.6)',
           src: '/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif',
           alt: 'Visual Studio Code içinde canlı VRC eşitleme ve KSS Compile Gate'
         },
@@ -2263,7 +2263,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ yıl',
           periodMonth: '/ ay',
-          description: 'Devreye alma ve denetim için tüm Pro araçlar. Dodo Checkout ile bugün $0 ödeyerek 14 gün ücretsiz deneyin.',
+          description: 'Devreye alma ve denetim için tüm 71 Pro modül. İlk kurulumda kartsız otomatik 14 gün Pro başlar, sonra Free sürüme döner.',
           features: [
             'Advance Run, BRAKE, VASS 26 ve Diff onarımı',
             'Çıkarmadan .zip yedek farkı ve 6D E6POS deltası',
@@ -2319,7 +2319,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Dodo Müşteri Portalı'
       },
       promoFootnote:
-        'LAUNCH30 (−%30 yalnızca ilk fatura dönemi: ilk ay, ilk yıl veya Lifetime için) ödeme sayfasında otomatik uygulanır. Tüm dünyada tek USD tarifesi; EUR/RUB/TRY bilgi amaçlıdır.',
+        'Tüm dünyada tek USD tarifesi; EUR/RUB/TRY bilgi amaçlıdır. Ödeme, vergi ve %0 AB KDV B2B faturaları resmi Merchant of Record Dodo Payments tarafından işlenir.',
       procurement: {
         eyebrow: 'B2B ve Satın Alma',
         heading: 'Ekip veya tüzel kişi adına satın alma',
@@ -2422,12 +2422,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Pencereyi kapat',
       closeBtn: 'Kapat',
-      trialTitle: '14 günlük ücretsiz Pro denemesi (Bugün $0)',
-      trialSubtitle: 'Tüm 71 Pro modülünü Dodo Checkout ile 14 gün ücretsiz deneyin (bugün $0 ödenir, istediğiniz an tek tıkla iptal).',
+      trialTitle: 'Otomatik 14 günlük Pro denemesi (Kart gerekmez)',
+      trialSubtitle: 'Tüm 71 Pro modülü ilk kurulumda 14 gün otomatik açılır; 15. günde kendiliğinden ücretsiz Community sürümüne döner.',
       trialSteps: [
-        { step: '1. Eklentiyi kurun', text: 'VS Code Marketplace üzerinden KRL Engineering Toolkit’i kurun.' },
-        { step: '2. Soldaki KUKA simgesine tıklayın', text: 'Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today seçin.' },
-        { step: '3. $0 Dodo adımını tamamlayın ve anahtarı girin', text: 'E-postanıza gelen deneme anahtarını Support & Service -> Activate Pro License içine yapıştırın.' }
+        { step: '1. Eklentiyi kurun', text: 'VS Code Marketplace veya Open VSX üzerinden KRL Engineering Toolkit’i kurun.' },
+        { step: '2. Herhangi bir KUKA KRL projesi açın', text: 'İlk .src/.dat veya yedek açıldığında 14 günlük Pro denemesi kart bilgisi gerekmeden otomatik başlar.' },
+        { step: '3. Ücretsiz devam edin veya Dodo B2B teklif alın', text: '15. günde otomatik olarak Free (61 komut) aktif kalır. İstediğiniz zaman Control Center üzerinden Dodo B2B faturası talep edin.' }
       ],
       trialOpenVsCode: 'VS Code’da Aç',
       trialGotIt: 'Anladım',
@@ -2477,7 +2477,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         {
           id: 'live-sync-compile-gate',
           label: 'Live Sync & Gate',
-          caption: 'Sincronización VRC bidireccional, Diff-Deploy SPOC, SHA-256 y KSS Compile Gate (v1.10.3)',
+          caption: 'Sincronización VRC bidireccional, Diff-Deploy SPOC, SHA-256 y KSS Compile Gate (v1.10.6)',
           src: '/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif',
           alt: 'Sincronización en vivo VRC y KSS Compile Gate en Visual Studio Code'
         },
@@ -2791,7 +2791,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ año',
           periodMonth: '/ mes',
-          description: 'Suite Pro completa para puesta en marcha. Prueba gratuita de 14 días ($0 hoy vía Dodo Checkout).',
+          description: 'Suite Pro completa para puesta en marcha. Prueba Pro automática de 14 días al instalar (sin tarjeta, vuelve a Free).',
           features: [
             'Auditoría Advance Run, BRAKE, VASS 26 y reparación Diff',
             'Diff de backups .zip sin extraer y deltas 6D E6POS',
@@ -2847,7 +2847,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Portal Dodo Payments'
       },
       promoFootnote:
-        'El código LAUNCH30 (−30 % solo en el primer ciclo de facturación: 1.er mes, 1.er año o compra única Lifetime) se aplica automáticamente al pagar. Tarifa global única en USD; los importes en EUR/RUB/TRY son orientativos.',
+        'Tarifa global única en USD; los importes en EUR/RUB/TRY son orientativos. Cobros, recibos fiscales y facturas B2B IVA 0% son procesados por Dodo Payments (Merchant of Record).',
       procurement: {
         eyebrow: 'Empresas y compras',
         heading: 'Compra para equipos o personas jurídicas',
@@ -2950,12 +2950,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Cerrar ventana',
       closeBtn: 'Cerrar',
-      trialTitle: 'Prueba gratuita Pro de 14 días ($0 hoy)',
-      trialSubtitle: 'Pruebe los 71 módulos Pro durante 14 días con Dodo Checkout ($0 a pagar hoy, cancele en 1 clic).',
+      trialTitle: 'Prueba Pro automática de 14 días (sin tarjeta)',
+      trialSubtitle: 'Los 71 módulos Pro se activan automáticamente durante 14 días tras instalar; el día 15 regresa automáticamente al plan gratuito.',
       trialSteps: [
-        { step: '1. Instale la extensión', text: 'Instale KRL Engineering Toolkit desde VS Code Marketplace.' },
-        { step: '2. Haga clic en el icono KUKA', text: 'En la barra izquierda elija Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.' },
-        { step: '3. Complete el paso de $0 y pegue su clave', text: 'Copie la clave del correo de confirmación e introdúzcala en Support & Service -> Activate Pro License.' }
+        { step: '1. Instale la extensión', text: 'Instale KRL Engineering Toolkit desde VS Code Marketplace o Open VSX.' },
+        { step: '2. Abra cualquier proyecto KUKA KRL', text: 'Al abrir su primer módulo o backup se inicia automáticamente la prueba Pro de 14 días sin tarjeta ni suscripción.' },
+        { step: '3. Continúe gratis o solicite factura B2B', text: 'Al finalizar pasa a Free Community (61 comandos). Puede generar presupuesto B2B Dodo en cualquier momento (krl.requestCorporateInvoice).' }
       ],
       trialOpenVsCode: 'Abrir en VS Code',
       trialGotIt: 'Entendido',
@@ -3005,7 +3005,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         {
           id: 'live-sync-compile-gate',
           label: 'Live Sync & Gate',
-          caption: 'Sync VRC bidirezionale, Diff-Deploy SPOC, SHA-256 e KSS Compile Gate (v1.10.3)',
+          caption: 'Sync VRC bidirezionale, Diff-Deploy SPOC, SHA-256 e KSS Compile Gate (v1.10.6)',
           src: '/media/v1103/pro/live-sync-deploy-compile-gate/live_sync_deploy_compile_gate.gif',
           alt: 'Sync live VRC e KSS Compile Gate in Visual Studio Code'
         },
@@ -3319,7 +3319,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ anno',
           periodMonth: '/ mese',
-          description: 'Suite Pro completa per avviamento e audit. Prova gratuita di 14 giorni ($0 oggi con Dodo Checkout).',
+          description: 'Suite Pro completa per avviamento e audit. Prova Pro automatica di 14 giorni alla prima installazione (senza carta).',
           features: [
             'Audit Advance Run, BRAKE, VASS 26 e fix Diff',
             'Diff backup .zip senza estrarre e delta 6D E6POS',
@@ -3375,7 +3375,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Portale Dodo Payments'
       },
       promoFootnote:
-        'Il codice LAUNCH30 (−30% solo sul primo ciclo di fatturazione: 1° mese, 1° anno o acquisto unico Lifetime) viene applicato automaticamente al checkout. Tariffa globale unica in USD; gli importi EUR/RUB/TRY sono indicativi.',
+        'Tariffa globale unica in USD; gli importi EUR/RUB/TRY sono indicativi. Pagamenti, ricevute fiscali e fatture B2B IVA 0% gestiti ufficialmente da Dodo Payments (Merchant of Record).',
       procurement: {
         eyebrow: 'Aziende e acquisti',
         heading: 'Acquisto per team o aziende',
@@ -3478,12 +3478,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Chiudi finestra',
       closeBtn: 'Chiudi',
-      trialTitle: 'Prova gratuita Pro di 14 giorni ($0 oggi)',
-      trialSubtitle: 'Valuta tutti i 71 moduli Pro per 14 giorni con Dodo Checkout ($0 dovuti oggi, disdetta in 1 clic).',
+      trialTitle: 'Prova Pro automatica di 14 giorni (senza carta)',
+      trialSubtitle: 'Tutti i 71 moduli Pro si attivano automaticamente per 14 giorni alla prima installazione e tornano al piano Free dal 15° giorno.',
       trialSteps: [
-        { step: '1. Installa l’estensione', text: 'Installa KRL Engineering Toolkit dal VS Code Marketplace.' },
-        { step: '2. Clicca l’icona KUKA a sinistra', text: 'Seleziona Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.' },
-        { step: '3. Completa il checkout a $0 e incolla la chiave', text: 'Copia la chiave dalla tua email di conferma e incollala in Support & Service -> Activate Pro License.' }
+        { step: '1. Installa l’estensione', text: 'Installa KRL Engineering Toolkit dal VS Code Marketplace o Open VSX.' },
+        { step: '2. Apri un progetto KUKA KRL', text: 'All’apertura del primo modulo parte in automatico la prova Pro di 14 giorni senza inserire carta.' },
+        { step: '3. Continua gratis o richiedi offerta B2B', text: 'Dal 15° giorno resta attivo Community Free (61 comandi). Richiedi preventivo/fattura B2B Dodo con krl.requestCorporateInvoice.' }
       ],
       trialOpenVsCode: 'Apri in VS Code',
       trialGotIt: 'Ho capito',

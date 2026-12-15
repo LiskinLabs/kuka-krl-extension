@@ -5,7 +5,7 @@ description: "Command reference for Live VRC, Sync, Deploy & Compile Gate: invoc
 
 # Live VRC, Sync, Deploy & Compile Gate
 
-This domain covers **16 commands** (16 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **16 commands** (16 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 <DocCallout type="danger" title="Live Controller Safety (#T1/#T2, Drives OFF)">
 

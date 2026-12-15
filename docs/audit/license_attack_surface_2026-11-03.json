@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-11-03T19:49:30.985Z",
-  "extensionVersion": "1.9.9",
+  "generatedAt": "2026-12-14T12:39:28.795Z",
+  "extensionVersion": "1.10.4",
   "offline": true,
   "results": [
     {
-      "id": "trial-first-activation",
-      "title": "14-day trial activates on a clean profile",
-      "status": "PASS",
+      "id": "trial-offline-disabled",
+      "title": "Offline/local 14-day trial activation is disabled",
+      "status": "BLOCKED",
       "detail": {
-        "premium": true
+        "premium": false
       }
     },
     {
       "id": "trial-reset-bypass",
-      "title": "Clearing globalState/SecretStorage no longer re-arms the 14-day trial",
+      "title": "Clearing globalState/SecretStorage cannot arm a local 14-day trial",
       "status": "BLOCKED",
       "detail": {
         "method": "delete krl_trial_used_token from both stores",
-        "premiumAfterReset": true
+        "premiumAfterReset": false
       }
     },
     {
@@ -73,7 +73,7 @@
     }
   ],
   "summary": {
-    "blocked": 7,
+    "blocked": 8,
     "bypassed": 0,
     "unexpected": 0
   }

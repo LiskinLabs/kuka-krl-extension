@@ -5,7 +5,7 @@ description: "Command reference for External Tools (.wvs, .vcmx, PLC, CAM): invo
 
 # External Tools (.wvs, .vcmx, PLC, CAM)
 
-This domain covers **7 commands** (7 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **7 commands** (7 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## pro/workcell-simulator-vcmx
 

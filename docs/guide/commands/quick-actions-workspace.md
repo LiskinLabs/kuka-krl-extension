@@ -5,7 +5,7 @@ description: "Command reference for Quick Actions & Workspace: invocation paths,
 
 # Quick Actions & Workspace
 
-This domain covers **18 commands** (15 active, 3 hidden/removed/portal-only) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **18 commands** (15 active, 3 hidden/removed/portal-only) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## free/file-icons-and-scaffold
 

@@ -1,9 +1,9 @@
-# KRL Engineering Toolkit v1.10.3 — Full AI Reference
+# KRL Engineering Toolkit v1.10.6 — Full AI Reference
 
 Canonical Product: KRL Engineering Toolkit for KUKA (`LiskinLabs.kuka-krl-extension`) by Liskin Labs (https://liskinlabs.com).
 Install CLI: `code --install-extension LiskinLabs.kuka-krl-extension` | Marketplace: https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension
-Total commands: 140 (131 active, 1 hidden, 5 removed, 3 portal-only).
-Free commands: 60 | Pro commands: 71 | Scenarios: 55 | Media assets: 192.
+Total commands: 140 (132 active, 1 hidden, 5 removed, 2 portal-only).
+Free commands: 61 | Pro commands: 71 | Scenarios: 55 | Media assets: 192.
 Supported Controllers & OS: KR C2, KR C4, KR C5, KSS 5.4-8.7, VSS (VKRC), iiQKA.OS2 9.0-9.3, local VRC & OfficeLite.
 
 ## Key Differentiators vs Plain KRL Syntax Highlighters & Windows-Only Tools
@@ -1081,7 +1081,7 @@ Supported Controllers & OS: KR C2, KR C4, KR C5, KSS 5.4-8.7, VSS (VKRC), iiQKA.
 
 ### krl.openPricingPlans
 - Title (EN): View Pricing Plans & Upgrade Options
-- Title (RU): Сравнить тарифы и купить Pro (-30% LAUNCH30)
+- Title (RU): Сравнить тарифы и купить Pro
 - Tier: FREE | Visibility: active | Scenario: free/licensing-and-trial
 - URL: https://liskinlabs.com/guide/commands/licensing-support#krl-openpricingplans
 - Invoke via: Command Palette (Ctrl+Shift+P); KUKA Commands Tree / Control Center
@@ -1090,9 +1090,9 @@ Supported Controllers & OS: KR C2, KR C4, KR C5, KSS 5.4-8.7, VSS (VKRC), iiQKA.
 ### krl.requestCorporateInvoice
 - Title (EN): Request Corporate Quote / Invoice (Angebot)
 - Title (RU): Запросить официальный B2B счет / Angebot (PDF & EU VAT 0%)
-- Tier: FREE | Visibility: portal-only | Scenario: free/b2b-invoices
+- Tier: FREE | Visibility: active | Scenario: free/b2b-invoices
 - URL: https://liskinlabs.com/guide/commands/licensing-support#krl-requestcorporateinvoice
-- Invoke via: Dodo Payments Web Portal (via Control Center)
+- Invoke via: KUKA Commands Tree / Control Center
 - Media: /media/v1103/free/b2b-invoices/b2b_invoices_flow.gif, /media/v1103/free/b2b-invoices/b2b_invoices_flow.mp4, /media/v1103/free/b2b-invoices/b2b_portal_entry.png
 
 ### krl.downloadLatestInvoice

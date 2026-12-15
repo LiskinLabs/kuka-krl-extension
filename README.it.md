@@ -19,7 +19,7 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installazioni" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Download Open VSX" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.5-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.5" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.6-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.6" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ righe" /></a>
   <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 comandi" /></a>
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Supporto e Air-Gap</b></a>
 </p>
 
-> **Prova Pro di 14 giorni ($0 oggi con Dodo Checkout):** fai clic sull'icona **KUKA** nella barra laterale (o premi `Ctrl+Shift+P`) -> **`Compare Pro Plans (-30% LAUNCH30)`** oppure **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`). Disdici con 1 clic in qualsiasi momento.
+> **Prova Pro automatica di 14 giorni (senza carta):** Alla prima installazione tutti i 71 strumenti Pro si attivano automaticamente per 14 giorni, poi tornano in modalità gratuita Free Community (`krl.startTrial` / `krl.openPricingPlans`). Le fatture fiscali B2B sono emesse da **Dodo Payments** (Merchant of Record).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="Control Center KRL Engineering Toolkit e Telemetria Live" />
@@ -80,19 +80,19 @@
 
 ## Licenze e prezzi
 
-**Edizione Community:** Gratuita per apprendimento personale, didattica e ricerca non commerciale ([LICENSE.txt](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/LICENSE.txt)). L'uso commerciale richiede una licenza dopo la **prova gratuita di 14 giorni** (`krl.startTrial`).
+**Edizione Community:** Gratuita per apprendimento personale, didattica e ricerca non commerciale ([LICENSE.txt](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/LICENSE.txt)). La prima installazione include una **prova Pro automatica di 14 giorni** (senza carta), con passaggio automatico al piano gratuito Free.
 
 | Piano | Prezzo standard | Copertura | Ideale per | Acquisto |
 |---|---|---|---|---|
-| **Community** | USD 0 | Personale / Accademico · 14 giorni prova Pro | Studio e test | [Installa gratis](https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension) |
-| **Pro Monthly** | USD 19 / mese | 1 PC · Disdetta libera | Trasferte brevi | [Mensile](https://checkout.dodopayments.com/buy/pdt_0NmAUzwdbzeERSktsOLTp?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Pro Annual** | USD 149 / anno | 1 PC · 1 anno aggiornamenti | Programmatori KUKA | [Annuale](https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Pro Lifetime** | USD 699 una tantum | 1 PC · Perpetua | Consulenti indipendenti | [Lifetime](https://checkout.dodopayments.com/buy/pdt_0NmAcoqVCfuwQ6Xx7qyqr?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Team** | USD 499 / anno | 5 PC · Fattura unica | Team di cella | [Acquista Team](https://checkout.dodopayments.com/buy/pdt_0NnLCdgD69GiXDLRJ0K5v?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Department** | USD 1,499 / anno | 20 PC · Supporto Air-Gap | System integrator | [Acquista Department](https://checkout.dodopayments.com/buy/pdt_0Nq5QVTrbkJbWAUf8qoyn?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
+| **Community** | USD 0 | Personale / Accademico · +14 giorni prova Pro | Studio e test | [Installa gratis](https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension) |
+| **Pro Monthly** | USD 19 / mese | 1 PC · Disdetta libera | Trasferte brevi | [Mensile](https://checkout.dodopayments.com/buy/pdt_0NmAUzwdbzeERSktsOLTp?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true) |
+| **Pro Annual** | USD 149 / anno | 1 PC · 1 anno aggiornamenti | Programmatori KUKA | [Annuale](https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true) |
+| **Pro Lifetime** | USD 699 una tantum | 1 PC · Perpetua | Consulenti indipendenti | [Lifetime](https://checkout.dodopayments.com/buy/pdt_0NmAcoqVCfuwQ6Xx7qyqr?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true) |
+| **Team** | USD 499 / anno | 5 PC · Fattura unica | Team di cella | [Acquista Team](https://checkout.dodopayments.com/buy/pdt_0NnLCdgD69GiXDLRJ0K5v?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true) |
+| **Department** | USD 1,499 / anno | 20 PC · Supporto Air-Gap | System integrator | [Acquista Department](https://checkout.dodopayments.com/buy/pdt_0Nq5QVTrbkJbWAUf8qoyn?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dit&singlePage=true&showDiscounts=true) |
 | **Enterprise** | USD 4,999 / anno | 100 PC · PO e SLA | Stabilimenti e OEM | [Ordine B2B](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md#2-14-day-free-trial-upgrades--billing-dodo-payments-mor) |
 
-<sub>Il codice `LAUNCH30` (−30% solo sul **primo ciclo di fatturazione**: 1° mese / 1° anno o acquisto unico Lifetime) è già applicato nei link sopra. Tariffa globale unica in USD; pagamenti e fatture IVA/VIES gestiti da Dodo Payments (Merchant of Record). Hai già una licenza: <a href="https://api.liskinlabs.com/activate">Attiva online</a> · <a href="https://api.liskinlabs.com/airgap">Genera .lic Air-Gap</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Portale clienti</a>.</sub>
+<sub>Tariffa globale unica in USD; pagamenti, preventivi B2B (`krl.requestCorporateInvoice`) e fatture IVA/VIES 0% sono gestiti da **Dodo Payments (Merchant of Record)**. Hai già una licenza: <a href="https://api.liskinlabs.com/activate">Attiva online</a> · <a href="https://api.liskinlabs.com/airgap">Genera .lic Air-Gap</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Portale clienti</a>.</sub>
 
 ---
 

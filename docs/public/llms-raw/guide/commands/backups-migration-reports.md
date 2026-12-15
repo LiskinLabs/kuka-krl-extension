@@ -5,7 +5,7 @@ description: "Command reference for Backups, Migration & Reports: invocation pat
 
 # Backups, Migration & Reports
 
-This domain covers **14 commands** (14 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **14 commands** (14 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## pro/reports-and-acceptance
 

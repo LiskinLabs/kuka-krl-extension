@@ -5,7 +5,7 @@ description: "Command reference for Syntax, Safety & Diagnostics: invocation pat
 
 # Syntax, Safety & Diagnostics
 
-This domain covers **12 commands** (12 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **12 commands** (12 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## free/workspace-validation
 

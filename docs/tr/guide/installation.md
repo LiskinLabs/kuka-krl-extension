@@ -13,7 +13,7 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 ---
 
 ## 2. VSIX Dosyası İle Kurulum (Air-Gapped Çevrimdışı Kurulum)
-1. Resmi yayın deposundan en güncel `kuka-krl-extension-1.10.5.vsix` paketini indirin.
+1. Resmi yayın deposundan en güncel `kuka-krl-extension-1.10.6.vsix` paketini indirin.
 2. VS Code'da Eklentiler panelinin (`Ctrl + Shift + X`) sağ üst köşesindeki `...` menüsünü tıklayın.
 3. **Install from VSIX...** seçeneğini seçip indirilen `.vsix` dosyasını belirleyin.
 4. Yeniden başlatma gerektirmez — tüm ayrıştırıcılar ve dil sunucuları derhal devreye girer.
@@ -36,7 +36,7 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 1. Activity Bar'daki KUKA simgesine tıklayarak veya `KRL: Open Control Center` (`Ctrl + Shift + P`) komutunu çalıştırarak **KUKA Control Center**'ı açın.
 2. Başlıktaki **Enter License Key** düğmesine tıklayın.
 3. Dodo Payments lisans anahtarınızı yapıştırın ve onaylayın. Eklenti ağ üzerinden doğrulamayı tamamlayıp PRO modunu etkinleştirir.
-4. **Satın almadan önce test etmek ister misiniz?** Sol kenar çubuğundaki **KUKA** simgesine tıklayın -> **Compare Pro Plans (-30% LAUNCH30)** -> **Start 14-Day Pro Trial via Dodo Checkout — $0 today** (`krl.startTrial`) ile tüm **71 Pro aracı** 14 gün boyunca açın (**bugün `$0`**, tek tıkla iptal).
+4. **İlk kurulumda otomatik 14 günlük Pro denemesi:** İlk kurulumda kredi kartı gerekmeden tüm **71 Pro aracı** 14 gün otomatik açılır ve 15. günde kendiliğinden ücretsiz Community sürümüne döner. İstediğiniz zaman **`krl.openPricingPlans`** veya **`krl.requestCorporateInvoice`** ile planları görebilir ya da Dodo B2B teklifi oluşturabilirsiniz.
 
 ---
 
@@ -80,13 +80,13 @@ KRL Engineering Toolkit eklentisini kurmak, yapılandırmak ve çevrimdışı et
 - **Pro Lifetime ($699 tek seferlik)**: 1 iş istasyonu için ömür boyu geçerli, aboneliksiz kalıcı lisanstır. İzole fabrika ağlarında internet olmadan çalışmak üzere kişisel kriptografik Air-Gapped `.lic` dosyası üretimini destekler.
 - **Enterprise Site ($4,999/yıl)**: Tüm üretim tesisi veya sistem entegratörü için 100 cihaza kadar kurumsal fabrika lisansıdır. KUKA Filo Yedekleme Merkezi ve kurumsal satınalma/fatura (`krl.requestCorporateInvoice`) desteğini içerir.
 
-> **Lansman İndirimi (`LAUNCH30`):** Dodo Payments ödeme ekranında **`LAUNCH30`** kodunu uygulayarak Engineer Pro, Team ve Integrator planlarında **yalnızca ilk fatura döneminde (%30 indirim)** kazanın (tüm bölgeler için tek USD fiyatlandırması).
+> Tüm dünyada tek USD tarifesi **Dodo Payments** (Merchant of Record) güvencesiyle işlenir. Kurumsal B2B fatura ve teklif talebi için VS Code içinden **`krl.requestCorporateInvoice`** komutunu kullanın.
 
 ---
 
-## Görsel Lisanslama ve 140 Komut Rehberi (v1.10.3)
+## Görsel Lisanslama ve 140 Komut Rehberi (v1.10.6)
 
-Tüm **60 Ücretsiz + 71 Pro** komutun adım adım videolarını, GIF animasyonlarını ve saha örneklerini [Eksiksiz 140 Komut Referansı](/tr/guide/command-reference) sayfasında inceleyin.
+Tüm **61 Ücretsiz + 71 Pro** komutun adım adım videolarını, GIF animasyonlarını ve saha örneklerini [Eksiksiz 140 Komut Referansı](/tr/guide/command-reference) sayfasında inceleyin.
 
 ![Pro Paketler ve Deneme Sürümü](/media/v1103/free/licensing-and-trial/pricing_plans_view.png)
 ![Air-Gap Çevrimdışı Etkinleştirme](/media/v1103/free/airgap-offline-licensing/airgap_dialog.png)

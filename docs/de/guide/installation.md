@@ -13,7 +13,7 @@ Schnellstartanleitung zur Installation, Konfiguration und Offline-Aktivierung vo
 ---
 
 ## 2. Installation aus VSIX-Datei (Air-Gapped Offline-Installation)
-1. Laden Sie das neueste Paket `kuka-krl-extension-1.10.5.vsix` aus dem offiziellen Release-Repository herunter.
+1. Laden Sie das neueste Paket `kuka-krl-extension-1.10.6.vsix` aus dem offiziellen Release-Repository herunter.
 2. Klicken Sie im Erweiterungsbereich von VS Code (`Ctrl + Shift + X`) auf das Drei-Punkte-Menü `...` oben rechts.
 3. Wählen Sie **Aus VSIX installieren...** und wählen Sie die `.vsix`-Datei aus.
 4. Kein Editor-Neustart erforderlich — alle Sprachserver und Parser starten sofort.
@@ -36,7 +36,7 @@ Schnellstartanleitung zur Installation, Konfiguration und Offline-Aktivierung vo
 1. Öffnen Sie das **KUKA Control Center**, indem Sie auf das KUKA-Symbol in der Aktivitätsleiste klicken oder `KRL: Open Control Center` (`Ctrl + Shift + P`) ausführen.
 2. Klicken Sie auf **Enter License Key**.
 3. Fügen Sie Ihren Lizenzschlüssel von Dodo Payments ein und bestätigen Sie die Eingabe.
-4. **Vorab kostenlos testen?** Klicken Sie auf das **KUKA**-Symbol in der linken Aktivitätsleiste -> **Compare Pro Plans (-30% LAUNCH30)** -> **Start 14-Day Pro Trial via Dodo Checkout — $0 today** (`krl.startTrial`), um alle **71 Pro-Werkzeuge** 14 Tage lang zu testen (**$0 heute fällig**, jederzeit mit 1 Klick kündbar).
+4. **Automatischer 14-Tage-Pro-Test bei Erstinstallation:** Nach der ersten Installation sind automatisch alle **71 Pro-Werkzeuge** 14 Tage lang freigeschaltet (keine Kreditkarte erforderlich) — ab Tag 15 erfolgt die automatische Rückkehr in Community Free ohne Kosten. Für Tarife oder Firmenangebote nutzen Sie **`View Pricing Plans`** (`krl.openPricingPlans`) bzw. **`krl.requestCorporateInvoice`**.
 
 ---
 
@@ -76,11 +76,11 @@ Für sicherheitskritische Produktionsanlagen ohne Internetverbindung wird der as
 | **Department / Integrator** | $1,499 / Jahr | Bis zu 20 Arbeitsplätze | Bis zu 20 Arbeitsplätze, unbegrenzte Integrationsprojekte |
 | **Enterprise Plant Site** | $4.999 / Jahr | Bis zu 100 Arbeitsplätze | 100 Werksarbeitsplätze, Prioritäts-Support-Gateway, Offline Air-Gap-Lizenz, OEM-Prüfprotokolle |
 
-> **Startrabatt (`LAUNCH30`) & B2B-Bestellung:** Mit dem Gutscheincode **`LAUNCH30`** erhalten Sie **30% Rabatt ausschließlich auf den ersten Abrechnungszyklus** (1. Monat, 1. Jahr bzw. einmalig Lifetime; einheitlicher globaler USD-Tarif, automatische MwSt./USt-IdNr.-Prüfung über VIES). Für den Enterprise Plant Site Tarif fordern Sie ein Angebot / PO über `krl.requestCorporateInvoice` an.
+> Einheitlicher globaler USD-Tarif über **Dodo Payments** (Merchant of Record) mit automatischer MwSt./USt-IdNr.-Prüfung (VIES 0 % Reverse Charge). B2B-Angebote / Rechnungen für Ihr Unternehmen fordern Sie direkt in VS Code über **`krl.requestCorporateInvoice`** an.
 
 ---
 
-## Visuelle Lizenzierung & alle 140 Befehle (v1.10.3)
+## Visuelle Lizenzierung & alle 140 Befehle (v1.10.6)
 
 In der [Vollständigen Befehlsreferenz (140 Befehle)](/de/guide/command-reference) finden Sie Videos, GIFs und Praxisbeispiele für alle **61 Free- + 71 Pro-Befehle**.
 

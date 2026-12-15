@@ -54,9 +54,14 @@ This roadmap also captures the offline audit capabilities that make the write pa
 | Machine data | Identity extraction for reports | No `$machine.dat`/`$robcor.dat` drift or calibration/mastering passport |
 | I/O | I/O matrix and live signal reading | No three-way reconciliation of `$config.dat`, `$machine.dat`, `KrcIoSignals.xml`, and `.wvs` |
 | Tech packages | ILF snippets and `;FOLD` sync | No numeric range validation or `.dat` configuration audit |
+| Local Execution (`F5`) | AST safety validation, VM bridge, external 3D web twin (`simulation-3d`) | No native VS Code DAP step debugger (`F5`), dual-interpreter `SPS.SUB`+Robot tick scheduler, or live `Vorlauf`/`Hauptlauf` gutter simulation |
+| LSP Diagnostics & UX | Syntax, safety, reach, advance-run & I/O inlay hints | Missing call-site arity check, `FOR` counter `INT` check, non-`CHAR` whole-array check, `S`/`T` bit decode in hover, and smart `.dat` type inference QuickFix |
 | Multi-robot | Fleet explorer, controller scope, interlock diff | No RoboTeam `PROGSYNC`/`SYNC` contract, `$COOP_KRC` audit, or cross-controller handshake matrix |
 | Diagnostics | Unified event timeline | No first-fault/cascade triage for `KRCDiag` |
-| Fleet | Per-robot navigation | No cross-backup baseline, outlier detection, or drift matrix |
+| Fleet | Per-robot navigation | No cross-backup baseline, outlier detection, or Git master-vs-robot drift matrix (`Ahead/Behind/Modified`) |
+| Git & CI/CD | VS Code GitLens, `&REL` cleaner, 6D point diff | No headless CLI (`krl-cli`) for GitHub Actions/PR SARIF gates, no `.dat` runtime-noise filter, no semantic 3-way merge (SmartPAD points vs Git logic), no WorkVisual-safe shared library sync |
+| KRC4 Deploy & Backup | iiQKA gRPC SPOC + compile gate, SMB R1 copy | No KRC4 `D:\Transfer` / `DirLoader` staging profile, no WorkOnline repo / `wvsr.exe` bridge, no automatic pre-deploy full controller backup |
+| Commissioning Guards | Network discovery, MADA identity extraction, ILF sync | No reserved-subnet guard (`172.16/17`, `192.168.0`), no wrong-MADA gravity-drop guard, no `*_OLD.DAT` in `MADA/` clutter check, no shared `FDAT` or `SLIN`/`SCIRC` A4/A6 windup check |
 
 ---
 
@@ -474,7 +479,7 @@ The write path must refuse to continue when any of the following is true:
 
 **Evidence.** `PB14657` p.208: system archive contents. `PB14656` p.358/p.360: archive types and restore limits. `PB27330` p.295: safety ID as a comparison key. No direct KUKA "fleet matrix" document - this is a Liskin Labs analysis layer.
 
-**Deliverable.** `krl.buildFleetBaseline`: scan backup folders; matrix robot/version/options/safety ID/I/O/tool-base/last backup; outlier detection; CSV/Markdown. Local only; no cloud.
+**Deliverable.** `krl.buildFleetBaseline`: scan backup folders and live/mounted controllers; matrix robot/version/options/safety ID/I/O/tool-base/last backup + Git master-branch comparison (`Ahead / Behind / Modified on SmartPAD` status per module without comment-versioning hacks); outlier detection; CSV/Markdown. Local only; no cloud.
 
 **Modules.** Client: `fleetRobotExplorer.ts`, `controlCenter.ts`. Server: `archivePassport.ts`. Tests: 108-backup corpus.
 
@@ -483,6 +488,131 @@ The write path must refuse to continue when any of the following is true:
 **Verification.** Unit: synthetic fleet. Integration: real backups. E2E: CSV. Live: read-only metadata.
 
 **Dependencies.** Archive passport, option audit, safety checksum.
+
+---
+
+#### 19. Built-in Offline KRL Step Debugger & Controller Simulator (`F5` / DAP) `[FREE/PRO]`
+
+**Problem.** Engineers want zero-setup offline step debugging (`F5`) inside VS Code (breakpoints, step-over/step-into, Call Stack, Watch, I/O forcing, mode `T1`/`T2`/`AUT`/`EX`, and `$OV_PRO`) without booting a VM or uploading archives to an external 3D web simulator (`simulation-3d`).
+
+**Evidence.** `PB14656` §11 (KRL execution, `ON_ERROR_PROCEED`, interrupts, triggers, block selection limits, `$ADVANCE` lookahead `0..5`) & `PB19967` (`$OV_PRO`, `$MODE_OP`, `$PRO_STATE*`, `$STOPMESS`). Clean-room Liskin Labs DAP runtime built directly on top of the extension's KRL AST/safety rules (`SPL`, `C_Spl`, `SVEL_CP2`, `TRIGGER`, `INTERRUPT`, standard KSS/iiQKA builtins — without non-standard math extensions).
+
+**Deliverable.**
+- VS Code Debug Adapter (`contributes.debuggers`, `F5` launch on any `.src`/`.sub`) running completely offline in Node.js.
+- Dual-thread scheduler simulating Robot Interpreter (`.src`) + Background Submit (`sps.sub`) concurrently with `$IN`/`$OUT`/`$ANIN`/`$FLAG`/`$TIMER` live forcing.
+- Visual **Advance Run (`Vorlauf`) vs Main Run (`Hauptlauf`)** editor gutter decorators, showing planned lookahead buffer and exact advance-run stop locations.
+- Simulated SmartHMI controls (`T1`/`T2`/`AUT`/`EX` mode limits `$VEL_CP_T1`/`$RED_T1`, override slider, `SET_KRLMSG`/`SET_KRLDLG` softkey dialog prompt, and cycle timing from `$machine.dat`).
+- Optional bridge link to `simulation-3d` for synchronized 3D kinematic playback when 3D view is desired.
+
+**Modules.** Client: `krlDebugAdapter.ts`, `ioSimulatorView.ts`, `modeOverrideStatus.ts`. Server/Core: `krlSimulatorRuntime.ts`, `krlExpressionEval.ts`. Tests: unit tests for `SPL`/`C_Spl`, `TRIGGER`, `INTERRUPT`, `ON_ERROR_PROCEED`, and `SPS` concurrency.
+
+**Risks.** Divergence between simulated motion/timer timing and real KRC hardware; must display explicit disclaimer (`Estimated Simulation — not a KRC real-time safety guarantee`).
+
+---
+
+#### 20. Compiler-Grade KRL Arity, Array & Smart QuickFix Precision `[FREE]`
+
+**Problem.** Several compile-time KRL checks and ergonomic editor assists can catch controller compilation failures even earlier and speed up teaching/refactoring:
+1. Calling a `DEF`/`DEFFCT`/`EXT`/`EXTFCTP` routine with too many arguments (`argumentCount`).
+2. `FOR` loop counter variables declared with a non-`INT` type (`forCounterType`).
+3. Indexing omission on non-`CHAR` whole arrays outside subprogram arguments and aggregates (`COUNTS[] = 0` or `$OUT[] = TRUE`).
+4. Undeclared symbol QuickFix lacking automatic type inference (`E6POS` / `E6AXIS` for motion targets, `BOOL` for conditions, `FDAT` / `INT` / `REAL` / `CHAR` with standard KRL aggregate defaults in `.dat`).
+5. Motion parameter Inlay Hints (`VEL`, `ACC`, `APO`), `Hover` bitfield decoding for `Status (S)` / `Turn (T)`, optional identifier case-consistency warning (`nameCase`), and explicit cross-module visibility hints (`declaredElsewhere`).
+
+**Evidence.** `PB14656` §11.4, §11.5, §11.8.3 (`FOR` integer counter), §11.9 (array passing).
+
+**Deliverable.** Extended static validators in `diagnostics.ts`, smart `.dat` QuickFix generator in `codeActions.ts`, `S`/`T` bit breakdown in `hover.ts`, and opt-in motion Inlay Hints in `inlayHints.ts`.
+
+**Modules.** Server: `diagnostics.ts`, `codeActions.ts`, `hover.ts`, `inlayHints.ts`. Tests: regression suite covering KSS 5.x–9.x edge cases.
+
+---
+
+### 5.4 Git, CI/CD & Commissioning Pain-Point Closures
+
+#### 21. Headless `krl-cli` & GitHub Actions / CI Runner Integration `[FREE/PRO]`
+
+**Problem.** Teams using GitHub Actions / GitLab CI on self-hosted runners cannot run KRL static safety linters, point-delta checks, or scheduled read-only controller snapshots because current logic is coupled to the VS Code Extension Host UI.
+
+**Deliverable.** Standalone Node.js CLI (`@liskinlabs/krl-cli`) and reusable GitHub Action workflow template:
+- `krl-cli lint --kss <version> --format sarif|json|md` — runs `industrialSafetyLinter`, `ekiValidator`, `rsiValidator`, `vassLinter`, and `kssMigrationEngine` on PRs.
+- `krl-cli diff-points <base> <head>` — generates 6D `E6POS`/`E6AXIS` coordinate delta summaries (`Δmm`, `Δ°`, critical drift flags) for PR comments.
+- `krl-cli pull-snapshot --host <ip>` — read-only `KRC/R1` snapshot over WCF `49002`, iiQKA gRPC `443`, or SMB for scheduled Git commits (replacing brittle `net use`/AutoIt batch scripts).
+- `krl-cli stage-deploy` — targets VRC/OfficeLite or controller staging directories only; never starts programs or enables drives.
+
+**Modules.** Shared pure core extracted from `extension/server/src/lib/` + `liveSyncDeploy.ts`, new `cli/` package. Tests: CLI integration + SARIF schema tests.
+
+**Risks.** Licensing/Air-Gap verification in headless CI; never permit unattended physical controller activation from CI.
+
+#### 22. Semantic 3-Way Merge (`SmartPAD Points ↔ Git Logic`) & `.dat` Runtime Noise Filter `[PRO]`
+
+**Problem.** Shop-floor technicians touch up `E6POS` coordinates on the SmartPAD while engineers refactor `.src` logic and `FDAT`/`PDAT`/`LDAT` in Git; whole-file diffs risk overwriting taught points. Additionally, KSS saves volatile runtime variable values inside `.dat` files, polluting Git diffs.
+
+**Deliverable.**
+- `krl.mergeControllerAndGit`: semantic 3-way merge preview that preserves controller-taught `E6POS`/`E6AXIS`/`TOOL_DATA`/`BASE_DATA` while applying `.src` logic and motion parameter structures from Git.
+- Extended `gitMetadataCleaner.ts` + `.gitattributes` `clean/smudge` filter preset to optionally normalize volatile non-`CONST`, non-position runtime values in `.dat` alongside `&REL` and empty `&COMMENT` headers.
+
+**Modules.** Client: `kukaLiveBridge.ts`, `krlReviewService.ts`, `diffPreviewService.ts`. Server: `gitMetadataCleaner.ts`, `krcBackupDiff.ts`, new `krlSemanticMerge.ts`. Tests: 3-way merge fixtures (taught points vs refactored logic).
+
+#### 23. KUKA Git Workspace Scaffold & WorkVisual-Safe Shared Library Sync `[FREE/PRO]`
+
+**Problem.** Beginners commit entire `C:\KRC` trees or log folders into Git, while placing `.git` / Git submodules inside WorkVisual-managed folders causes WorkVisual to reject or wipe project files.
+
+**Deliverable.**
+- Extend `projectScaffold.ts` (`krl.scaffoldGitWorkspace`) to generate a KUKA-aware `.gitignore` (tracking `KRC/R1`, `$config.dat`, `sps.sub`, excluding `Archive/`, logs, temp caches), `.gitattributes` (CRLF/encoding rules), and a starter `.github/workflows/krl-ci.yml`.
+- `krl.syncSharedLibrary`: pulls/updates shared `.src`/`.dat` library modules from a central library Git repo into `R1/Program/<Lib>` or `R1/TP/<UserLib>` without placing `.git`/submodule metadata inside WorkVisual trees, checking `GLOBAL DEF` collisions, `INTERRUPT` number conflicts, and append-only `STRUC`/`ENUM` compatibility.
+
+**Modules.** Client: `projectScaffold.ts`, new `sharedLibrarySync.ts`. Server: `functionIndex.ts`, `diagnostics.ts`. Tests: library compatibility & hygiene unit tests.
+
+#### 24. KRC4 (`KSS 8.x`) `DirLoader` / `D:\Transfer` Staging, WorkOnline Bridge & Auto Pre-Deploy Backup `[PRO]`
+
+**Problem.** On classic KRC4 (`KSS 8.x`), writing files over SMB `\\<host>\KRC\R1` does not automatically compile or load modules into VxWorks RAM without manual SmartPAD reselection, `DirLoader` requires strict alphabetical/call-order rules, and `deployToController` currently snapshots only modified files rather than triggering a full controller backup first.
+
+**Deliverable.**
+- `DirLoader` / `D:\Transfer` staging target profile in `liveSyncDeploy.ts` with pre-flight alphabetical ordering, flat-namespace collision, and call-hierarchy checks.
+- Optional WorkVisual `Repositories` (WorkOnline) workspace detection and `wvsr.exe` script-runner invocation on Windows workstations where WorkVisual is installed.
+- Opt-in (recommended default for physical targets) **Auto-Create Full Controller Backup** (`iiQKA CreateBackupRequest` / WCF archive snapshot) before any physical write in `deployToController`.
+
+**Modules.** Client: `liveSyncDeploy.ts`, `kukaLiveBridge.ts`, `iiqkaClient.ts`, `wcfOnlineClient.ts`. Tests: DirLoader ordering lint + pre-deploy backup gate E2E.
+
+#### 25. KUKA Reserved Subnet Guard (`172.16/17`, `192.168.0`) & `EKI00014` Network Pre-Flight `[FREE/PRO]`
+
+**Problem.** Assigning KLI or external sensor IPs inside KUKA's reserved internal subnets (`172.16.x.x`, `172.17.x.x`, `192.168.0.x`) breaks internal controller/SmartPAD RDP routing, and `EKI_Open` (`EKI00014`) failures are tedious to diagnose from raw XML.
+
+**Deliverable.**
+- Warn in `kukaNetworkHelper.ts`, Live Dashboard, and `ekiValidator.ts` whenever controller, KLI, or `<IP>` targets fall inside KUKA reserved internal subnets (`172.16.0.0/12`, `172.17.0.0/16`, `192.168.0.0/24` when conflicting with internal controller routing).
+- Add `EKI00014` diagnostic hints in `ekiValidator.ts` (subnet mismatch against active KLI, reserved port collisions, TCP reachability probe from Live Bridge).
+
+**Modules.** Client: `kukaNetworkHelper.ts`, `ekiValidator.ts`. Server: `ekiValidator.ts`. Tests: subnet guard unit tests.
+
+#### 26. MADA Identity / Gravity-Drop Guard & System Folder Clutter Linter `[PRO]`
+
+**Problem.** Deploying a `.wvs` project or backup containing `$machine.dat` for a different robot model/voltage (e.g., 400V heavy payload MADA onto a 230V Agilus) causes catastrophic brake/motor mismatch (`A2` drop under gravity). Additionally, leaving backup files like `MACHINE_OLD.DAT` inside `R1\MADA\` causes VxWin to compile every `.dat` on cold start and fail.
+
+**Deliverable.**
+- Cross-check `.wvs`/workspace `$machine.dat` (`$TRAFONAME[]`, axis/drive topology) against target controller identity (`Info.xml`, `am.ini`, live WCF `$ROBTRAFO`) before deploy or `.wvs` validation; hard-warn on model mismatch.
+- Extend `isControllerClutterFileName` and `diagnostics.ts` to flag non-canonical backup/copy files (`*_OLD.dat`, `*_BAK.dat`, `COPY_*.dat`, `*_old.src`) **inside `R1/MADA/` and `R1/System/`** as compilation hazards.
+
+**Modules.** Server: `kssMigrationEngine.ts`, `archivePassport.ts`, `diagnostics.ts`. Client: `liveSyncDeploy.ts`, `workspaceHygiene.ts`. Tests: MADA mismatch & `MADA/*_OLD.DAT` fixtures.
+
+#### 27. Shared `FDAT` / Global `E6POS` Touch-Up Guard & `SLIN`/`SCIRC` A4/A6 Windup Check `[FREE/PRO]`
+
+**Problem.** Reusing the same `FDAT` name or global `E6POS` across multiple Inline-Form motions with different `TOOL`/`BASE` indices silently overwrites `TOOL`/`BASE` during SmartPAD touch-up. Furthermore, consecutive `SLIN`/`SCIRC` spline segments ignore `S`/`T` values and can wind up wrist axes (`A4`/`A6`) into software limits (`KSS01211`).
+
+**Deliverable.**
+- Static diagnostic (`krl-shared-fdat-ilf`) flagging multiple `;FOLD` motion blocks that share an `FDAT` or global `E6POS` with mismatched `Tool`/`Base` parameters, with QuickFix to clone unique `FDAT`.
+- Kinematic pre-check in `industrialSafetyLinter.ts` / `pathGeometry.ts` estimating cumulative wrist rotation across consecutive `SLIN`/`SCIRC` points against `$SOFTN_END`/`$SOFTP_END` limits for `A4`/`A6`.
+
+**Modules.** Server: `dataIntegrity.ts`, `industrialSafetyLinter.ts`, `kukaKinematicsSolver.ts`, `codeActions.ts`. Tests: shared `FDAT` and 360° `SCIRC` windup fixtures.
+
+#### 28. `SPS.SUB` `$OV_PRO` Mode-Reset Linter & Controller Watch List (`ConfigMon.ini`) Sync `[FREE/PRO]`
+
+**Problem.** Engineers put `$OV_PRO = 50` in `SPS.SUB` `INIT` expecting it to persist, unaware KSS resets `$OV_PRO` to `100%` on every mode transition (except `T2`), or put it unconditionally in `LOOP`. On SmartPAD / iiQKA.UI, creating/editing watch lists (`ConfigMon.ini` or iiQKA's 5-variable limit) is slow and error-prone.
+
+**Deliverable.**
+- Diagnostic (`krl-sps-ovpro-init-only`) explaining KSS mode-transition override reset behavior when `$OV_PRO` is set only in `SPS.SUB` pre-`LOOP` `INIT`, paired with existing `krl-hardcoded-override` mode-guard QuickFix.
+- Export/import `ConfigMon.ini` watch groups directly from workspace symbols/variables, plus unlimited named Watch presets in the Live Bridge dashboard (bypassing iiQKA's 5-variable UI cap).
+
+**Modules.** Server: `industrialSafetyLinter.ts`. Client: `kukaLiveBridge.ts`. Tests: `SPS.SUB` `INIT`/`LOOP` `$OV_PRO` & `ConfigMon.ini` parser tests.
 
 ---
 
@@ -519,8 +649,8 @@ No expansion of telemetry. New write-path and audit features work fully offline 
 3. **Safety and machine data:** SafeOperation inspector, machine/RDC passport, PROFIsafe audit.
 4. **Stage-only upload:** upload to staging, hash verification, compile gate, no activation.
 5. **Program deploy:** application files only, explicit confirmation, rollback.
-6. **Config deploy:** approved configuration files only, hard blocks for safety/machine data.
-7. **Multi-robot:** RoboTeam contract, cell contract, fleet baseline.
+6. **Config deploy:** approved configuration files only, hard blocks for safety/machine data and MADA model-mismatch checks.
+7. **Multi-robot & Git/CI:** RoboTeam contract, cell contract, fleet baseline (`Ahead/Behind/Modified` vs Git), semantic 3-way merge, headless `krl-cli` for PR gates/snapshots, and `DirLoader`/WorkOnline staging.
 8. **Full project deploy:** only if the vendor-tool boundary and safety case are explicitly resolved.
 
 ---

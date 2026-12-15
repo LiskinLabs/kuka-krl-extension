@@ -5,7 +5,7 @@ description: "Command reference for Fold, Sort & Git KRL: invocation paths, inte
 
 # Fold, Sort & Git KRL
 
-This domain covers **20 commands** (17 active, 3 hidden/removed/portal-only) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **20 commands** (17 active, 3 hidden/removed/portal-only) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## free/fold-tools
 

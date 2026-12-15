@@ -5,7 +5,7 @@ description: "Command reference for Points, Kinematics & CAM: invocation paths, 
 
 # Points, Kinematics & CAM
 
-This domain covers **22 commands** (22 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **22 commands** (22 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## free/frame-calculator
 

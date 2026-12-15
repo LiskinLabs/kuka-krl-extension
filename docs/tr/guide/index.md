@@ -1,11 +1,11 @@
 ---
-title: "Giriş — KRL Engineering Toolkit v1.10.3"
+title: "Giriş — KRL Engineering Toolkit v1.10.6"
 description: "VS Code için KUKA KRL mühendislik paketi (KR C2/C4/C5, KSS 5.4–8.7, VSS/VKRC, iiQKA.OS2 9.0–9.3): 140 komut, 55 senaryo ve 192 doğrulanmış medya."
 ---
 
-# KUKA için KRL Engineering Toolkit (`v1.10.3`)
+# KUKA için KRL Engineering Toolkit (`v1.10.6`)
 
-**140 Komut** (`131` aktif saha komutu · `9` gizli/kaldırılmış/portal-only) · **55 Stüdyo Senaryosu** · **192 Doğrulanmış Medya (MP4 / GIF / PNG)**
+**140 Komut** (`132` aktif saha komutu · `8` gizli/kaldırılmış/portal-only) · **55 Stüdyo Senaryosu** · **192 Doğrulanmış Medya (MP4 / GIF / PNG)**
 
 <DocCardGroup :cols="2">
   <DocCard
@@ -27,7 +27,7 @@ description: "VS Code için KUKA KRL mühendislik paketi (KR C2/C4/C5, KSS 5.4�
     description="iiQKA.OS2 VRC (127.0.0.1:5018) ve OfficeLite telemetrisi, SPOC/SHA-256 ile Diff-Deploy ve KSS Compile Gate."
     href="/tr/guide/scada-live-monitor"
     icon="radio"
-    badge="NEW v1.10.3"
+    badge="v1.10.6"
   />
   <DocCard
     title="Medya Galerisi (55 Senaryo / 192 Dosya)"

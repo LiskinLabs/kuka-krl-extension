@@ -1,17 +1,26 @@
 # Changelog
 
+## [1.10.6] - 2026-12-15
+- **Frictionless Onboarding & Licensing Flow (`license.ts`, `telemetry.ts`, `worker.js`, `controlCenter.ts`):**
+  - Replaced card-required Dodo trial checkouts (`trial_period_days: 0` on Dodo Checkout) with an **automatic, signed 14-day Pro trial on first install** (`trialSeal` + machine-wide `trial-state.json` + monotonic time-lock) that cleanly and automatically reverts to **Free Community Edition** (`60` core commands) on day 15 without any credit card or checkout friction.
+  - Moved promotional launch discounts to private invitation-only grants via `/api/v1/promos/trial-offer` (`hasOffer: false` unless granted for selected users), removing public promo strings from READMEs, `Control Center`, and `openPricingPlans`.
+  - Restored direct visibility of **B2B Quote / Corporate Invoice via Dodo Payments (Merchant of Record)** (`krl.requestCorporateInvoice`) in Control Center, Commands Tree, and paywall dialogs, wiring `createB2BCheckoutSession` to dynamic Dodo sessions with Tax ID / EU VAT 0% support.
+- **Smart Store-Aware Reviews, Passive GitHub Check & ASO (`telemetry.ts`, `package.json`, `package.nls*.json`):**
+  - Added non-intrusive review prompt (`launchCount >= 5` on verified KUKA KRL workspaces only, skipping non-KRL `.dat/.src` collisions) routing Open VSX users to Open VSX and VS Code Marketplace users to Marketplace, plus a passive, prompt-free local GitHub account/context check to show a `Star on GitHub` action safely.
+  - Updated Marketplace keywords/descriptions across all 6 locales (`WorkVisual` / `OfficeLite` complement framing) and added an IDE CTA in `simulation-3d`.
+
 ## [1.10.5] - 2026-12-15
-- **Diagnostics & Control-Flow Precision:**
-  - Fixed `HALT` handling so instructions after `HALT` remain reachable (execution resumes on Operator Start per KSS manuals), eliminating false `"Unreachable code after HALT"` diagnostics and false loop-exit warnings.
-- **Industrial Safety Linter & QuickFix Improvements:**
-  - Mode-guarded `$OV_PRO` overrides (`IF ($MODE_OP == #AUT) OR ($MODE_OP == #EX)`) no longer trigger false `krl-hardcoded-override` warnings or redundant guard QuickFixes.
-  - Background `sps.sub` checks ignore non-actuator error/status helpers (e.g., `Gripper_SetError*()`, `*_Status*()`).
-  - `LOAD_DATA[i].m` checks inspect controller `$config.dat` across both `KRC/R1/System/` and `ROBOTER/KRC/R1/System/` (with POSIX case-preserving resolution) so calibrated tools with `CM`/`J` do not raise false `krl-incomplete-dynamics` notices.
-  - Clarified `krl-cont-subcall-stop` messaging for spline (`SLIN`/`SPTP`/`SCIRC`/`C_SPL`) vs classic (`PTP`/`LIN`/`CIRC`) blending behavior.
-- **UI, Reporting, Hover Docs & Snippets:**
-  - Fixed collapsed `;FOLD` inline ErrorLens badges to reflect actual diagnostic severity (`[ERROR]`/`[WARN]`/`[INFO]`/`[HINT]`) and clarified active-file vs workspace-wide counts in the status bar tooltip.
-  - Corrected `path.longSegment` report tips (`> 50 mm` seam contour guidance).
-  - Aligned KRL hover docs (`PTP`, `SPTP`, `SLIN`, `SCIRC`, `B_AND`, `CHAR`, `ABS`, `TRIGGER`), system variables (`$ACC_AXIS*`, `$ACC_EXTAX*`, `$FLAG`, `$CYCFLAG`), `ATAN2(Y, X)` parameter ordering, structured subfield hover tooltips, and repaired placeholder escaping in KRL snippets.
+- **Diagnostics & Control-Flow Accuracy (`diagnostics.ts`, `controlFlowAnalyzer.ts`):**
+  - Removed `HALT` from dead-code and CFG termination keywords (`RETURN`/`EXIT` only): per KSS documentation, `HALT` pauses execution until Operator Start and resumes cleanly at the next statement, eliminating false-positive `"Unreachable code after HALT"` diagnostics and false missing-exit warnings.
+- **Industrial Safety Linter & QuickFix Precision (`industrialSafetyLinter.ts`, `codeActions.ts`):**
+  - Mode-guarded `$OV_PRO` assignments inside `IF ($MODE_OP == #AUT) OR ($MODE_OP == #EX)` (or single-line equivalents) no longer trigger false `krl-hardcoded-override` warnings or redundant guard QuickFixes.
+  - Background `sps.sub` checks in `validateSubmitModeGuards` now exclude non-actuator error/status/query helpers (such as `Gripper_SetError*()`, `*_Status*()`, `*_Check*()`).
+  - `validateLoadDataIntegrity` now inspects controller `$config.dat` `LOAD_DATA[i]` entries so `.m` weight updates for already calibrated tools with non-zero `CM`/`J` do not trigger false `krl-incomplete-dynamics` notices, and corrected dynamic model field references to `CM {X, Y, Z}` and `J {X, Y, Z}`.
+  - Updated `krl-cont-subcall-stop` messaging to distinguish classic `PTP`/`LIN`/`CIRC` (`KSS01123`/`KSS01442`) behavior from spline (`SLIN`/`SPTP`/`SCIRC`/`C_SPL`) approximation arc pause behavior.
+- **UI, Reporting, Hover Docs & Snippets Audit (`errorLens.ts`, `reportGenerator.ts`, `hover.ts`, `krlDocs.ts`, `systemVarDocs.ts`, `krl-ref.json`, `krl.code-snippets`):**
+  - Fixed collapsed `;FOLD` inline bubbles in ErrorLens to display the actual highest severity tag (`[ERROR]`/`[WARN]`/`[INFO]`/`[HINT]`) instead of hardcoding `[ERROR]`, and clarified active-file vs workspace-wide counts in the status bar tooltip.
+  - Corrected `path.longSegment` report categorization and recommendation (`> 50 mm` seam contour guidance instead of `> 1500 mm` workspace boundary text).
+  - Aligned KRL hover docs (`PTP`, `SPTP`, `SLIN`, `SCIRC`, `B_AND`, `CHAR`, `ABS`, `TRIGGER`), system variable docs (`$ACC_AXIS*`, `$ACC_EXTAX*`, `$FLAG`, `$CYCFLAG`, `$DATE`, `$CUR_MEMORY` without duplicates), `ATAN2(Y, X)` parameter ordering, subvariable hover formatting (`<xref:...>` and `²` superscript rendering), and repaired `\\$1` placeholder corruption in 11 `krl.code-snippets` entries.
 
 ## [1.10.4] - 2026-12-14
 - **Dodo Payments Checkout 14-day Pro Trial & anti-bypass hardening:**
@@ -22,7 +31,7 @@
   - Added `SESSION_SUMMARY` shutdown flush reporting anonymous session duration (`sessionDurationSec`), active KRL editing minutes (`activeKrlMinutes`), installation source (`installSource`: `vscode-marketplace`, `open-vsx`, `vsix`, `dev`), and `pro_gate:<feature>` intent counters without Telegram spam, while keeping zero PII (no raw IPs, hostnames, usernames, emails, or file paths).
   - Retained coarse Cloudflare region and ASN/provider organization (`asOrganization`) in `telemetry_devices` and Beacon alerts, and documented all telemetry scopes (including `"error"` / `"crash"` levels) in `PRIVACY.md`.
 - **Pricing, docs & studio media refresh:**
-  - Clarified across all 6 locales (`README*.md`, `SUPPORT.md`, and VitePress docs) that `LAUNCH30` (`-30%`) applies exclusively to the first billing cycle (1st month, 1st year, or one-time Lifetime) with unified global USD pricing, and refreshed the Dodo Checkout 14-day trial walkthrough video, GIF, and sidebar studio audio track (`studio_audio_lib.js`).
+  - Clarified across all 6 locales (`README*.md`, `SUPPORT.md`, and VitePress docs) unified global USD pricing (and first-billing-cycle terms for any promotional offers), and refreshed walkthrough video, GIF, and sidebar studio audio track (`studio_audio_lib.js`).
 
 ## [1.10.3] - 2026-12-07
 - **Safe controller write path & rollback hardening:**

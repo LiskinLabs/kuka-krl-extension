@@ -1,11 +1,47 @@
 ---
-title: "История версий (v1.9.32 → v1.10.3) — KRL Engineering Toolkit"
-description: "Полная история релизов KRL Engineering Toolkit от v1.9.32 до v1.10.3 со ссылками на новые команды, механизмы безопасности и визуальные доказательства."
+title: "История версий (v1.9.32 → v1.10.6) — KRL Engineering Toolkit"
+description: "Полная история релизов KRL Engineering Toolkit от v1.9.32 до v1.10.6 со ссылками на новые команды, механизмы безопасности и визуальные доказательства."
 ---
 
-# История версий (`v1.9.32 → v1.10.3`)
+# История версий (`v1.9.32 → v1.10.6`)
 
-Актуальный список изменений по `extension/CHANGELOG.md`: усиление пути записи на контроллер, линтер границ ILF `PB15142`, защита системных файлов `SS9705`, скоринг полноты бэкапов и устойчивый чат поддержки на базе Cloudflare Relay.
+Актуальный список изменений по `extension/CHANGELOG.md`: автоматический 14-дневный Pro Trial без карты, B2B-запросы в Dodo Payments MoR, выровненная по KUKA Doc диагностика (`HALT`, `$OV_PRO`, `PB15142`), защита системных файлов `SS9705`, скоринг полноты бэкапов и устойчивый чат поддержки Cloudflare Relay.
+
+---
+
+## `v1.10.6` — Автоматический 14-дневный Pro Trial, B2B Dodo MoR и умные отзывы
+
+<DocCallout type="tip" title="Главное в релизе v1.10.6">
+
+При первой установке автоматически включается **подписанный 14-дневный Pro Trial** (все 71 Pro-инструмента без привязки карты и без checkout), который на 15-й день сам возвращается в бесплатный **Community (`61` активная команда)**; команда **`krl.requestCorporateInvoice`** (`B2B Quote (Dodo)`) открыта в VS Code, промокоды переведены в инвайт-режим, а отзывы направляются точно в VS Code Marketplace или Open VSX.
+
+</DocCallout>
+
+- **Автоматический 14-дневный Pro Trial (`license.ts`, `worker.js`, `controlCenter.ts`):**
+  - Убран триал с картой в Dodo Checkout (`trial_period_days: 0` на тарифах Dodo): новые пользователи получают подписанный локальный 14-дневный Pro Trial (`trial-state.json` + monotonic time-lock) с автоматическим возвратом в Free Community на 15-й день.
+  - Промо-скидки переведены в закрытый режим выдачи по приглашению через `/api/v1/promos/trial-offer` (`hasOffer: false` публично по умолчанию).
+- **Корпоративные счета B2B через Dodo Payments MoR (`dodoB2BService.ts`, `commandVisibility.ts`):**
+  - Команда `krl.requestCorporateInvoice` выведена из `PORTAL_ONLY_COMMAND_IDS` в Control Center и дерево команд: мастер формирует динамическую B2B Checkout-сессию Dodo Payments с названием компании, страной, валютой и Tax ID / EU VAT `0%`.
+- **Отзывы по источнику установки и ASO (`telemetry.ts`, `package*.json`):**
+  - Пользователи Open VSX направляются в Open VSX, а пользователи VS Code Marketplace — в Marketplace (только на реальных KRL-проектах при `launchCount >= 5`), плюс пассивная проверка GitHub-контекста без лишних запросов.
+
+---
+
+## `v1.10.5` — Точность KSS-диагностики, Safe Linter и аудит Hover-справок
+
+- **Диагностика и граф управления (`diagnostics.ts`, `controlFlowAnalyzer.ts`):**
+  - Инструкция `HALT` исключена из терминаторов CFG (`RETURN`/`EXIT` only): согласно документации KSS, `HALT` приостанавливает программу до нажатия Start и продолжает со следующей строки — устранены ложные предупреждения `"Unreachable code after HALT"`.
+- **Точность Safety Linter и QuickFix:**
+  - Записи `$OV_PRO` под защитой `IF ($MODE_OP == #AUT) OR ($MODE_OP == #EX)` больше не вызывают ложных `krl-hardcoded-override`; фоновые проверки `sps.sub` игнорируют диагностические хелперы без актуаторов; учтён `LOAD_DATA[i]` из `$config.dat`; в `krl-cont-subcall-stop` разделено поведение `PTP`/`LIN`/`CIRC` и сплайнов (`SLIN`/`SPTP`/`SCIRC`).
+- **ErrorLens, отчёты, Hover-справки и сниппеты:**
+  - Свёрнутые баблы `;FOLD` в ErrorLens теперь показывают фактический тег серьёзности (`[ERROR]`/`[WARN]`/`[INFO]`/`[HINT]`), скорректировано описание `path.longSegment` (`> 50 mm`), выровнены Hover-справки (`PTP`, `SPTP`, `SLIN`, `SCIRC`, `TRIGGER`, `ATAN2(Y, X)`, системные переменные) и исправлены 11 записей в `krl.code-snippets`.
+
+---
+
+## `v1.10.4` — Усиление серверного кэша лицензий и аудит приватности
+
+- Усилена проверка подписанного кэша (`verifySignedCacheRecord`) и дедупликация событий биллинга в Cloudflare Worker (`tg_dedupe:lic:`).
+- В `PRIVACY.md` задокументирована анонимная статистика `SESSION_SUMMARY` (`sessionDurationSec`, `activeKrlMinutes`, `installSource`) без передачи PII.
 
 ---
 

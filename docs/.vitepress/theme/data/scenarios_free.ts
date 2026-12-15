@@ -1071,72 +1071,72 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     tier: 'free',
     i18n: {
       en: {
-        title: 'Pro License Activation, 14-Day Trial & Dodo Customer Portal',
-        summary: 'Activate, check, or deactivate Pro licenses, launch a 14-day Pro trial ($0 due today via Dodo Checkout), or manage billing.',
-        howItWorks: 'Covers 7 billing/license commands from KUKA Commands sidebar or Palette: krl.openPricingPlans -> Start 14-Day Pro Trial ($0 today via Dodo Checkout, LAUNCH30 -30% first cycle only), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (transfer seat), krl.openCustomerPortal (Dodo Payments), and krl.manageSubscription.',
+        title: 'Pro License Activation, Automatic 14-Day Trial & Dodo Customer Portal',
+        summary: 'Automatic card-free 14-day Pro trial on first install, license key activation/deactivation, and direct Dodo Payments billing management.',
+        howItWorks: 'Covers license and plan commands from KUKA Commands sidebar or Palette: fresh installs start with an automatic, signed 14-day Pro trial (all 71 Pro tools, zero credit card, auto-reverts to Free on day 15), plus krl.openPricingPlans, krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (transfer seat), krl.openCustomerPortal (Dodo Payments), and krl.manageSubscription.',
         useCases: [
-          'Starting a full 14-day Pro trial ($0 due today via Dodo Checkout) from the KUKA sidebar menu.',
+          'Evaluating all 71 Pro tools automatically for 14 days immediately upon first install without checkout friction.',
           'Transferring a floating Engineer Pro seat from an office desktop to a commissioning laptop via Deactivate -> Activate.',
           'Managing renewals or downloading receipts inside Dodo Customer Portal.'
         ],
-        beforeText: 'Opaque licensing emails or losing an activation when switching laptops.',
-        afterText: 'Self-service Trial ($0 today), Status, Deactivation, and direct Dodo Payments management inside Control Center.'
+        beforeText: 'Checkout hurdles before testing or losing an activation when switching laptops.',
+        afterText: 'Automatic card-free 14-day Trial, seat transfer, Status, and Dodo Payments management inside Control Center.'
       },
       ru: {
-        title: 'Лицензирование, 14-дневный Trial и кабинет Dodo Payments',
-        summary: 'Активация, проверка статуса, перенос ключа между ПК, запуск 14-дневного Pro Trial ($0 сегодня через Dodo Checkout) и управление подпиской.',
-        howItWorks: 'Семь команд управления доступом из меню KUKA или палитры: krl.openPricingPlans -> 14-дневный триал ($0 сегодня через Dodo Checkout, промокод LAUNCH30 -30% на первый период), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal и krl.manageSubscription.',
+        title: 'Лицензирование, автоматический 14-дневный Trial и кабинет Dodo Payments',
+        summary: 'Автоматический 14-дневный Pro Trial без карты при первой установке, активация, перенос ключа между ПК и управление подпиской.',
+        howItWorks: 'Управление лицензиями из меню KUKA или палитры: при первой установке автоматически активируется подписанный 14-дневный Pro Trial (все 71 Pro-инструмент, без карты, автовозврат в Free на 15-й день), а также krl.openPricingPlans, krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal и krl.manageSubscription.',
         useCases: [
-          'Быстрый запуск 14-дневного Pro Trial через KUKA-меню и Dodo Checkout ($0 сегодня, ключ сразу на Email).',
+          'Мгновенная оценка всех 71 Pro-модуля в течение 14 дней сразу после установки без привязки карты.',
           'Перенос лицензии со стационарного ПК на выездной ноутбук пусконаладчика через Deactivate → Activate.',
           'Продление, смена карты и загрузка документов в кабинете покупателя Dodo Payments.'
         ],
-        beforeText: 'Ожидание ручного сброса лицензии через техподдержку при смене ноутбука.',
-        afterText: 'Мгновенный триал ($0 сегодня), перенос устройства и активация ключа прямо из бокового меню VS Code.'
+        beforeText: 'Необходимость оформлять триал через checkout или ждать сброса при смене ноутбука.',
+        afterText: 'Автоматический 14-дневный Pro Trial с автовозвратом в Free и активация/перенос ключа прямо из VS Code.'
       },
       de: {
-        title: 'Pro-Lizenzierung, 14-Tage-Testversion & Dodo-Kundenportal',
-        summary: 'Lizenzen aktivieren, prüfen oder übertragen, 14-Tage-Pro-Test ($0 heute fällig via Dodo Checkout) starten und Abos verwalten.',
-        howItWorks: 'Sieben Befehle im KUKA-Seitenmenü: krl.openPricingPlans -> 14-Tage-Test ($0 heute via Dodo Checkout, LAUNCH30 -30% nur für den ersten Zyklus), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal und krl.manageSubscription.',
+        title: 'Pro-Lizenzierung, automatischer 14-Tage-Test & Dodo-Kundenportal',
+        summary: 'Automatische 14-tägige Pro-Testphase ohne Karte bei Erstinstallation, Aktivierung, Umzug und Abo-Verwaltung.',
+        howItWorks: 'Sieben Lizenzbefehle im KUKA-Seitenmenü: Bei Erstinstallation startet automatisch ein signierter 14-Tage-Pro-Test (danach automatisch Free), ergänzt durch krl.openPricingPlans, krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal und krl.manageSubscription.',
         useCases: [
-          'Start der 14-tägigen Pro-Testphase direkt über das KUKA-Seitenmenü und Dodo Checkout ($0 heute).',
+          'Vollständiger 14-Tage-Pro-Test direkt nach der Installation ganz ohne Zahlungsdaten.',
           'Unkomplizierter Lizenzumzug vom Büro-PC auf den Baustellen-Laptop.'
         ],
-        beforeText: 'Manuelles Warten auf Lizenzfreigaben bei Hardware-Wechsel.',
-        afterText: 'Eigenständige Aktivierung, Statusprüfung, Testversion ($0 heute) und Portalzugriff in VS Code.'
+        beforeText: 'Checkout-Hürde vor dem Testen oder manuelles Warten bei Hardware-Wechsel.',
+        afterText: 'Automatischer 14-Tage-Test ohne Karte, Eigenständige Aktivierung und Dodo-Portalzugriff in VS Code.'
       },
       es: {
-        title: 'Licencias Pro, Prueba de 14 Días y Portal Dodo Payments',
-        summary: 'Activa, verifica o traslada licencias Pro, inicia una prueba de 14 días ($0 hoy en Dodo Checkout) y gestiona tu suscripción.',
-        howItWorks: 'Incluye krl.openPricingPlans -> prueba de 14 días ($0 hoy vía Dodo Checkout, LAUNCH30 -30% primer ciclo), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal y krl.manageSubscription.',
+        title: 'Licencias Pro, Prueba Automática de 14 Días y Portal Dodo Payments',
+        summary: 'Prueba Pro automática de 14 días sin tarjeta al instalar, activación, traslado de licencia y gestión en Dodo Payments.',
+        howItWorks: 'Al instalar se inicia automáticamente una prueba Pro de 14 días (regresa a Free en el día 15), junto a krl.openPricingPlans, krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal y krl.manageSubscription.',
         useCases: [
-          'Activar la prueba Pro de 14 días desde la barra lateral KUKA mediante Dodo Checkout ($0 hoy).',
+          'Evaluar las 71 herramientas Pro durante 14 días nada más instalar sin introducir tarjeta.',
           'Mover una licencia del PC de oficina al portátil de planta de forma autónoma.'
         ],
-        beforeText: 'Esperar asistencia por correo para liberar activaciones al cambiar de equipo.',
-        afterText: 'Gestión completa de prueba ($0 hoy), activación y portal de cliente dentro de VS Code.'
+        beforeText: 'Pasar por una pasarela de pago antes de probar o esperar soporte al cambiar de PC.',
+        afterText: 'Prueba automática sin tarjeta, activación, traslado y portal Dodo dentro de VS Code.'
       },
       it: {
-        title: 'Licenze Pro, Prova 14 Giorni e Portale Dodo Payments',
-        summary: 'Attiva, verifica o trasferisci licenze Pro, avvia una prova di 14 giorni ($0 oggi con Dodo Checkout) e gestisci l\'abbonamento.',
-        howItWorks: 'Comprende 7 comandi dalla barra laterale KUKA: krl.openPricingPlans -> prova di 14 giorni ($0 oggi via Dodo Checkout, LAUNCH30 -30% primo ciclo), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal e krl.manageSubscription.',
+        title: 'Licenze Pro, Prova Automatica 14 Giorni e Portale Dodo Payments',
+        summary: 'Prova Pro automatica di 14 giorni senza carta alla prima installazione, attivazione, trasferimento e portale Dodo.',
+        howItWorks: 'La prima installazione avvia automaticamente una prova Pro di 14 giorni (torna a Free al 15° giorno), insieme a krl.openPricingPlans, krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal e krl.manageSubscription.',
         useCases: [
-          'Avvio rapido della prova Pro di 14 giorni dal menu KUKA tramite Dodo Checkout ($0 oggi).',
+          'Provare subito tutti i 71 moduli Pro per 14 giorni senza carta di credito.',
           'Trasferimento rapido della licenza tra postazione fissa e portatile da collaudo.'
         ],
-        beforeText: 'Richieste manuali via e-mail per spostare la licenza su un nuovo PC.',
-        afterText: 'Attivazione, prova ($0 oggi), stato licenza e portale Dodo Payments integrati.'
+        beforeText: 'Checkout obbligatorio prima della prova o richieste manuali per cambiare PC.',
+        afterText: 'Prova automatica di 14 giorni senza carta, stato licenza e portale Dodo Payments integrati.'
       },
       tr: {
-        title: 'Pro Lisanslama, 14 Günlük Deneme ve Dodo Portalı',
-        summary: 'Pro lisanslarını etkinleştirin, kontrol edin, taşıyın; Dodo Checkout ile bugün $0 ödeyerek 14 günlük deneme başlatın.',
-        howItWorks: 'KUKA kenar çubuğundan 7 komut: krl.openPricingPlans -> 14 günlük deneme (Dodo Checkout ile bugün $0, LAUNCH30 ilk dönem -%30), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal ve krl.manageSubscription.',
+        title: 'Pro Lisanslama, Otomatik 14 Günlük Deneme ve Dodo Portalı',
+        summary: 'İlk kurulumda kartsız otomatik 14 günlük Pro denemesi, lisans etkinleştirme/taşıma ve Dodo fatura yönetimi.',
+        howItWorks: 'İlk kurulumda imzalı 14 günlük Pro denemesi otomatik başlar (15. günde kendiliğinden Free olur); ayrıca krl.openPricingPlans, krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal ve krl.manageSubscription komutlarını sunar.',
         useCases: [
-          'KUKA yan menüsünden Dodo Checkout üzerinden 14 günlük tam Pro denemeyi ($0 bugün) başlatmak.',
+          'Kurulumdan hemen sonra kredi kartı olmadan 71 Pro aracının tamamını 14 gün otomatik denemek.',
           'Lisansı ofis bilgisayarından saha dizüstü bilgisayarına kendiniz taşımak.'
         ],
-        beforeText: 'Bilgisayar değişiminde destek ekibinden lisans sıfırlama beklemek.',
-        afterText: 'VS Code yan menüsünden tek adımla Trial ($0 bugün), etkinleştirme ve Dodo fatura portalı.'
+        beforeText: 'Deneme için kart girmek veya bilgisayar değişiminde sıfırlama beklemek.',
+        afterText: 'Otomatik 14 günlük kartsız deneme, koltuk taşıma ve Dodo müşteri portalı tek merkezde.'
       }
     }
   },
@@ -1219,70 +1219,70 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     tier: 'free',
     i18n: {
       en: {
-        title: 'B2B Corporate Invoices, Angebot & EU VAT 0% Portal',
-        summary: 'One-click transition from Control Center Billing to the Dodo Payments Customer Portal for formal corporate invoices and VAT-exempt receipts.',
-        howItWorks: 'Legacy in-IDE invoice commands (krl.requestCorporateInvoice, krl.downloadLatestInvoice, krl.manageInvoices) belong to PORTAL_ONLY_COMMAND_IDS and are intentionally hidden from VS Code menus. krl.openCustomerPortal opens the Dodo Payments portal directly with a single CTA.',
+        title: 'B2B Corporate Quotes, Invoices & EU VAT 0% (Dodo MoR)',
+        summary: 'Generate a formal employer B2B Checkout & Quote link in VS Code (krl.requestCorporateInvoice) and manage invoices in the Dodo Payments Customer Portal.',
+        howItWorks: 'krl.requestCorporateInvoice launches an in-IDE wizard creating a dynamic B2B Checkout session via Dodo Payments (Merchant of Record) with company name, country, Tax ID / EU VAT 0% Reverse Charge, and shareable quote link, while krl.downloadLatestInvoice and krl.manageInvoices remain portal-only (krl.openCustomerPortal).',
         useCases: [
-          'Procurement teams downloading official B2B VAT 0% invoices or updating corporate billing details.',
-          'Requesting formal Angebot / quotes with company Tax ID directly from Dodo.'
+          'Engineers requesting an official Dodo B2B Checkout & Quote link to forward directly to company purchasing.',
+          'Procurement teams downloading official B2B VAT 0% invoices inside the Dodo Customer Portal.'
         ],
-        beforeText: 'Confusion between duplicate in-IDE invoice buttons and external billing pages.',
-        afterText: 'Single clean Dodo Payments Customer Portal CTA in Control Center → Account & Support.'
+        beforeText: 'Manual back-and-forth emails to prepare corporate Tax ID invoices and procurement links.',
+        afterText: 'Instant B2B Quote generation in VS Code (Dodo Payments MoR) plus Customer Portal invoice downloads.'
       },
       ru: {
-        title: 'B2B-счета, КП (Angebot) и EU VAT 0% на портале Dodo',
-        summary: 'Единая точка перехода из Control Center в кабинет покупателя Dodo Payments для счетов, Tax ID и закрывающих PDF.',
-        howItWorks: 'Устаревшие портальные команды (krl.requestCorporateInvoice, krl.downloadLatestInvoice, krl.manageInvoices) скрыты (PORTAL_ONLY_COMMAND_IDS). Вход выполняется через единую кнопку «Открыть кабинет покупателя Dodo Payments» (krl.openCustomerPortal).',
+        title: 'B2B-счета, КП для закупки и EU VAT 0% (Dodo Payments MoR)',
+        summary: 'Создание корпоративной B2B-ссылки / КП прямо из VS Code (krl.requestCorporateInvoice) и управление счетами в кабинете Dodo Payments.',
+        howItWorks: 'Команда krl.requestCorporateInvoice активно доступна в Control Center и палитре: мастер формирует B2B Checkout-сессию Dodo Payments (Merchant of Record) с реквизитами, страной, Tax ID и ставкой EU VAT 0%, а история и скачивание PDF доступны через krl.openCustomerPortal (portal-only).',
         useCases: [
-          'Оформление B2B-инвойсов с EU VAT 0% по реквизитам компании и VAT ID.',
-          'Скачивание истории счетов бухгалтерией интегратора через портал Dodo.'
+          'Отправка готовой B2B-ссылки Dodo на оплату или выставление счёта в отдел закупок работодателя.',
+          'Скачивание закрывающих PDF-документов с EU VAT 0% бухгалтерией интегратора в портале Dodo.'
         ],
-        beforeText: 'Путаница с дублирующими кнопками счетов внутри редактора.',
-        afterText: 'Чёткий единый CTA перехода на портал Dodo Payments.'
+        beforeText: 'Ручная переписка для получения корпоративного счёта с VAT ID и ссылкой на оплату.',
+        afterText: 'Моментальная генерация B2B Quote в VS Code через Dodo MoR и загрузка счетов в портале.'
       },
       de: {
-        title: 'B2B-Rechnungen, Angebot & 0 % USt.-Portal (Dodo)',
-        summary: 'Direkter Einstieg aus dem Control Center ins Dodo-Kundenportal für B2B-Rechnungen und USt-IdNr.-Belege.',
-        howItWorks: 'Interne Portal-IDs (krl.requestCorporateInvoice, downloadLatestInvoice, manageInvoices) sind über PORTAL_ONLY_COMMAND_IDS ausgeblendet; krl.openCustomerPortal führt direkt zum Dodo-Kundenportal.',
+        title: 'B2B-Angebote, Rechnungen & 0 % EU-MwSt. (Dodo MoR)',
+        summary: 'B2B-Angebot & Checkout-Link direkt in VS Code erstellen (krl.requestCorporateInvoice) und Belege im Dodo-Kundenportal verwalten.',
+        howItWorks: 'krl.requestCorporateInvoice öffnet einen Assistenten zur Erstellung einer Dodo-Payments-B2B-Checkout-Sitzung (Merchant of Record) mit Firmenname, USt-IdNr. (0 % Reverse Charge) und freigabefähigem Link; downloadLatestInvoice/manageInvoices verbleiben im Portal (krl.openCustomerPortal).',
         useCases: [
-          'Abruf steuerfreier B2B-Rechnungen (EU VAT 0 %) mit hinterlegter USt-IdNr.',
-          'Zentrale Rechnungsverwaltung durch den Einkauf ohne Entwickler-Support.'
+          'Direktes Erstellen eines B2B-Checkout-Links zur Weitergabe an Einkauf oder Buchhaltung.',
+          'Abruf steuerfreier B2B-Rechnungen (EU VAT 0 %) im Dodo-Kundenportal.'
         ],
-        beforeText: 'Unnötige doppelte Rechnungs-Schaltflächen innerhalb von VS Code.',
-        afterText: 'Ein klarer Portal-Button im Control Center unter Account & Support.'
+        beforeText: 'Manuelle E-Mail-Anfragen für Firmenangebote mit USt-IdNr.',
+        afterText: 'Direkter B2B-Quote-Generator via Dodo MoR plus sauberer Portal-Button im Control Center.'
       },
       es: {
-        title: 'Facturación B2B, Presupuesto y Portal IVA 0% (Dodo)',
-        summary: 'Acceso directo desde Control Center al Portal de Cliente Dodo Payments para facturas corporativas con Tax ID.',
-        howItWorks: 'Los IDs de portal (krl.requestCorporateInvoice, downloadLatestInvoice, manageInvoices) están ocultos mediante PORTAL_ONLY_COMMAND_IDS; krl.openCustomerPortal abre directamente el portal Dodo.',
+        title: 'Presupuestos B2B, Facturas e IVA 0% (Dodo MoR)',
+        summary: 'Genera enlaces de pago y presupuesto B2B en VS Code (krl.requestCorporateInvoice) y gestiona facturas en el Portal Dodo Payments.',
+        howItWorks: 'krl.requestCorporateInvoice crea una sesión B2B dinámica en Dodo Payments (Merchant of Record) con Tax ID / IVA 0%, mientras que downloadLatestInvoice y manageInvoices permanecen en el portal (krl.openCustomerPortal).',
         useCases: [
-          'Descarga de facturas B2B exentas de IVA intracomunitario.',
-          'Actualización autónoma de datos fiscales de la empresa integradora.'
+          'Generar un enlace B2B oficial de Dodo para remitir directamente al departamento de compras.',
+          'Descarga de facturas B2B exentas de IVA intracomunitario.'
         ],
-        beforeText: 'Botones redundantes de facturación dentro de la interfaz del IDE.',
-        afterText: 'Botón único claro hacia el Portal de Cliente Dodo Payments.'
+        beforeText: 'Solicitudes manuales por correo para presupuestos corporativos con Tax ID.',
+        afterText: 'Asistente B2B directo en VS Code vía Dodo MoR y portal de facturas.'
       },
       it: {
-        title: 'Fatture B2B, Preventivo e Portale IVA 0% (Dodo)',
-        summary: 'Accesso diretto da Control Center al Portale Clienti Dodo Payments per fatture aziendali e gestione Tax ID.',
-        howItWorks: 'I comandi solo-portale (krl.requestCorporateInvoice, downloadLatestInvoice, manageInvoices) sono nascosti via PORTAL_ONLY_COMMAND_IDS; krl.openCustomerPortal apre il portale Dodo.',
+        title: 'Preventivi B2B, Fatture e IVA 0% (Dodo MoR)',
+        summary: 'Genera link di preventivo/acquisto B2B in VS Code (krl.requestCorporateInvoice) e gestisci le fatture nel Portale Clienti Dodo.',
+        howItWorks: 'krl.requestCorporateInvoice avvia un flusso guidato che crea una sessione B2B Dodo Payments (Merchant of Record) con ragione sociale e P.IVA/VAT ID; i comandi solo-portale rimandano a krl.openCustomerPortal.',
         useCases: [
-          'Scaricamento autonomo di fatture B2B con inversione contabile / VAT ID.',
-          'Gestione amministrativa degli abbonamenti direttamente dal portale.'
+          'Inviare un link B2B ufficiale Dodo direttamente all’ufficio acquisti aziendale.',
+          'Scaricamento autonomo di fatture B2B con inversione contabile / VAT ID.'
         ],
-        beforeText: 'Pulsanti duplicati di fatturazione all\'interno dell\'editor.',
-        afterText: 'Unico pulsante chiaro verso il Portale Clienti Dodo Payments.'
+        beforeText: 'Attesa manuale via e-mail per ricevere un preventivo aziendale.',
+        afterText: 'Generazione immediata del B2B Quote in VS Code tramite Dodo MoR e portale clienti.'
       },
       tr: {
-        title: 'B2B Kurumsal Faturalar ve Dodo Müşteri Portalı',
-        summary: 'Vergi kimlikli B2B faturalar ve PDF belgeler için Control Center üzerinden Dodo müşteri portalına tek tıkla erişim.',
-        howItWorks: 'Yalnızca portalda yer alan eski komutlar (krl.requestCorporateInvoice, downloadLatestInvoice, manageInvoices) gizlenmiştir; krl.openCustomerPortal doğrudan Dodo müşteri portalını açar.',
+        title: 'B2B Kurumsal Teklif, Fatura ve Dodo Müşteri Portalı',
+        summary: 'VS Code içinden B2B teklif/ödeme bağlantısı oluşturun (krl.requestCorporateInvoice) ve faturaları Dodo portalından yönetin.',
+        howItWorks: 'krl.requestCorporateInvoice komutu şirket bilgileri ve vergi numarasıyla Dodo Payments (Merchant of Record) B2B ödeme bağlantısı üretir; arşiv faturalar için krl.openCustomerPortal Dodo portalını açar.',
         useCases: [
-          'Şirket vergi numarasıyla kurumsal B2B fatura ve belge indirmek.',
-          'Ödeme yöntemleri ve abonelikleri doğrudan Dodo panelinden yönetmek.'
+          'Satınalma birimine doğrudan resmi Dodo B2B ödeme ve teklif bağlantısı iletmek.',
+          'Şirket vergi numarasıyla kurumsal B2B fatura ve belge indirmek.'
         ],
-        beforeText: 'IDE içinde portalla çakışan gereksiz fatura butonları.',
-        afterText: 'Control Center içinde tek ve net Dodo müşteri portalı bağlantısı.'
+        beforeText: 'Şirket faturası ve satınalma bağlantısı için e-posta beklemek.',
+        afterText: 'VS Code içinden anında Dodo MoR B2B teklif oluşturma ve portal üzerinden fatura erişimi.'
       }
     }
   },

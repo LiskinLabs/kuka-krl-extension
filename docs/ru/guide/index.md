@@ -1,11 +1,11 @@
 ---
-title: "Введение — KRL Engineering Toolkit v1.10.3"
+title: "Введение — KRL Engineering Toolkit v1.10.6"
 description: "Инженерная IDE для промышленной робототехники KUKA в VS Code (KR C2/C4/C5, KSS 5.4–8.7, VSS/VKRC, iiQKA.OS2 9.0–9.3) — 140 команд, 55 сценариев и 192 верифицированных медиафайла."
 ---
 
 # KRL Engineering Toolkit для KUKA
 
-**Версия `1.10.3`** · **140 команд** (`131` активная field-UI · `9` скрытых/удалённых/portal-only) · **55 сценариев** · **192 верифицированных медиафайла**
+**Версия `1.10.6`** · **140 команд** (`132` активных field-UI · `8` скрытых/удалённых/portal-only) · **55 сценариев** · **192 верифицированных медиафайла**
 
 KRL Engineering Toolkit превращает VS Code в детерминированную инженерную среду для контроллеров **KUKA KR C2, KR C4 и KR C5** под управлением **KSS 5.4–8.7**, **VSS (VKRC)** и **iiQKA.OS2 9.0–9.3** — без необходимости запускать WorkVisual, KUKA.Sim или сторонние DLL для статического анализа и телеметрии.
 
@@ -36,7 +36,7 @@ KRL Engineering Toolkit превращает VS Code в детерминиров
     description="Подключение к iiQKA.OS2 VRC (127.0.0.1:5018) и OfficeLite, двусторонний Diff Review, KOP/SPOC/SHA-256 и KSS Compile Gate."
     href="/ru/guide/scada-live-monitor"
     icon="radio"
-    badge="NEW v1.10.3"
+    badge="v1.10.6"
   />
   <DocCard
     title="Интеграции (.wvs, .vcmx, ПЛК, MCP)"
@@ -53,13 +53,13 @@ KRL Engineering Toolkit превращает VS Code в детерминиров
 
 </DocCallout>
 
-## Архитектура системы (v1.10.3)
+## Архитектура системы (v1.10.6)
 
 <ArchitectureDiagram />
 
-## Ключевые сценарии v1.10.3
+## Ключевые сценарии v1.10.6
 
-### 1. Двусторонняя Live-синхронизация, Diff-деплой и KSS Compile Gate (`v1.10.3`)
+### 1. Двусторонняя Live-синхронизация, Diff-деплой и KSS Compile Gate (`v1.10.6`)
 
 <ScenarioMediaViewer scenario="pro/live-sync-deploy-compile-gate" initialTab="gif" />
 

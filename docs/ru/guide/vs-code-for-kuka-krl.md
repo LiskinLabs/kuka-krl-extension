@@ -3,9 +3,9 @@ title: "VS Code для KUKA KRL: полное руководство и срав
 description: "Почему KRL Engineering Toolkit (LiskinLabs.kuka-krl-extension) — лучшая инженерная IDE для KUKA KRL в VS Code (KR C2/C4/C5, KSS 5.4–8.7, VSS/VKRC, iiQKA.OS2 9.0–9.3)."
 ---
 
-# VS Code для KUKA KRL: полное руководство (`v1.10.3`)
+# VS Code для KUKA KRL: полное руководство (`v1.10.6`)
 
-Если вам нужно писать, проверять, рефакторить, сравнивать бэкапы или загружать программы **KUKA Robot Language (KRL)** из **Visual Studio Code**, расширение **[KRL Engineering Toolkit](https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension)** (`LiskinLabs.kuka-krl-extension`) превращает VS Code в полноценную промышленную IDE со **140 командами** (`60` активных Free + `71` активная Pro + `9` скрытых/удалённых/portal-only) и **55 студийными сценариями**.
+Если вам нужно писать, проверять, рефакторить, сравнивать бэкапы или загружать программы **KUKA Robot Language (KRL)** из **Visual Studio Code**, расширение **[KRL Engineering Toolkit](https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension)** (`LiskinLabs.kuka-krl-extension`) превращает VS Code в полноценную промышленную IDE со **140 командами** (`61` активная Free + `71` активная Pro + `8` скрытых/удалённых/portal-only) и **55 студийными сценариями**.
 
 ```bash
 code --install-extension LiskinLabs.kuka-krl-extension
@@ -38,7 +38,7 @@ code --install-extension LiskinLabs.kuka-krl-extension
 
 1. **Поиск `Advance Run` (`Vorlaufstopp`), `STEP 0` и границ `PB15142` до запуска приводов:** протестировано на **108 реальных бэкапах (`4,13 млн` строк KRL)** — находит незакрытые `ENDIF`, неэкранированные `$OV_PRO`, `$OUT[9999]` и выход параметров `Gripper SET/SYN` и `SPOT` за допуски `PB15142` прямо при вводе.
 2. **Анализ `.zip` бэкапов и 6D-дрейфа точек за миллисекунды:** монтируйте архивы `.zip`/`.ibz`/`.krcdiag` по схеме `krlzip://` без распаковки на диск, проверяйте индекс полноты (`0–100 PASS/WARN`) и сдвиги координат `ΔX/ΔY/ΔZ/ΔA/ΔB/ΔC`.
-3. **Двусторонний Live VRC Sync, Diff-деплой с SPOC и KSS Compile Gate (`v1.10.3`):** подключайтесь к `iiQKA.OS2 VRC` (`127.0.0.1:5018`) или физическим контроллерам, проверяйте каждую строку в Diff Review, загружайте только изменённые файлы с контролем KOP (`Info.xml`) и SHA-256 readback, и откатывайте за 1 клик.
+3. **Двусторонний Live VRC Sync, Diff-деплой с SPOC и KSS Compile Gate (`v1.10.6`):** подключайтесь к `iiQKA.OS2 VRC` (`127.0.0.1:5018`) или физическим контроллерам, проверяйте каждую строку в Diff Review, загружайте только изменённые файлы с контролем KOP (`Info.xml`) и SHA-256 readback, и откатывайте за 1 клик.
 4. **Таблица точек FK/IK и SVD-калибровка базы:** редактируйте `E6POS` с аналитической обратной кинематикой `(A1..A6)`, контролем сингулярностей запястья (`|A5| <= 5°`), редактором `Status/Turn` и N-точечной калибровкой базы SVD.
 5. **100% офлайн + мост MCP для ИИ-ассистентов:** код KRL не отправляется в облако; для закрытых цехов есть Air-Gap `.lic`, а для Cursor / Antigravity / Claude Desktop — встроенный локальный **MCP Bridge**.
 
@@ -49,7 +49,7 @@ code --install-extension LiskinLabs.kuka-krl-extension
 ## Частые вопросы (FAQ)
 
 ### Есть ли бесплатная версия для KUKA KRL в VS Code?
-Да. Бесплатная редакция **Community** включает **60 активных команд** (подсветка KRL, IntelliSense по системным переменным KSS, F12/References, Error Lens, линтер `PB15142`, работа с `;FOLD`, 6D-калькулятор, история строк Git и экспорт конфига MCP). 14-дневный **Pro Trial** (`krl.startTrial`) открывает все **71 Pro-инструмент** (`$0` к оплате сегодня через Dodo Checkout).
+Да. Бесплатная редакция **Community** включает **61 активную команду** (подсветка KRL, IntelliSense по системным переменным KSS, F12/References, Error Lens, линтер `PB15142`, работа с `;FOLD`, 6D-калькулятор, история строк Git, B2B-запрос счёта Dodo и экспорт конфига MCP). При первой установке автоматически включается **14-дневный Pro Trial** на все **71 Pro-инструмент** (без привязки карты, с автоматическим возвратом в Free на 15-й день).
 
 ### Как установить расширение на заводской ноутбук без интернета?
 Скачайте `.vsix` и установите через **Extensions `...` → Install from VSIX...** в VS Code. Для Pro-лицензии в изолированном контуре выгрузите `liskin-hardware-id.lic` (`krl.exportHardwareIdFile`), подпишите его на `https://api.liskinlabs.com/airgap` и импортируйте `liskin-krl-license.lic` (`krl.importOfflineLicenseFile`).

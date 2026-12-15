@@ -257,7 +257,7 @@
                   : 'border-[#FF5E00]/35 bg-[#FF5E00]/10 text-[#C2410C] hover:bg-[#FF5E00]/15'
               ]"
             >
-              <span class="rounded-full bg-[#FF5E00] px-2 py-0.5 font-mono text-[10px] font-bold text-white">v1.10.3</span>
+              <span class="rounded-full bg-[#FF5E00] px-2 py-0.5 font-mono text-[10px] font-bold text-white">v1.10.6</span>
               <span>{{ releaseBannerText }} <span aria-hidden="true">→</span></span>
             </a>
 
@@ -1395,7 +1395,7 @@
               <li><a :href="withBase(t.header.docsLink)" class="hover:text-[#FF7A2F]">{{ t.footer.links.docs }}</a></li>
               <li><a :href="withBase(`${docLocalePrefix}/guide/command-reference`)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'Все 140 команд' : 'All 140 Commands' }}</a></li>
               <li><a :href="withBase(`${docLocalePrefix}/guide/media-gallery`)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'Витрина и медиа (192)' : 'Showcase & Media (192)' }}</a></li>
-              <li><a :href="withBase(changelogHref)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'История версий v1.10.3' : 'Changelog v1.10.3' }}</a></li>
+              <li><a :href="withBase(changelogHref)" class="hover:text-[#FF7A2F]">{{ currentLang === 'ru' ? 'История версий v1.10.6' : 'Changelog v1.10.6' }}</a></li>
               <li><a :href="withBase('/llms.txt')" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF7A2F]">AI Docs (llms.txt)</a></li>
               <li>
                 <a
@@ -1923,7 +1923,7 @@ const checkoutBusy = ref<string | null>(null)
 const buildCheckoutUrl = (productId: string) => {
   const locale = encodeURIComponent(currentLang.value || 'en')
   const returnUrl = encodeURIComponent(`${GATEWAY_URL}/checkout/success?lang=${locale}`)
-  return `https://checkout.dodopayments.com/buy/${productId}?redirect_url=${returnUrl}&singlePage=true&showDiscounts=true&discountCode=LAUNCH30`
+  return `https://checkout.dodopayments.com/buy/${productId}?redirect_url=${returnUrl}&singlePage=true&showDiscounts=true`
 }
 
 const startCheckout = async (productId: string) => {
@@ -1938,7 +1938,6 @@ const startCheckout = async (productId: string) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         productId,
-        discountCode: 'LAUNCH30',
         source: 'landing_page',
         locale: currentLang.value || 'en'
       }),

@@ -1,11 +1,47 @@
 ---
-title: "Changelog (v1.9.32 → v1.10.3) — KRL Engineering Toolkit"
-description: "Release history of KRL Engineering Toolkit from v1.9.32 through v1.10.3 with links to new commands, safety gates, and studio media proofs."
+title: "Changelog (v1.9.32 → v1.10.6) — KRL Engineering Toolkit"
+description: "Release history of KRL Engineering Toolkit from v1.9.32 through v1.10.6 with links to new commands, safety gates, and studio media proofs."
 ---
 
-# Changelog (`v1.9.32 → v1.10.3`)
+# Changelog (`v1.9.32 → v1.10.6`)
 
-Complete release notes from `extension/CHANGELOG.md` covering live controller write-path hardening, `PB15142` ILF bounds linting, `SS9705` System File Guard, Backup Completeness Scoring, and Cloudflare Support Relay resilience.
+Complete release notes from `extension/CHANGELOG.md` covering frictionless 14-day automatic onboarding, Dodo Payments MoR B2B quotes, KSS-aligned diagnostics & Hover docs (`HALT` reachability, `$OV_PRO` guard awareness, `PB15142`), `SS9705` System File Guard, Backup Completeness Scoring, and Cloudflare Support Relay resilience.
+
+---
+
+## `v1.10.6` — Automatic 14-Day Pro Trial, Dodo MoR B2B Quotes & Smart Store Reviews
+
+<DocCallout type="tip" title="Highlights in v1.10.6">
+
+First-time installs now start with an **automatic, signed 14-day Pro trial** (zero credit card or checkout required) that seamlessly reverts to **Free Community (`61` active commands)** on day 15, exposes **`krl.requestCorporateInvoice`** (`B2B Quote (Dodo)`), moves promo discounts to invite-only, and adds store-aware Marketplace / Open VSX review prompts.
+
+</DocCallout>
+
+- **Frictionless 14-Day Automatic Pro Trial (`license.ts`, `worker.js`, `controlCenter.ts`):**
+  - Eliminated Dodo Checkout card friction (`trial_period_days: 0` on Dodo Subscriptions): new users get an immediate signed 14-day Pro trial (`trial-state.json` + monotonic time-lock) that auto-transitions cleanly to Community Free on day 15.
+  - Moved promotional discounts to private invitation-only server grants (`/api/v1/promos/trial-offer` returns `hasOffer: false` publicly unless granted to selected users).
+- **Dodo Payments MoR B2B Quote / Invoice (`dodoB2BService.ts`, `commandVisibility.ts`):**
+  - Promoted `krl.requestCorporateInvoice` out of `PORTAL_ONLY_COMMAND_IDS` into active VS Code menus (`B2B Quote (Dodo)`), creating dynamic Dodo Checkout sessions with company name, country, currency, and EU VAT `0%` Tax ID forwarding.
+- **Store-Aware Reviews & ASO (`telemetry.ts`, `package*.json`):**
+  - Routes Open VSX users to Open VSX ratings and VS Code Marketplace users to Marketplace (`launchCount >= 5` on real KRL workspaces only), alongside passive GitHub account detection and complementary WorkVisual/OfficeLite store positioning.
+
+---
+
+## `v1.10.5` — KSS-Aligned Diagnostics, Safety Linter Precision & Hover Docs Audit
+
+- **Diagnostics & Control-Flow Accuracy (`diagnostics.ts`, `controlFlowAnalyzer.ts`):**
+  - Removed `HALT` from CFG termination keywords (`RETURN`/`EXIT` only): per KSS documentation, `HALT` pauses execution until Operator Start and resumes cleanly at the next statement, eliminating false `"Unreachable code after HALT"` diagnostics.
+- **Industrial Safety Linter & QuickFix Precision:**
+  - Mode-guarded `$OV_PRO` assignments inside `IF ($MODE_OP == #AUT) OR ($MODE_OP == #EX)` no longer emit false `krl-hardcoded-override` warnings; background `sps.sub` checks ignore non-actuator status/error helpers; `LOAD_DATA[i]` checks in `$config.dat` prevent false `krl-incomplete-dynamics` notices; and `krl-cont-subcall-stop` distinguishes classic `PTP`/`LIN`/`CIRC` from spline approximation arcs.
+- **UI, Reporting, Hover Docs & Snippets:**
+  - Fixed collapsed `;FOLD` ErrorLens inline tags (`[ERROR]`/`[WARN]`/`[INFO]`/`[HINT]`), clarified active-file vs workspace counts, updated `path.longSegment` (`> 50 mm` seam guidance), and aligned `PTP`/`SPTP`/`SLIN`/`SCIRC`/`TRIGGER`/`ATAN2(Y, X)` Hover docs, system variables, and 11 `krl.code-snippets` entries.
+
+---
+
+## `v1.10.4` — Server-Side Trial Hardening, Telemetry Privacy Alignment & Studio Media
+
+- Hardened signed license cache (`verifySignedCacheRecord`) and Cloudflare Worker license deduplication (`tg_dedupe:lic:`).
+- Documented anonymous `SESSION_SUMMARY` telemetry scopes (`sessionDurationSec`, `activeKrlMinutes`, `installSource`) in `PRIVACY.md` with zero PII.
 
 ---
 

@@ -834,29 +834,31 @@
       "scenario": "free/licensing-and-trial",
       "titles": {
         "en": "View Pricing Plans & Upgrade Options",
-        "ru": "Сравнить тарифы и купить Pro (-30% LAUNCH30)",
-        "de": "Pro-Tarife vergleichen & Upgrade (-30 % LAUNCH30)",
-        "es": "Comparar planes Pro y mejorar (-30% LAUNCH30)",
-        "it": "Confronta piani Pro e aggiorna (-30% LAUNCH30)",
-        "tr": "Pro Planlarını Karşılaştır & Yükselt (-%30 LAUNCH30)"
+        "ru": "Сравнить тарифы и купить Pro",
+        "de": "Pro-Tarife vergleichen & Upgrade",
+        "es": "Comparar planes Pro y mejorar",
+        "it": "Confronta piani Pro e aggiorna",
+        "tr": "Pro Planlarını Karşılaştır & Yükselt"
       }
     },
     {
       "id": "krl.requestCorporateInvoice",
       "category": "KRL",
-      "tier": "portal-only",
+      "tier": "free",
       "shortcut": null,
       "where": [
+        "Command Palette",
+        "KUKA Sidebar",
         "Control Center"
       ],
       "scenario": "free/b2b-invoices",
       "titles": {
-        "en": "Request Corporate Quote / Invoice (Angebot)",
-        "ru": "Запросить официальный B2B счет / Angebot (PDF & EU VAT 0%)",
-        "de": "Firmenangebot / Rechnung anfordern (Angebot)",
-        "es": "Solicitar presupuesto / factura corporativa (Angebot)",
-        "it": "Richiedi preventivo / fattura aziendale (Angebot)",
-        "tr": "Kurumsal Teklif / Fatura Talep Et (Angebot)"
+        "en": "Request B2B Quote / Invoice via Dodo Payments",
+        "ru": "Запросить B2B-счёт / КП через Dodo Payments (PDF & EU VAT 0%)",
+        "de": "B2B-Angebot / Rechnung über Dodo Payments anfordern",
+        "es": "Solicitar presupuesto / factura B2B vía Dodo Payments",
+        "it": "Richiedi preventivo / fattura B2B tramite Dodo Payments",
+        "tr": "Dodo Payments ile Kurumsal Teklif / Fatura Talep Et"
       }
     },
     {

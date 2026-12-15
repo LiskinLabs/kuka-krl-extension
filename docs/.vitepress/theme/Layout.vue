@@ -2,7 +2,7 @@
   <Layout>
     <template #sidebar-nav-before>
       <div class="ll-sidebar-banner">
-        <span class="ll-sidebar-ver">v1.10.3</span>
+        <span class="ll-sidebar-ver">v1.10.6</span>
         <span class="ll-sidebar-meta">{{ isRu ? '140 команд · 192 медиа' : '140 Commands · 192 Media' }}</span>
         <a :href="withBase('/llms.txt')" target="_blank" rel="noopener" class="ll-sidebar-llms">llms.txt</a>
       </div>

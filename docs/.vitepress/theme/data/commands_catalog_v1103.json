@@ -1,13 +1,13 @@
 {
   "summary": {
-    "version": "1.10.3",
+    "version": "1.10.6",
     "total": 140,
-    "active": 131,
-    "free": 60,
+    "active": 132,
+    "free": 61,
     "pro": 71,
     "hidden": 1,
     "removed": 5,
-    "portalOnly": 3,
+    "portalOnly": 2,
     "scenariosCount": 55,
     "mediaCount": 192,
     "mp4Count": 55,
@@ -400,7 +400,7 @@
         "file": "start_trial_and_status.gif",
         "type": "gif",
         "role": "animation",
-        "sizeBytes": 1572418,
+        "sizeBytes": 2486979,
         "caption": "Start Trial And Status",
         "url": "/media/v1103/free/licensing-and-trial/start_trial_and_status.gif"
       },
@@ -408,7 +408,7 @@
         "file": "licensing_flow.mp4",
         "type": "mp4",
         "role": "video",
-        "sizeBytes": 929372,
+        "sizeBytes": 4150759,
         "caption": "Licensing Flow",
         "url": "/media/v1103/free/licensing-and-trial/licensing_flow.mp4"
       },
@@ -416,7 +416,7 @@
         "file": "pricing_plans_view.png",
         "type": "png",
         "role": "screenshot",
-        "sizeBytes": 619440,
+        "sizeBytes": 746081,
         "caption": "Pricing Plans View",
         "url": "/media/v1103/free/licensing-and-trial/pricing_plans_view.png"
       }
@@ -3711,14 +3711,14 @@
     {
       "id": "krl.openPricingPlans",
       "titleEn": "View Pricing Plans & Upgrade Options",
-      "titleRu": "Сравнить тарифы и купить Pro (-30% LAUNCH30)",
+      "titleRu": "Сравнить тарифы и купить Pro",
       "titles": {
         "en": "View Pricing Plans & Upgrade Options",
-        "ru": "Сравнить тарифы и купить Pro (-30% LAUNCH30)",
-        "de": "Pro-Tarife vergleichen & Upgrade (-30 % LAUNCH30)",
-        "es": "Comparar planes Pro y mejorar (-30% LAUNCH30)",
-        "it": "Confronta piani Pro e aggiorna (-30% LAUNCH30)",
-        "tr": "Pro Planlarını Karşılaştır & Yükselt (-%30 LAUNCH30)"
+        "ru": "Сравнить тарифы и купить Pro",
+        "de": "Pro-Tarife vergleichen & Upgrade",
+        "es": "Comparar planes Pro y mejorar",
+        "it": "Confronta piani Pro e aggiorna",
+        "tr": "Pro Planlarını Karşılaştır & Yükselt"
       },
       "tier": "FREE",
       "visibility": "active",
@@ -3767,7 +3767,7 @@
         "tr": "Kurumsal Teklif / Fatura Talep Et (Angebot)"
       },
       "tier": "FREE",
-      "visibility": "portal-only",
+      "visibility": "active",
       "isNewV1103": false,
       "category": "Licensing & Support",
       "domainSlug": "licensing-support",
@@ -3775,10 +3775,10 @@
       "scenario": "free/b2b-invoices",
       "shortcut": null,
       "where": [
-        "Dodo Payments Web Portal (via Control Center)"
+        "KUKA Commands Tree / Control Center"
       ],
       "whereToInvoke": [
-        "Dodo Payments Web Portal (via Control Center)"
+        "KUKA Commands Tree / Control Center"
       ],
       "prerequisites": [
         "Available in Community (Free) edition — zero license key required.",

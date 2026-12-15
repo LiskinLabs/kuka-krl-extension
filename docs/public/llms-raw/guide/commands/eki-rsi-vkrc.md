@@ -5,7 +5,7 @@ description: "Command reference for EKI, RSI & VKRC: invocation paths, internal 
 
 # EKI, RSI & VKRC
 
-This domain covers **8 commands** (8 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **8 commands** (8 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## pro/eki-validator-and-codegen
 

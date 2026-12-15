@@ -1,11 +1,11 @@
 ---
-title: "Introduzione — KRL Engineering Toolkit v1.10.3"
+title: "Introduzione — KRL Engineering Toolkit v1.10.6"
 description: "Suite di ingegneria KUKA KRL per VS Code (KR C2/C4/C5, KSS 5.4–8.7, VSS/VKRC, iiQKA.OS2 9.0–9.3) con 140 comandi, 55 scenari e 192 risorse media."
 ---
 
-# KRL Engineering Toolkit per KUKA (`v1.10.3`)
+# KRL Engineering Toolkit per KUKA (`v1.10.6`)
 
-**140 Comandi** (`131` attivi in UI · `9` nascosti/rimossi/solo portale) · **55 Flussi Studio** · **192 Media Verificati (MP4 / GIF / PNG)**
+**140 Comandi** (`132` attivi in UI · `8` nascosti/rimossi/solo portale) · **55 Flussi Studio** · **192 Media Verificati (MP4 / GIF / PNG)**
 
 <DocCardGroup :cols="2">
   <DocCard
@@ -27,7 +27,7 @@ description: "Suite di ingegneria KUKA KRL per VS Code (KR C2/C4/C5, KSS 5.4–8
     description="Telemetria iiQKA.OS2 VRC (127.0.0.1:5018) e OfficeLite, Diff-Deploy con SPOC/SHA-256 e KSS Compile Gate."
     href="/it/guide/scada-live-monitor"
     icon="radio"
-    badge="NEW v1.10.3"
+    badge="v1.10.6"
   />
   <DocCard
     title="Galleria Media (55 Scenari / 192 File)"

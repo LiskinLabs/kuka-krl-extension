@@ -1,11 +1,11 @@
 ---
-title: "Скрытые, удалённые и Portal-Only команды (9) — KRL Engineering Toolkit"
-description: "Объяснение 9 команд из commandVisibility.ts: 5 REMOVED, 1 hidden и 3 PORTAL_ONLY."
+title: "Скрытые, удалённые и Portal-Only команды (8) — KRL Engineering Toolkit"
+description: "Объяснение 8 команд из commandVisibility.ts: 5 REMOVED, 1 hidden и 2 PORTAL_ONLY."
 ---
 
-# Скрытые, удалённые и Portal-Only команды (9)
+# Скрытые, удалённые и Portal-Only команды (8)
 
-Из **140 команд** в `extension/package.json` активный полевой интерфейс включает **131 команду**, а остальные **9** управляются политикой `extension/client/src/features/commandVisibility.ts` (оставлены в манифесте для обратной совместимости, но скрыты из дерева команд и Control Center).
+Из **140 команд** в `extension/package.json` активный полевой интерфейс включает **132 команды**, а остальные **8** управляются политикой `extension/client/src/features/commandVisibility.ts` (оставлены в манифесте для обратной совместимости, но скрыты из дерева команд и Control Center). Запрос корпоративного счёта (`krl.requestCorporateInvoice`) активно доступен в VS Code и формирует B2B Checkout через Dodo Payments MoR.
 
 <DocCallout type="note" title="Без синтетических скриншотов портала">
 
@@ -21,7 +21,6 @@ description: "Объяснение 9 команд из commandVisibility.ts: 5 R
 | `krl.promptVkrcPro` | `removed` | Устаревший диалог перехода на Pro (`REMOVED_COMMAND_IDS`); заменён на VKRC Suite и Control Center. | Используйте `krl.vkrcIndustrialSuite` / `krl.checkVkrcStatus`. | [Перейти](/ru/guide/commands/quick-actions-workspace#krl-promptvkrcpro) |
 | `krl.viewRobotImage` | `removed` | Удалённый просмотрщик (`REMOVED_COMMAND_IDS`); дерево Fleet Explorer отображает иконки роботов напрямую. | Используйте `krl.fleetExplorer.refresh` в дереве Fleet & Robots. | [Перейти](/ru/guide/commands/quick-actions-workspace#krl-viewrobotimage) |
 | `krl.configureRobotImageCatalogPath` | `removed` | Удалённый выбор каталога изображений (`REMOVED_COMMAND_IDS`). | Настройка не требуется; Fleet Explorer определяет модели автоматически. | [Перейти](/ru/guide/commands/quick-actions-workspace#krl-configurerobotimagecatalogpath) |
-| `krl.requestCorporateInvoice` | `portal-only` | Portal-only (`PORTAL_ONLY_COMMAND_IDS`); корпоративные счета и КП выставляются в веб-портале Dodo Payments. | Открывается через `krl.openCustomerPortal` (Control Center → Account & Support). | [Перейти](/ru/guide/commands/licensing-support#krl-requestcorporateinvoice) |
 | `krl.downloadLatestInvoice` | `portal-only` | Portal-only (`PORTAL_ONLY_COMMAND_IDS`); кнопка убрана из IDE в пользу веб-портала Dodo Payments. | Скачивание доступно через `krl.openCustomerPortal`. | [Перейти](/ru/guide/commands/licensing-support#krl-downloadlatestinvoice) |
 | `krl.manageInvoices` | `portal-only` | Portal-only (`PORTAL_ONLY_COMMAND_IDS`); история счетов и управление подпиской находятся в портале Dodo Payments. | Открывается через `krl.openCustomerPortal` или `krl.manageSubscription`. | [Перейти](/ru/guide/commands/licensing-support#krl-manageinvoices) |
 

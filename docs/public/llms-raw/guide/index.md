@@ -1,11 +1,11 @@
 ---
-title: "Introduction — KRL Engineering Toolkit v1.10.3"
+title: "Introduction — KRL Engineering Toolkit v1.10.6"
 description: "Complete VS Code engineering suite for KUKA KRL (KR C2/C4/C5, KSS 5.4–8.7, VSS/VKRC, iiQKA.OS2 9.0–9.3) with 140 commands, static safety linting, .ZIP/.WVS/.VCMX analysis, and Live VRC Sync & Compile Gate."
 ---
 
 # KRL Engineering Toolkit for KUKA
 
-**Version `1.10.3`** · **140 Commands** (`131` active field-UI · `9` hidden/removed/portal-only) · **55 Studio Workflows** · **192 Verified Media Assets**
+**Version `1.10.6`** · **140 Commands** (`132` active field-UI · `8` hidden/removed/portal-only) · **55 Studio Workflows** · **192 Verified Media Assets**
 
 KRL Engineering Toolkit turns VS Code into a deterministic industrial robotics IDE for **KUKA KR C2, KR C4, and KR C5** systems across **KSS 5.4–8.7**, **VSS (VKRC)**, and **iiQKA.OS2 9.0–9.3** — without requiring WorkVisual, KUKA.Sim, or proprietary controller DLLs for static analysis or live telemetry.
 
@@ -36,7 +36,7 @@ KRL Engineering Toolkit turns VS Code into a deterministic industrial robotics I
     description="Connect to iiQKA.OS2 VRC (127.0.0.1:5018) or OfficeLite, run two-way Diff Review, verify KOP/SPOC/SHA-256, and run KSS Compile Gate."
     href="/guide/scada-live-monitor"
     icon="radio"
-    badge="NEW v1.10.3"
+    badge="v1.10.6"
   />
   <DocCard
     title="Integrations (.wvs, .vcmx, PLC, MCP)"
@@ -53,13 +53,13 @@ Static analysis, backup archive parsing (`.zip`/`.ibz`), WorkVisual (`.wvs`), an
 
 </DocCallout>
 
-## System Architecture (v1.10.3)
+## System Architecture (v1.10.6)
 
 <ArchitectureDiagram />
 
 ## Hero Workflows in Action
 
-### 1. Two-Way Live Sync, Diff-Deploy & KSS Compile Gate (`v1.10.3`)
+### 1. Two-Way Live Sync, Diff-Deploy & KSS Compile Gate (`v1.10.6`)
 
 <ScenarioMediaViewer scenario="pro/live-sync-deploy-compile-gate" initialTab="gif" />
 

@@ -19,7 +19,7 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Kurulumlar" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX İndirmeleri" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.5-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.5" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.6-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.6" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ Satır" /></a>
   <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 Komut" /></a>
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Destek ve Air-Gap</b></a>
 </p>
 
-> **14 günlük Pro deneme (Dodo Checkout ile bugün $0):** Sol kenar çubuğundaki **KUKA** simgesine tıklayın (veya `Ctrl+Shift+P`) -> **`Compare Pro Plans (-30% LAUNCH30)`** ya da **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`). İstediğiniz an tek tıkla iptal edebilirsiniz.
+> **Otomatik 14 günlük Pro deneme (kart gerekmez):** İlk kurulumda tüm 71 Pro araç 14 gün boyunca otomatik açılır ve süre bitiminde otomatik olarak ücretsiz Community sürümüne geçer (`krl.startTrial` / `krl.openPricingPlans`). B2B teklifler ve resmi faturalar **Dodo Payments** (Merchant of Record) tarafından düzenlenir.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Kontrol Merkezi ve Canlı Telemetri" />
@@ -80,19 +80,19 @@
 
 ## Lisanslama ve Fiyatlar
 
-**Community Sürümü:** Kişisel öğrenme, eğitim ve ticari olmayan araştırmalar için ücretsizdir ([LICENSE.txt](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/LICENSE.txt)). Ticari kullanım için **14 günlük ücretsiz Pro deneme** (`krl.startTrial`) sonrası ticari lisans gerekir.
+**Community Sürümü:** Kişisel öğrenme, eğitim ve ticari olmayan araştırmalar için ücretsizdir ([LICENSE.txt](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/LICENSE.txt)). İlk kurulumda kredi kartsız **otomatik 14 günlük Pro deneme** başlar ve 14 gün sonunda otomatik olarak ücretsiz Free sürüme döner.
 
 | Plan | Standart Fiyat | Kapsam | Hedef | Satın Alma |
 |---|---|---|---|---|
-| **Community** | USD 0 | Kişisel / Akademik · 14 gün Pro deneme | Eğitim ve test | [Ücretsiz Kur](https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension) |
-| **Pro Monthly** | USD 19 / ay | 1 bilgisayar · İstediğiniz an iptal | Kısa saha görevleri | [Aylık Al](https://checkout.dodopayments.com/buy/pdt_0NmAUzwdbzeERSktsOLTp?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Pro Annual** | USD 149 / yıl | 1 bilgisayar · 1 yıl güncelleme | Tam zamanlı KUKA mühendisleri | [Yıllık Al](https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Pro Lifetime** | USD 699 tek seferlik | 1 bilgisayar · Kalıcı | Bağımsız danışmanlar | [Ömür Boyu](https://checkout.dodopayments.com/buy/pdt_0NmAcoqVCfuwQ6Xx7qyqr?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Team** | USD 499 / yıl | 5 bilgisayar · Tek fatura | Otomasyon ekipleri | [Team Al](https://checkout.dodopayments.com/buy/pdt_0NnLCdgD69GiXDLRJ0K5v?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
-| **Department** | USD 1,499 / yıl | 20 bilgisayar · Air-Gap desteği | Sistem entegratörleri | [Department Al](https://checkout.dodopayments.com/buy/pdt_0Nq5QVTrbkJbWAUf8qoyn?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
+| **Community** | USD 0 | Kişisel / Akademik · +14 gün oto Pro deneme | Eğitim ve test | [Ücretsiz Kur](https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension) |
+| **Pro Monthly** | USD 19 / ay | 1 bilgisayar · İstediğiniz an iptal | Kısa saha görevleri | [Aylık Al](https://checkout.dodopayments.com/buy/pdt_0NmAUzwdbzeERSktsOLTp?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true) |
+| **Pro Annual** | USD 149 / yıl | 1 bilgisayar · 1 yıl güncelleme | Tam zamanlı KUKA mühendisleri | [Yıllık Al](https://checkout.dodopayments.com/buy/pdt_0NmAV012KFHSjUMyDomJ6?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true) |
+| **Pro Lifetime** | USD 699 tek seferlik | 1 bilgisayar · Kalıcı | Bağımsız danışmanlar | [Ömür Boyu](https://checkout.dodopayments.com/buy/pdt_0NmAcoqVCfuwQ6Xx7qyqr?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true) |
+| **Team** | USD 499 / yıl | 5 bilgisayar · Tek fatura | Otomasyon ekipleri | [Team Al](https://checkout.dodopayments.com/buy/pdt_0NnLCdgD69GiXDLRJ0K5v?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true) |
+| **Department** | USD 1,499 / yıl | 20 bilgisayar · Air-Gap desteği | Sistem entegratörleri | [Department Al](https://checkout.dodopayments.com/buy/pdt_0Nq5QVTrbkJbWAUf8qoyn?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dtr&singlePage=true&showDiscounts=true) |
 | **Enterprise** | USD 4,999 / yıl | 100 bilgisayar · PO ve SLA | Fabrikalar ve OEM | [Kurumsal Fatura](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md#2-14-day-free-trial-upgrades--billing-dodo-payments-mor) |
 
-<sub>`LAUNCH30` (−%30 yalnızca **ilk fatura dönemi**: ilk ay / ilk yıl veya tek seferlik Lifetime alım için) yukarıdaki ödeme bağlantılarında otomatik uygulanır. Tüm bölgeler için tek standart USD fiyatı; ödemeler Dodo Payments (Merchant of Record) tarafından işlenir. Lisanslı kullanıcılar: <a href="https://api.liskinlabs.com/activate">Çevrimiçi Etkinleştir</a> · <a href="https://api.liskinlabs.com/airgap">Air-Gap .lic</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Müşteri Portalı</a> · <a href="mailto:info@liskinlabs.com">info@liskinlabs.com</a>.</sub>
+<sub>Tüm bölgeler için standart USD fiyatı; kurumsal B2B teklifleri (`krl.requestCorporateInvoice`) ve vergi faturaları **Dodo Payments (Merchant of Record)** tarafından işlenir. Lisanslı kullanıcılar: <a href="https://api.liskinlabs.com/activate">Çevrimiçi Etkinleştir</a> · <a href="https://api.liskinlabs.com/airgap">Air-Gap .lic</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Müşteri Portalı</a> · <a href="mailto:info@liskinlabs.com">info@liskinlabs.com</a>.</sub>
 
 ---
 

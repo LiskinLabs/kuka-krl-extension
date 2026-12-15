@@ -5,7 +5,7 @@ description: "Command reference for MCP AI Bridge: invocation paths, internal me
 
 # MCP AI Bridge
 
-This domain covers **2 commands** (2 active) in **KRL Engineering Toolkit v1.10.3**. Every command has a stable anchor URL and inline media.
+This domain covers **2 commands** (2 active) in **KRL Engineering Toolkit v1.10.6**. Every command has a stable anchor URL and inline media.
 
 ## free/mcp-config-copy
 

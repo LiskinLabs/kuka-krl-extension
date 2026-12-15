@@ -19,7 +19,7 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installationen" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX Downloads" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.3-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.3" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.4" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ Zeilen geprüft" /></a>
   <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 Befehle" /></a>
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Support &amp; Air-Gap-Lizenz</b></a>
 </p>
 
-> **14 Tage Pro ohne Kreditkarte testen:** `Ctrl+Shift+P` in VS Code drücken und **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) starten oder Tarife über **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`) vergleichen.
+> **14 Tage Pro kostenlos testen ($0 heute fällig via Dodo Checkout):** Klicken Sie auf das **KUKA**-Symbol in der linken Aktivitätsleiste (oder drücken Sie `Ctrl+Shift+P`) -> **`Compare Pro Plans (-30% LAUNCH30)`** bzw. **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`). Jederzeit mit 1 Klick kündbar.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Control Center und Live-Telemetrie" />
@@ -92,7 +92,7 @@
 | **Department** | USD 1,499 / Jahr | 20 PCs · Air-Gap-Support | Systemintegratoren | [Department kaufen](https://checkout.dodopayments.com/buy/pdt_0Nq5QVTrbkJbWAUf8qoyn?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dde&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
 | **Enterprise** | USD 4,999 / Jahr | 100 PCs · PO & SLA | Werke & OEMs | [B2B-Anfrage](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md#2-14-day-free-trial-upgrades--billing-dodo-payments-mor) |
 
-<sub>Promo-Code `LAUNCH30` (-30%) ist in den Checkout-Links vorbelegt. Abrechnung inkl. EU-VIES-Reverse-Charge durch Dodo Payments (Merchant of Record). Bereits lizenziert: <a href="https://api.liskinlabs.com/activate">Online aktivieren</a> · <a href="https://api.liskinlabs.com/airgap">Air-Gap .lic</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Kundenportal</a> · <a href="mailto:info@liskinlabs.com">info@liskinlabs.com</a>.</sub>
+<sub>Promo-Code `LAUNCH30` (−30 % ausschließlich auf den **ersten Abrechnungszyklus**: 1. Monat / 1. Jahr bzw. einmalig für Lifetime) ist in den Checkout-Links vorbelegt. Einheitlicher globaler USD-Tarif; Abrechnung inkl. EU-VIES-Reverse-Charge durch Dodo Payments (Merchant of Record). Bereits lizenziert: <a href="https://api.liskinlabs.com/activate">Online aktivieren</a> · <a href="https://api.liskinlabs.com/airgap">Air-Gap .lic</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Kundenportal</a> · <a href="mailto:info@liskinlabs.com">info@liskinlabs.com</a>.</sub>
 
 ---
 

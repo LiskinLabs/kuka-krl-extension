@@ -13,7 +13,7 @@ Guía de inicio rápido para instalar, configurar y activar sin conexión KRL En
 ---
 
 ## 2. Instalación desde archivo VSIX (Instalación Offline Air-Gapped)
-1. Descargue el paquete más reciente `kuka-krl-extension-1.10.3.vsix` del repositorio oficial.
+1. Descargue el paquete más reciente `kuka-krl-extension-1.10.4.vsix` del repositorio oficial.
 2. En el panel de Extensiones de VS Code (`Ctrl + Shift + X`), haga clic en el menú `...` en la esquina superior derecha.
 3. Seleccione **Install from VSIX...** y elija el archivo `.vsix`.
 4. No requiere reiniciar el editor: todos los servicios de lenguaje se activan inmediatamente.
@@ -36,7 +36,7 @@ Guía de inicio rápido para instalar, configurar y activar sin conexión KRL En
 1. Abra el **KUKA Control Center** haciendo clic en el icono de KUKA en la barra de actividades o ejecutando `KRL: Open Control Center` (`Ctrl + Shift + P`).
 2. En la tarjeta principal, haga clic en **Enter License Key**.
 3. Ingrese su clave de licencia y confirme la activación.
-4. **¿Desea probarlo antes?** Ejecute `krl.startTrial` para activar la **prueba gratuita de 14 días** con acceso a las **66 herramientas Pro** sin tarjeta.
+4. **¿Desea probarlo antes?** Haga clic en el icono **KUKA** de la barra lateral -> **Compare Pro Plans (-30% LAUNCH30)** -> **Start 14-Day Pro Trial via Dodo Checkout — $0 today** (`krl.startTrial`) para activar la **prueba gratuita de 14 días** (`$0` hoy, cancele en 1 clic).
 
 ---
 
@@ -76,7 +76,7 @@ Para plantas automotrices y redes industriales aisladas sin conexión a Internet
 | **Department / Integrator** | $1,499 / año | Hasta 20 estaciones | Hasta 20 estaciones de trabajo, proyectos de integración ilimitados |
 | **Enterprise Plant Site** | $4,999 / año | Hasta 100 estaciones | 100 puestos de planta, Soporte Prioritario, licencia Air-Gap, protocolos OEM |
 
-> **Descuento de lanzamiento (`LAUNCH30`):** Aplique el código **`LAUNCH30`** en Dodo Payments para obtener **30% de descuento** en planes Pro, Team e Integrator (facturación B2B con Tax ID / VIES). Para Enterprise Plant Site, solicite cotización / orden de compra vía `krl.requestCorporateInvoice`.
+> **Descuento de lanzamiento (`LAUNCH30`):** Aplique el código **`LAUNCH30`** en Dodo Payments para obtener **30% de descuento solo en su primer ciclo de facturación** (1.er mes, 1.er año o compra única Lifetime; tarifa global en USD y facturación B2B con Tax ID / VIES). Para Enterprise Plant Site, solicite cotización / orden de compra vía `krl.requestCorporateInvoice`.
 
 ---
 

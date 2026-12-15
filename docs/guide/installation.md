@@ -12,7 +12,7 @@ Quickstart guide for installing, configuring, and activating **KRL Engineering T
 ### Install via VS Code Marketplace or Open VSX
 1. Open VS Code (`Ctrl + Shift + X` for Extensions).
 2. Search for **`KRL Engineering Toolkit`** (Liskin Labs) and click **Install**.
-3. For offline stations, download `kuka-krl-extension-1.10.3.vsix` and run **Extensions `...` → Install from VSIX...** (zero restart required).
+3. For offline stations, download `kuka-krl-extension-1.10.4.vsix` and run **Extensions `...` → Install from VSIX...** (zero restart required).
 
 ### Open KUKA Control Center & Choose Language
 Click **Quick Actions** in the left **KUKA Commands** tree or run **`KRL: Open Control Center`** (`krl.openControlCenter`). Switch live across **6 languages** (`EN`, `RU`, `DE`, `ES`, `IT`, `TR`) using the header selector or `krl.switchLanguage`.
@@ -20,7 +20,7 @@ Click **Quick Actions** in the left **KUKA Commands** tree or run **`KRL: Open C
 <ScenarioMediaViewer scenario="free/control-center" initialTab="gif" />
 
 ### Start 14-Day Free Pro Trial or Activate License
-Run **`KRL: Start 14-Day Free Pro Trial`** (`krl.startTrial`) to unlock all **71 active PRO tools** for 14 days without a credit card, or paste your Dodo Payments key in **Account & Support**.
+Click the **KUKA** sidebar icon → **`Compare Pro Plans (-30% LAUNCH30)`** → **`Start 14-Day Pro Trial via Dodo Checkout — $0 today`** (`krl.startTrial`) to unlock all **71 active PRO tools** for 14 days (**`$0` due today**, cancel in 1 click anytime), or paste your Dodo Payments key under **Support & Service → Activate Pro License**.
 
 <ScenarioMediaViewer scenario="free/licensing-and-trial" />
 
@@ -57,4 +57,4 @@ Corporate quote requests (`krl.requestCorporateInvoice`), invoice downloads (`kr
 | **Department / Integrator** | `$1,499 / yr` | Up to 20 Workstations | 20 workstations, unlimited integration projects |
 | **Enterprise Plant Site** | `$4,999 / yr` | Up to 100 Workstations | 100 plant stations, Priority Support Gateway, Air-Gap |
 
-> **Launch Discount (`LAUNCH30`):** Apply promo code **`LAUNCH30`** at Dodo Payments checkout for **30% OFF** Engineer Pro, Team, and Department plans. See all licensing commands in [Licensing, Air-Gap & Support](/guide/commands/licensing-support).
+> **Launch Discount (`LAUNCH30`):** Apply promo code **`LAUNCH30`** at Dodo Payments checkout for **30% OFF your first billing cycle only** (1st month, 1st year, or Lifetime one-time; unified global USD pricing). See all licensing commands in [Licensing, Air-Gap & Support](/guide/commands/licensing-support).

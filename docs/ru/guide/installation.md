@@ -12,7 +12,7 @@ description: "Установка KRL Engineering Toolkit из VS Code Marketplac
 ### Установка из VS Code Marketplace или Open VSX
 1. Откройте VS Code (`Ctrl + Shift + X` — Расширения).
 2. Найдите **`KRL Engineering Toolkit`** (Liskin Labs) и нажмите **Install**.
-3. Для цеховых ПК без интернета скачайте `kuka-krl-extension-1.10.3.vsix` и выберите **Extensions `...` → Install from VSIX...** (перезагрузка не требуется).
+3. Для цеховых ПК без интернета скачайте `kuka-krl-extension-1.10.4.vsix` и выберите **Extensions `...` → Install from VSIX...** (перезагрузка не требуется).
 
 ### Запуск Control Center и выбор языка
 Откройте **Quick Actions** в панели **KUKA Commands** или выполните **`KRL: Открыть центр управления`** (`krl.openControlCenter`). Переключайте интерфейс между **6 языками** (`EN`, `RU`, `DE`, `ES`, `IT`, `TR`) прямо в шапке или через `krl.switchLanguage`.
@@ -20,7 +20,7 @@ description: "Установка KRL Engineering Toolkit из VS Code Marketplac
 <ScenarioMediaViewer scenario="free/control-center" initialTab="gif" />
 
 ### 14-дневный Pro Trial или активация ключа
-Запустите **`KRL: Начать 14-дневный бесплатный Pro Trial`** (`krl.startTrial`) без привязки карты (открывает все **71 активную PRO-команду**) либо введите лицензионный ключ Dodo Payments во вкладке **Account & Support**.
+Нажмите иконку **KUKA** на левой панели → **`Compare Pro Plans (-30% LAUNCH30)`** → **`Start 14-Day Pro Trial via Dodo Checkout — $0 today`** (`krl.startTrial`), чтобы открыть все **71 активную PRO-команду** на 14 дней (**`$0` к оплате сегодня**, отмена в 1 клик), либо вставьте ключ через **Support & Service → Activate Pro License**.
 
 <ScenarioMediaViewer scenario="free/licensing-and-trial" />
 
@@ -57,4 +57,4 @@ description: "Установка KRL Engineering Toolkit из VS Code Marketplac
 | **Department / Integrator** | `$1,499 / год` | До 20 станций | До 20 станций, неограниченно проектов интеграции |
 | **Enterprise Plant Site** | `$4,999 / год` | До 100 станций | 100 станций завода, приоритетная поддержка, Air-Gap |
 
-> **Промокод `LAUNCH30`:** скидка **30%** на тарифы Engineer Pro, Team и Department. Полный список команд лицензирования — в разделе [Лицензирование, Air-Gap и поддержка](/ru/guide/commands/licensing-support).
+> **Промокод `LAUNCH30`:** скидка **30% только на первый период оплаты** (1-й месяц, 1-й год или разово для Lifetime; единый мировой тариф в USD). Полный список команд лицензирования — в разделе [Лицензирование, Air-Gap и поддержка](/ru/guide/commands/licensing-support).

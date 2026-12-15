@@ -217,7 +217,7 @@ export default defineConfig({
             },
             {
               q: 'Есть ли бесплатная версия для редактора KRL в VS Code?',
-              a: 'Да. Бесплатная редакция Community включает 60 активных команд: подсветку KRL, IntelliSense по системным переменным KSS, навигацию F12/References, Error Lens, линтер PB15142, 6D-калькулятор фреймов, фолдинг и локальный MCP-конфиг. Также доступен 14-дневный бесплатный Pro Trial без карты.',
+              a: 'Да. Бесплатная редакция Community включает 60 активных команд: подсветку KRL, IntelliSense по системным переменным KSS, навигацию F12/References, Error Lens, линтер PB15142, 6D-калькулятор фреймов, фолдинг и локальный MCP-конфиг. Также доступен 14-дневный Pro Trial ($0 сегодня через Dodo Checkout).',
             },
           ]
         : [
@@ -235,7 +235,7 @@ export default defineConfig({
             },
             {
               q: 'Is there a free VS Code extension for KUKA KRL?',
-              a: 'Yes. The free Community edition includes 60 active commands: KRL syntax highlighting, KSS system variable IntelliSense, Go to Definition, Error Lens, PB15142 Tech ILF linter, ;FOLD tools, 6D Frame Calculator, and Git line history, plus a no-card 14-day Pro Trial.',
+              a: 'Yes. The free Community edition includes 60 active commands: KRL syntax highlighting, KSS system variable IntelliSense, Go to Definition, Error Lens, PB15142 Tech ILF linter, ;FOLD tools, 6D Frame Calculator, and Git line history, plus a 14-day Pro Trial ($0 due today via Dodo Checkout).',
             },
           ]
 

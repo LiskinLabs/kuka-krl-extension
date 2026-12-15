@@ -649,7 +649,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ год',
           periodMonth: '/ мес',
-          description: 'Все Pro-модули для пусконаладки и аудита. 14 дней бесплатно без привязки карты.',
+          description: 'Все Pro-модули для пусконаладки и аудита. 14 дней за $0 сегодня через Dodo Checkout.',
           features: [
             'Аудит Advance Run, BRAKE, VASS 26 и автоисправление',
             'Сравнение .zip бэкапов и 6D-дельты точек E6POS',
@@ -705,7 +705,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Кабинет и счета Dodo'
       },
       promoFootnote:
-        'Для первых оплат действует промокод LAUNCH30 (−30%, применяется автоматически при переходе к оплате). Суммы в EUR, RUB и TRY приведены справочно; расчёт на стороне Dodo Payments идёт в USD.',
+        'Для первых оплат действует промокод LAUNCH30 (−30% только на первый период оплаты: 1-й месяц / 1-й год или Lifetime, применяется автоматически). Единая мировая цена в USD; суммы в EUR, RUB и TRY приведены справочно.',
       procurement: {
         eyebrow: 'Для компаний и отделов закупок',
         heading: 'Закупка для команды или юридического лица',
@@ -809,20 +809,20 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Закрыть окно',
       closeBtn: 'Закрыть',
-      trialTitle: '14-дневный бесплатный доступ к Pro',
-      trialSubtitle: 'Все Pro-модули работают 14 дней без банковской карты и привязки аккаунта.',
+      trialTitle: '14-дневный бесплатный доступ к Pro ($0 сегодня)',
+      trialSubtitle: 'Все 71 Pro-инструментов открываются на 14 дней через Dodo Checkout ($0 к оплате сегодня, отмена в 1 клик).',
       trialSteps: [
         {
           step: '1. Установите расширение',
           text: 'Откройте Visual Studio Code и установите KRL Engineering Toolkit из Marketplace.'
         },
         {
-          step: '2. Откройте палитру команд',
-          text: 'Нажмите Ctrl+Shift+P (на macOS — Cmd+Shift+P).'
+          step: '2. Нажмите иконку KUKA слева',
+          text: 'Выберите в боковом меню Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial ($0 today).'
         },
         {
-          step: '3. Запустите активацию триала',
-          text: 'Введите и выполните команду krl.startTrial.'
+          step: '3. Оформите $0 триал в Dodo и вставьте ключ',
+          text: 'В подтверждении оплаты за $0 придёт письмо с ключом — вставьте его через Support & Service -> Activate Pro License.'
         }
       ],
       trialOpenVsCode: 'Открыть в VS Code',
@@ -1197,7 +1197,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ year',
           periodMonth: '/ mo',
-          description: 'Full Pro commissioning and diagnostics suite. Includes a 14-day free trial without a card.',
+          description: 'Full Pro commissioning and diagnostics suite. Includes a 14-day free trial ($0 due today via Dodo Checkout).',
           features: [
             'Advance Run, BRAKE, VASS 26 & Diff auto-repair',
             'Zero-unpack .zip backup diff & 6D E6POS deltas',
@@ -1253,7 +1253,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Dodo Customer Portal'
       },
       promoFootnote:
-        'Launch code LAUNCH30 (−30%) is applied automatically at checkout. Local EUR/RUB/TRY prices are indicative; checkout settles in USD.',
+        'Launch code LAUNCH30 (−30% on your first billing cycle only: 1st month, 1st year, or one-time Lifetime) is applied automatically at checkout. Unified global USD pricing; EUR/RUB/TRY figures are indicative.',
       procurement: {
         eyebrow: 'B2B & Procurement',
         heading: 'Purchasing for a team or legal entity',
@@ -1357,20 +1357,20 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Close dialog',
       closeBtn: 'Close',
-      trialTitle: '14-day free Pro trial',
-      trialSubtitle: 'Evaluate all Pro modules for 14 days with no credit card required.',
+      trialTitle: '14-day free Pro trial ($0 due today)',
+      trialSubtitle: 'Evaluate all 71 Pro modules for 14 days via Dodo Checkout ($0 due today, cancel in 1 click anytime).',
       trialSteps: [
         {
           step: '1. Install the extension',
           text: 'Install KRL Engineering Toolkit from the VS Code Marketplace.'
         },
         {
-          step: '2. Open Command Palette',
-          text: 'Press Ctrl+Shift+P (or Cmd+Shift+P on macOS).'
+          step: '2. Click KUKA icon in left sidebar',
+          text: 'Select Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.'
         },
         {
-          step: '3. Start the trial',
-          text: 'Run the command krl.startTrial.'
+          step: '3. Complete $0 Dodo Checkout & paste key',
+          text: 'Copy your trial key from the confirmation email and paste it via Support & Service -> Activate Pro License.'
         }
       ],
       trialOpenVsCode: 'Open in VS Code',
@@ -1735,7 +1735,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ Jahr',
           periodMonth: '/ Monat',
-          description: 'Alle Pro-Werkzeuge für Inbetriebnahme und Audit. 14 Tage kostenlos ohne Kreditkarte.',
+          description: 'Alle Pro-Werkzeuge für Inbetriebnahme und Audit. 14 Tage kostenlos testen ($0 heute fällig via Dodo Checkout).',
           features: [
             'Vorlaufstopp-, BRAKE-, VASS-26- & Diff-Reparatur',
             '.zip Backup-Diff ohne Entpacken & 6D-Deltas',
@@ -1791,7 +1791,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Dodo Kundenportal'
       },
       promoFootnote:
-        'Der Einführungscode LAUNCH30 (−30 %) wird im Checkout automatisch angewendet. Anzeigen in EUR/RUB/TRY dienen als Richtwert; abgerechnet wird in USD.',
+        'Der Einführungscode LAUNCH30 (−30 % ausschließlich auf den ersten Abrechnungszyklus: 1. Monat, 1. Jahr oder Lifetime) wird im Checkout automatisch angewendet. Einheitlicher globaler USD-Tarif; EUR/RUB/TRY sind Richtwerte.',
       procurement: {
         eyebrow: 'B2B & Einkauf',
         heading: 'Beschaffung für Teams und Unternehmen',
@@ -1894,12 +1894,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Dialog schließen',
       closeBtn: 'Schließen',
-      trialTitle: '14 Tage Pro kostenlos testen',
-      trialSubtitle: 'Alle Pro-Module 14 Tage lang ohne Kreditkarte testen.',
+      trialTitle: '14 Tage Pro kostenlos testen ($0 heute fällig)',
+      trialSubtitle: 'Alle 71 Pro-Module 14 Tage lang über Dodo Checkout testen ($0 heute fällig, jederzeit per 1-Klick kündbar).',
       trialSteps: [
         { step: '1. Erweiterung installieren', text: 'Installieren Sie KRL Engineering Toolkit über den VS Code Marketplace.' },
-        { step: '2. Befehlspalette öffnen', text: 'Drücken Sie Strg+Umschalt+P (bzw. Cmd+Umschalt+P unter macOS).' },
-        { step: '3. Testphase starten', text: 'Führen Sie den Befehl krl.startTrial aus.' }
+        { step: '2. KUKA-Symbol links anklicken', text: 'Wählen Sie Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.' },
+        { step: '3. $0-Checkout abschließen & Schlüssel einfügen', text: 'Kopieren Sie den Schlüssel aus Ihrer Bestätigungs-E-Mail und fügen Sie ihn unter Support & Service -> Activate Pro License ein.' }
       ],
       trialOpenVsCode: 'In VS Code öffnen',
       trialGotIt: 'Verstanden',
@@ -2263,7 +2263,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ yıl',
           periodMonth: '/ ay',
-          description: 'Devreye alma ve denetim için tüm Pro araçlar. Kartsız 14 gün ücretsiz deneme.',
+          description: 'Devreye alma ve denetim için tüm Pro araçlar. Dodo Checkout ile bugün $0 ödeyerek 14 gün ücretsiz deneyin.',
           features: [
             'Advance Run, BRAKE, VASS 26 ve Diff onarımı',
             'Çıkarmadan .zip yedek farkı ve 6D E6POS deltası',
@@ -2319,7 +2319,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Dodo Müşteri Portalı'
       },
       promoFootnote:
-        'LAUNCH30 (−%30) lansman kodu ödeme sayfasında otomatik uygulanır. EUR/RUB/TRY tutarları bilgi amaçlıdır; tahsilat USD üzerinden yapılır.',
+        'LAUNCH30 (−%30 yalnızca ilk fatura dönemi: ilk ay, ilk yıl veya Lifetime için) ödeme sayfasında otomatik uygulanır. Tüm dünyada tek USD tarifesi; EUR/RUB/TRY bilgi amaçlıdır.',
       procurement: {
         eyebrow: 'B2B ve Satın Alma',
         heading: 'Ekip veya tüzel kişi adına satın alma',
@@ -2422,12 +2422,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Pencereyi kapat',
       closeBtn: 'Kapat',
-      trialTitle: '14 günlük ücretsiz Pro denemesi',
-      trialSubtitle: 'Tüm Pro modüllerini kredi kartı gerekmeden 14 gün deneyin.',
+      trialTitle: '14 günlük ücretsiz Pro denemesi (Bugün $0)',
+      trialSubtitle: 'Tüm 71 Pro modülünü Dodo Checkout ile 14 gün ücretsiz deneyin (bugün $0 ödenir, istediğiniz an tek tıkla iptal).',
       trialSteps: [
         { step: '1. Eklentiyi kurun', text: 'VS Code Marketplace üzerinden KRL Engineering Toolkit’i kurun.' },
-        { step: '2. Komut paletini açın', text: 'Ctrl+Shift+P (macOS’ta Cmd+Shift+P) tuşlarına basın.' },
-        { step: '3. Denemeyi başlatın', text: 'krl.startTrial komutunu çalıştırın.' }
+        { step: '2. Soldaki KUKA simgesine tıklayın', text: 'Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today seçin.' },
+        { step: '3. $0 Dodo adımını tamamlayın ve anahtarı girin', text: 'E-postanıza gelen deneme anahtarını Support & Service -> Activate Pro License içine yapıştırın.' }
       ],
       trialOpenVsCode: 'VS Code’da Aç',
       trialGotIt: 'Anladım',
@@ -2791,7 +2791,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ año',
           periodMonth: '/ mes',
-          description: 'Suite Pro completa para puesta en marcha. Prueba gratuita de 14 días sin tarjeta.',
+          description: 'Suite Pro completa para puesta en marcha. Prueba gratuita de 14 días ($0 hoy vía Dodo Checkout).',
           features: [
             'Auditoría Advance Run, BRAKE, VASS 26 y reparación Diff',
             'Diff de backups .zip sin extraer y deltas 6D E6POS',
@@ -2847,7 +2847,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Portal Dodo Payments'
       },
       promoFootnote:
-        'El código de lanzamiento LAUNCH30 (−30 %) se aplica automáticamente al pagar. Los precios en EUR/RUB/TRY son orientativos; el cobro se realiza en USD.',
+        'El código LAUNCH30 (−30 % solo en el primer ciclo de facturación: 1.er mes, 1.er año o compra única Lifetime) se aplica automáticamente al pagar. Tarifa global única en USD; los importes en EUR/RUB/TRY son orientativos.',
       procurement: {
         eyebrow: 'Empresas y compras',
         heading: 'Compra para equipos o personas jurídicas',
@@ -2950,12 +2950,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Cerrar ventana',
       closeBtn: 'Cerrar',
-      trialTitle: 'Prueba gratuita de Pro durante 14 días',
-      trialSubtitle: 'Pruebe todos los módulos Pro durante 14 días sin tarjeta bancaria.',
+      trialTitle: 'Prueba gratuita Pro de 14 días ($0 hoy)',
+      trialSubtitle: 'Pruebe los 71 módulos Pro durante 14 días con Dodo Checkout ($0 a pagar hoy, cancele en 1 clic).',
       trialSteps: [
         { step: '1. Instale la extensión', text: 'Instale KRL Engineering Toolkit desde VS Code Marketplace.' },
-        { step: '2. Abra la paleta de comandos', text: 'Pulse Ctrl+Shift+P (o Cmd+Shift+P en macOS).' },
-        { step: '3. Inicie la prueba', text: 'Ejecute el comando krl.startTrial.' }
+        { step: '2. Haga clic en el icono KUKA', text: 'En la barra izquierda elija Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.' },
+        { step: '3. Complete el paso de $0 y pegue su clave', text: 'Copie la clave del correo de confirmación e introdúzcala en Support & Service -> Activate Pro License.' }
       ],
       trialOpenVsCode: 'Abrir en VS Code',
       trialGotIt: 'Entendido',
@@ -3319,7 +3319,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
           monthlyUsd: 19,
           periodYear: '/ anno',
           periodMonth: '/ mese',
-          description: 'Suite Pro completa per avviamento e audit. Prova gratuita di 14 giorni senza carta.',
+          description: 'Suite Pro completa per avviamento e audit. Prova gratuita di 14 giorni ($0 oggi con Dodo Checkout).',
           features: [
             'Audit Advance Run, BRAKE, VASS 26 e fix Diff',
             'Diff backup .zip senza estrarre e delta 6D E6POS',
@@ -3375,7 +3375,7 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
         portalBtn: 'Portale Dodo Payments'
       },
       promoFootnote:
-        'Il codice lancio LAUNCH30 (−30%) viene applicato automaticamente al checkout. Gli importi in EUR/RUB/TRY sono indicativi; il pagamento avviene in USD.',
+        'Il codice LAUNCH30 (−30% solo sul primo ciclo di fatturazione: 1° mese, 1° anno o acquisto unico Lifetime) viene applicato automaticamente al checkout. Tariffa globale unica in USD; gli importi EUR/RUB/TRY sono indicativi.',
       procurement: {
         eyebrow: 'Aziende e acquisti',
         heading: 'Acquisto per team o aziende',
@@ -3478,12 +3478,12 @@ export const LANDING_LOCALES: Record<LocaleCode, LandingLocaleData> = {
     modals: {
       closeAria: 'Chiudi finestra',
       closeBtn: 'Chiudi',
-      trialTitle: 'Prova gratuita Pro di 14 giorni',
-      trialSubtitle: 'Valuta tutti i moduli Pro per 14 giorni senza carta di credito.',
+      trialTitle: 'Prova gratuita Pro di 14 giorni ($0 oggi)',
+      trialSubtitle: 'Valuta tutti i 71 moduli Pro per 14 giorni con Dodo Checkout ($0 dovuti oggi, disdetta in 1 clic).',
       trialSteps: [
         { step: '1. Installa l’estensione', text: 'Installa KRL Engineering Toolkit dal VS Code Marketplace.' },
-        { step: '2. Apri la Command Palette', text: 'Premi Ctrl+Shift+P (o Cmd+Shift+P su macOS).' },
-        { step: '3. Avvia la prova', text: 'Esegui il comando krl.startTrial.' }
+        { step: '2. Clicca l’icona KUKA a sinistra', text: 'Seleziona Compare Pro Plans (-30% LAUNCH30) -> Start 14-Day Pro Trial via Dodo Checkout — $0 today.' },
+        { step: '3. Completa il checkout a $0 e incolla la chiave', text: 'Copia la chiave dalla tua email di conferma e incollala in Support & Service -> Activate Pro License.' }
       ],
       trialOpenVsCode: 'Apri in VS Code',
       trialGotIt: 'Ho capito',

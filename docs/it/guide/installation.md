@@ -13,7 +13,7 @@ Guida rapida per l'installazione, la configurazione e l'attivazione offline di K
 ---
 
 ## 2. Installazione da file VSIX (Installazione Offline Air-Gapped)
-1. Scarica il pacchetto `kuka-krl-extension-1.10.3.vsix` dal repository ufficiale dei rilasci.
+1. Scarica il pacchetto `kuka-krl-extension-1.10.4.vsix` dal repository ufficiale dei rilasci.
 2. Nel pannello Estensioni di VS Code (`Ctrl + Shift + X`), fai clic sul menu `...` in alto a destra.
 3. Seleziona **Installa da VSIX...** e scegli il file `.vsix`.
 4. Nessun riavvio dell'editor richiesto — tutti i parser e i language server si avviano immediatamente.
@@ -36,7 +36,7 @@ Guida rapida per l'installazione, la configurazione e l'attivazione offline di K
 1. Apri **KUKA Control Center** facendo clic sull'icona KUKA nella barra delle attività o eseguendo `KRL: Open Control Center` (`Ctrl + Shift + P`).
 2. Fai clic su **Enter License Key**.
 3. Incolla la chiave di licenza di Dodo Payments e conferma l'attivazione.
-4. **Vuoi provarlo prima?** Esegui `krl.startTrial` per la **prova gratuita di 14 giorni** con tutti i **66 strumenti Pro**, senza carta di credito.
+4. **Vuoi provarlo prima?** Fai clic sull'icona **KUKA** nella barra laterale -> **Compare Pro Plans (-30% LAUNCH30)** -> **Start 14-Day Pro Trial via Dodo Checkout — $0 today** (`krl.startTrial`) per la **prova gratuita di 14 giorni** (`$0` oggi, disdetta in 1 clic).
 
 ---
 
@@ -76,7 +76,7 @@ Per gli stabilimenti automobilistici e le reti industriali isolate prive di conn
 | **Department / Integrator** | $1,499 / anno | Fino a 20 Postazioni | Fino a 20 postazioni di lavoro, progetti di integrazione illimitati |
 | **Enterprise Plant Site** | $4,999 / anno | Fino a 100 Postazioni | 100 postazioni di fabbrica, Supporto Prioritario, licenza Air-Gap, protocolli OEM |
 
-> **Sconto lancio (`LAUNCH30`) & B2B:** Inserisci il codice **`LAUNCH30`** nel checkout Dodo Payments per **30% di sconto** sui piani Pro, Team e Integrator (fatturazione B2B con P.IVA / VIES). Per Enterprise Plant Site, richiedi offerta / PO tramite `krl.requestCorporateInvoice`.
+> **Sconto lancio (`LAUNCH30`) & B2B:** Inserisci il codice **`LAUNCH30`** nel checkout Dodo Payments per **30% di sconto solo sul primo ciclo di fatturazione** (1° mese, 1° anno o acquisto unico Lifetime; tariffa globale unica in USD e fatturazione B2B con P.IVA / VIES). Per Enterprise Plant Site, richiedi offerta / PO tramite `krl.requestCorporateInvoice`.
 
 ---
 

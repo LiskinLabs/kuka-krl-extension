@@ -19,7 +19,7 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Установки" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Скачивания Open VSX" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.3-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.3" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.4" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Проверено 4.13M+ строк" /></a>
   <a href="https://liskinlabs.com/ru/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 команд" /></a>
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Поддержка и Air-Gap</b></a>
 </p>
 
-> **14-дневный триал Pro без привязки карты:** нажмите `Ctrl+Shift+P` в VS Code и выполните **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) или откройте сравнение тарифов через **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
+> **14-дневный триал Pro ($0 сегодня через Dodo Checkout):** нажмите `Ctrl+Shift+P` в VS Code и выполните **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) или откройте сравнение тарифов через **`KRL: View Pricing Plans & Upgrade Options`** (`krl.openPricingPlans`).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="Панель управления KRL Engineering Toolkit и живая телеметрия контроллера" />
@@ -133,7 +133,7 @@
 | **Department** | USD 1,499 / год | 20 ПК · Поддержка Air-Gap | Системные интеграторы | [Купить Department](https://checkout.dodopayments.com/buy/pdt_0Nq5QVTrbkJbWAUf8qoyn?redirect_url=https%3A%2F%2Fapi.liskinlabs.com%2Fcheckout%2Fsuccess%3Flang%3Dru&singlePage=true&showDiscounts=true&discountCode=LAUNCH30) |
 | **Enterprise** | USD 4,999 / год | 100 ПК · Договор / SLA | Заводы и OEM | [Закупка для юрлиц](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md#2-14-day-free-trial-upgrades--billing-dodo-payments-mor) |
 
-<sub>Стартовый промокод `LAUNCH30` (-30%) автоматически подставлен в ссылки оплаты выше. Платёжный агент (MoR) — Dodo Payments (поддержка НДС / EU VIES 0% и PDF-инвойсов). Уже есть лицензия: <a href="https://api.liskinlabs.com/activate">Онлайн-активация</a> · <a href="https://api.liskinlabs.com/airgap">Создать Air-Gap .lic</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Кабинет клиента</a>.</sub>
+<sub>Стартовый промокод `LAUNCH30` (−30% действует только на **первый период оплаты**: 1-й месяц, 1-й год или разовую покупку Lifetime) автоматически подставлен в ссылки оплаты выше. Единая мировая цена в USD; платёжный агент (MoR) — Dodo Payments (поддержка НДС / EU VIES 0% и PDF-инвойсов). Уже есть лицензия: <a href="https://api.liskinlabs.com/activate">Онлайн-активация</a> · <a href="https://api.liskinlabs.com/airgap">Создать Air-Gap .lic</a> · <a href="https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1">Кабинет клиента</a>.</sub>
 
 ---
 
@@ -144,7 +144,7 @@ code --install-extension LiskinLabs.kuka-krl-extension
 ```
 
 1. Откройте папку проекта KRL или архив (`.src`, `.dat`, `.sub`, `.zip`, `.ibz`, `.wvs`, `.vcmx`, `.evt`).
-2. Нажмите `Ctrl+Shift+P` -> **`KRL: Start 14-Day Free Trial`** (`krl.startTrial`) или **`KRL: Open Control Center`** (`krl.openControlCenter`).
+2. Нажмите на иконку **KUKA** в боковой панели -> **`Compare Pro Plans (-30% LAUNCH30)`** -> **`Start 14-Day Pro Trial via Dodo Checkout — $0 today`** (или `Ctrl+Shift+P` -> **`KRL: Start 14-Day Free Trial`**).
 3. Проверяйте код локально или подключайтесь к контроллеру (`49002` KSS 8.x WCF, `443` iiQKA.OS2 gRPC, `7000` KVP, `4840` OPC UA probe).
 
 - **Данные остаются локально**: программы, бэкапы и логи не покидают рабочий ПК ([PRIVACY.md](https://github.com/LiskinLabs/kuka-krl-extension/blob/main/PRIVACY.md)).

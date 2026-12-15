@@ -16,7 +16,7 @@
 | **3D Web Simulator** | Browser-based KUKA kinematic digital twin & backup preview | [sim.liskinlabs.com](https://sim.liskinlabs.com/) |
 
 When reporting a parser or diagnostics bug, please include:
-1. Extension version (e.g., `v1.9.28`) and VS Code / Cursor / Windsurf version.
+1. Extension version (e.g., `v1.9.31`) and VS Code / Cursor / Windsurf version.
 2. Controller generation and KSS release (e.g., `KSS 8.6.2`, `KSS 8.7`, `VKRC4 VASS 26`, `iiQKA.OS2 9.0–9.3`).
 3. Minimal sanitized `.src` / `.dat` snippet (or anonymized archive excerpt — never attach confidential factory CAD/IP unless cleared).
 
@@ -28,14 +28,14 @@ All paid plans are processed through **Dodo Payments** (Merchant of Record) with
 
 | Action | In VS Code (`Ctrl+Shift+P`) | Web / Direct Link |
 |---|---|---|
-| **Start 14-Day Free Pro Trial** (no card required) | `krl.startTrial` (`KRL Control Center` -> Trial) | [Open Control Center](vscode://LiskinLabs.kuka-krl-extension/control-center) |
+| **Start 14-Day Free Pro Trial** (`$0` due today via Dodo Checkout) | Click **KUKA** sidebar icon -> `Compare Pro Plans (-30% LAUNCH30)` / `krl.startTrial` | [Open Control Center](vscode://LiskinLabs.kuka-krl-extension/control-center) |
 | **View Pricing & Compare Plans** | `krl.openPricingPlans` | [Pricing & Checkout](https://liskinlabs.com/#pricing) |
 | **Manage Subscription / Cancel / Receipts** | `krl.openCustomerPortal` | [Dodo Customer Portal](https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1) |
 | **Download Latest PDF Invoice** | `krl.downloadLatestInvoice` / `krl.manageInvoices` | [Dodo Customer Portal](https://customer.dodopayments.com/login/bus_0NlrxPhrg9eHzPZKAgsF1) |
 | **Generate Corporate Quote / Purchase Order** | `krl.requestCorporateInvoice` | Request via `krl.openTelegramChat` for Enterprise Plant (`USD 4,999` multi-site orders / bank transfer) |
 
 ### Launch Offer (`LAUNCH30`)
-Use promo code **`LAUNCH30`** at Dodo Checkout for **30% off** your initial Pro subscription or first team/lifetime purchase. Direct checkout links from the README and website pre-apply `LAUNCH30` automatically.
+Use promo code **`LAUNCH30`** at Dodo Checkout for **30% off your first billing cycle only** (1st month on Pro Monthly, 1st year on Pro Annual / Team / Department / Enterprise, or one-time on Lifetime — standard USD renewal applies afterward). Direct checkout links from the README and website pre-apply `LAUNCH30` automatically.
 
 ---
 

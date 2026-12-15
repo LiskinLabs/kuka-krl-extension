@@ -49,7 +49,7 @@ code --install-extension LiskinLabs.kuka-krl-extension
 ## Frequently Asked Questions (FAQ)
 
 ### Is KRL Engineering Toolkit free to use in VS Code?
-Yes. The **Community (Free)** tier includes **60 active commands** (KRL syntax highlighting, KSS system variable IntelliSense, Go to Definition / References, Error Lens, `PB15142` ILF linter, `;FOLD` management, 6D Frame Calculator, Git line history, and MCP config export). A **14-day Free Pro Trial** (`krl.startTrial`) unlocks all **71 active Pro tools** with zero credit card required.
+Yes. The **Community (Free)** tier includes **60 active commands** (KRL syntax highlighting, KSS system variable IntelliSense, Go to Definition / References, Error Lens, `PB15142` ILF linter, `;FOLD` management, 6D Frame Calculator, Git line history, and MCP config export). A **14-day Free Pro Trial** (`krl.startTrial`) unlocks all **71 active Pro tools** (`$0` due today via Dodo Checkout).
 
 ### How do I install it in an air-gapped factory without internet?
 Download the `.vsix` package on an internet-connected PC and install via **Extensions `...` → Install from VSIX...** inside VS Code. To activate Pro offline, export `liskin-hardware-id.lic` (`krl.exportHardwareIdFile`), sign it at `https://api.liskinlabs.com/airgap`, and import `liskin-krl-license.lic` (`krl.importOfflineLicenseFile`).

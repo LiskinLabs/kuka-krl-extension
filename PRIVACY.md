@@ -1,7 +1,7 @@
 # Privacy Policy & GDPR Compliance Statement
 
 **KRL Engineering Toolkit for Visual Studio Code**  
-*Last updated: 2026-11-29*  
+*Last updated: 2026-12-14*  
 *Liskin Labs / Silvestr Liskin Engineering*
 
 ---
@@ -22,11 +22,12 @@ Liskin Labs designs and engineers industrial-grade development tooling for robot
 To improve software compatibility, stability, and engineering workflows across industrial environments, **KRL Engineering Toolkit** follows the standard Visual Studio Code telemetry model (`krl.telemetry.enabled`, enabled by default) and strictly honors VS Code's built-in privacy controls:
 
 - Telemetry only runs in **trusted workspaces** (`workspace.isTrusted`) when both **`vscode.env.isTelemetryEnabled`** (`telemetry.telemetryLevel` not set to `"off"`) and **`krl.telemetry.enabled`** are active, and **`krl.silentIndustrialMode`** is disabled.
-- All telemetry is strictly **anonymous technical and aggregate usage data** (such as extension version, KSS compatibility context, feature usage counters, and anonymized runtime diagnostics/error summaries with zero personal data or file paths).
-- Commercial licensing checks remain strictly scoped to license entitlement verification and seat management.
+- Usage telemetry (install/update/daily heartbeat and session summaries) only runs when **`telemetry.telemetryLevel`** is `"all"`. Sanitized crash and error diagnostics also run when `telemetry.telemetryLevel` is `"error"` or `"crash"`.
+- All telemetry is strictly **anonymous technical and aggregate usage data** (such as extension version, installation source such as Marketplace, Open VSX, or manual VSIX, coarse country/region and network ASN/provider name without storing raw IP addresses, KSS compatibility context, feature and Pro-upgrade gate interaction counters, session duration, and anonymized runtime diagnostics/error summaries with zero personal data or file paths).
+- Commercial licensing checks and 14-day Pro trials (processed via Dodo Payments Checkout or signed Air-Gap `.lic` certificates) remain strictly scoped to license entitlement verification and seat management.
 
 ### What We NEVER Collect
-- **No Personally Identifiable Information (PII):** No user names, emails, IP addresses, hostnames, or account identifiers are collected in anonymous telemetry.
+- **No Personally Identifiable Information (PII):** No user names, emails, raw IP addresses, hostnames, or account identifiers are collected in anonymous telemetry.
 - **No Robot Code or File Contents:** `.src`, `.dat`, `.sub`, `.wvs`, `.vcmx`, `.zip`, `.ibz`, and logs are never read for background telemetry or uploaded automatically.
 - **No Personal File Trees, Paths, or Keystrokes:** No tracking of workspace directory trees, local file paths, source diffs, or typing activity.
 - **No Cloud LLM / Remote Code Analysis:** No source snippets are sent to external servers.

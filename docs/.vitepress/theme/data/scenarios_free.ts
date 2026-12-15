@@ -1072,71 +1072,71 @@ export const SCENARIOS_FREE: ScenarioDoc[] = [
     i18n: {
       en: {
         title: 'Pro License Activation, 14-Day Trial & Dodo Customer Portal',
-        summary: 'Activate, check, or deactivate Pro licenses, launch an instant 14-day trial with zero credit card, or open pricing and billing management.',
-        howItWorks: 'Covers 7 billing/license commands: krl.startTrial (14-day zero-card trial), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (transfer seat), krl.openPricingPlans (with LAUNCH30 discount card), krl.openCustomerPortal (Dodo Payments), and krl.manageSubscription.',
+        summary: 'Activate, check, or deactivate Pro licenses, launch a 14-day Pro trial ($0 due today via Dodo Checkout), or manage billing.',
+        howItWorks: 'Covers 7 billing/license commands from KUKA Commands sidebar or Palette: krl.openPricingPlans -> Start 14-Day Pro Trial ($0 today via Dodo Checkout, LAUNCH30 -30% first cycle only), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (transfer seat), krl.openCustomerPortal (Dodo Payments), and krl.manageSubscription.',
         useCases: [
-          'Starting a full 14-day Pro trial on a service call without entering payment details.',
+          'Starting a full 14-day Pro trial ($0 due today via Dodo Checkout) from the KUKA sidebar menu.',
           'Transferring a floating Engineer Pro seat from an office desktop to a commissioning laptop via Deactivate -> Activate.',
           'Managing renewals or downloading receipts inside Dodo Customer Portal.'
         ],
         beforeText: 'Opaque licensing emails or losing an activation when switching laptops.',
-        afterText: 'Self-service Trial, Status, Deactivation, and direct Dodo Payments management inside Control Center.'
+        afterText: 'Self-service Trial ($0 today), Status, Deactivation, and direct Dodo Payments management inside Control Center.'
       },
       ru: {
         title: 'Лицензирование, 14-дневный Trial и кабинет Dodo Payments',
-        summary: 'Активация, проверка статуса, перенос ключа между ПК, запуск 14-дневного Pro Trial и управление подпиской.',
-        howItWorks: 'Семь команд управления доступом: krl.startTrial (14 дней без карты), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (освобождение привязки ПК), krl.openPricingPlans, krl.openCustomerPortal и krl.manageSubscription.',
+        summary: 'Активация, проверка статуса, перенос ключа между ПК, запуск 14-дневного Pro Trial ($0 сегодня через Dodo Checkout) и управление подпиской.',
+        howItWorks: 'Семь команд управления доступом из меню KUKA или палитры: krl.openPricingPlans -> 14-дневный триал ($0 сегодня через Dodo Checkout, промокод LAUNCH30 -30% на первый период), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal и krl.manageSubscription.',
         useCases: [
-          'Мгновенное включение 14-дневного Pro Trial прямо на выезде без ввода банковской карты.',
+          'Быстрый запуск 14-дневного Pro Trial через KUKA-меню и Dodo Checkout ($0 сегодня, ключ сразу на Email).',
           'Перенос лицензии со стационарного ПК на выездной ноутбук пусконаладчика через Deactivate → Activate.',
           'Продление, смена карты и загрузка документов в кабинете покупателя Dodo Payments.'
         ],
         beforeText: 'Ожидание ручного сброса лицензии через техподдержку при смене ноутбука.',
-        afterText: 'Мгновенная активация, перенос устройства и 14-дневный Trial прямо из VS Code.'
+        afterText: 'Мгновенный триал ($0 сегодня), перенос устройства и активация ключа прямо из бокового меню VS Code.'
       },
       de: {
         title: 'Pro-Lizenzierung, 14-Tage-Testversion & Dodo-Kundenportal',
-        summary: 'Lizenzen aktivieren, prüfen oder übertragen, kostenlose 14-Tage-Testphase starten und Abos verwalten.',
-        howItWorks: 'Sieben Befehle für das Lizenzmanagement: krl.startTrial (14 Tage ohne Kreditkarte), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (Gerätewechsel), krl.openPricingPlans, krl.openCustomerPortal und krl.manageSubscription.',
+        summary: 'Lizenzen aktivieren, prüfen oder übertragen, 14-Tage-Pro-Test ($0 heute fällig via Dodo Checkout) starten und Abos verwalten.',
+        howItWorks: 'Sieben Befehle im KUKA-Seitenmenü: krl.openPricingPlans -> 14-Tage-Test ($0 heute via Dodo Checkout, LAUNCH30 -30% nur für den ersten Zyklus), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal und krl.manageSubscription.',
         useCases: [
-          'Sofortiger Start der 14-tägigen Pro-Testphase direkt im Werk ohne Zahlungsdaten.',
+          'Start der 14-tägigen Pro-Testphase direkt über das KUKA-Seitenmenü und Dodo Checkout ($0 heute).',
           'Unkomplizierter Lizenzumzug vom Büro-PC auf den Baustellen-Laptop.'
         ],
         beforeText: 'Manuelles Warten auf Lizenzfreigaben bei Hardware-Wechsel.',
-        afterText: 'Eigenständige Aktivierung, Statusprüfung, Testversion und Portalzugriff in Control Center.'
+        afterText: 'Eigenständige Aktivierung, Statusprüfung, Testversion ($0 heute) und Portalzugriff in VS Code.'
       },
       es: {
         title: 'Licencias Pro, Prueba de 14 Días y Portal Dodo Payments',
-        summary: 'Activa, verifica o traslada licencias Pro, inicia una prueba gratuita de 14 días sin tarjeta y gestiona tu suscripción.',
-        howItWorks: 'Incluye krl.startTrial (14 días sin tarjeta), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (liberar equipo), krl.openPricingPlans, krl.openCustomerPortal y krl.manageSubscription.',
+        summary: 'Activa, verifica o traslada licencias Pro, inicia una prueba de 14 días ($0 hoy en Dodo Checkout) y gestiona tu suscripción.',
+        howItWorks: 'Incluye krl.openPricingPlans -> prueba de 14 días ($0 hoy vía Dodo Checkout, LAUNCH30 -30% primer ciclo), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal y krl.manageSubscription.',
         useCases: [
-          'Probar todas las funciones Pro durante 14 días en una puesta en marcha sin tarjeta bancaria.',
+          'Activar la prueba Pro de 14 días desde la barra lateral KUKA mediante Dodo Checkout ($0 hoy).',
           'Mover una licencia del PC de oficina al portátil de planta de forma autónoma.'
         ],
         beforeText: 'Esperar asistencia por correo para liberar activaciones al cambiar de equipo.',
-        afterText: 'Gestión completa de prueba, activación y portal de cliente dentro de VS Code.'
+        afterText: 'Gestión completa de prueba ($0 hoy), activación y portal de cliente dentro de VS Code.'
       },
       it: {
         title: 'Licenze Pro, Prova 14 Giorni e Portale Dodo Payments',
-        summary: 'Attiva, verifica o trasferisci licenze Pro, avvia una prova di 14 giorni senza carta e gestisci l\'abbonamento.',
-        howItWorks: 'Comprende 7 comandi: krl.startTrial (14 giorni senza carta), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openPricingPlans, krl.openCustomerPortal e krl.manageSubscription.',
+        summary: 'Attiva, verifica o trasferisci licenze Pro, avvia una prova di 14 giorni ($0 oggi con Dodo Checkout) e gestisci l\'abbonamento.',
+        howItWorks: 'Comprende 7 comandi dalla barra laterale KUKA: krl.openPricingPlans -> prova di 14 giorni ($0 oggi via Dodo Checkout, LAUNCH30 -30% primo ciclo), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal e krl.manageSubscription.',
         useCases: [
-          'Avvio immediato della prova Pro di 14 giorni in cantiere senza inserire carte di credito.',
+          'Avvio rapido della prova Pro di 14 giorni dal menu KUKA tramite Dodo Checkout ($0 oggi).',
           'Trasferimento rapido della licenza tra postazione fissa e portatile da collaudo.'
         ],
         beforeText: 'Richieste manuali via e-mail per spostare la licenza su un nuovo PC.',
-        afterText: 'Attivazione, stato licenza e portale Dodo Payments integrati.'
+        afterText: 'Attivazione, prova ($0 oggi), stato licenza e portale Dodo Payments integrati.'
       },
       tr: {
         title: 'Pro Lisanslama, 14 Günlük Deneme ve Dodo Portalı',
-        summary: 'Pro lisanslarını etkinleştirin, kontrol edin, cihazlar arası taşıyın, kartsız 14 günlük deneme başlatın ve aboneliği yönetin.',
-        howItWorks: '7 komuttan oluşur: krl.startTrial (kartsız 14 gün Pro), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense (cihaz taşıma), krl.openPricingPlans, krl.openCustomerPortal ve krl.manageSubscription.',
+        summary: 'Pro lisanslarını etkinleştirin, kontrol edin, taşıyın; Dodo Checkout ile bugün $0 ödeyerek 14 günlük deneme başlatın.',
+        howItWorks: 'KUKA kenar çubuğundan 7 komut: krl.openPricingPlans -> 14 günlük deneme (Dodo Checkout ile bugün $0, LAUNCH30 ilk dönem -%30), krl.activateLicense, krl.checkLicenseStatus, krl.deactivateLicense, krl.openCustomerPortal ve krl.manageSubscription.',
         useCases: [
-          'Saha ziyareti sırasında kart bilgisi girmeden 14 günlük tam Pro denemeyi başlatmak.',
+          'KUKA yan menüsünden Dodo Checkout üzerinden 14 günlük tam Pro denemeyi ($0 bugün) başlatmak.',
           'Lisansı ofis bilgisayarından saha dizüstü bilgisayarına kendiniz taşımak.'
         ],
         beforeText: 'Bilgisayar değişiminde destek ekibinden lisans sıfırlama beklemek.',
-        afterText: 'VS Code içinden tek adımla Trial, etkinleştirme, taşıma ve Dodo fatura portalı.'
+        afterText: 'VS Code yan menüsünden tek adımla Trial ($0 bugün), etkinleştirme ve Dodo fatura portalı.'
       }
     }
   },

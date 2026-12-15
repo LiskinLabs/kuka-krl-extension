@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.10.4] - 2026-12-14
+- **Dodo Payments Checkout 14-day Pro Trial & anti-bypass hardening:**
+  - Replaced local/offline `TRIAL-14D-*` trial issuance with Dodo Payments Checkout (`source: "vscode_trial"`), preventing local machine-marker resets or repeated offline trials without checkout; disabled automatic offline/Air-Gap 14-day trials (`silentIndustrialMode` / untrusted workspaces require a signed B2B `.lic` evaluation certificate).
+  - Hardened `verifySignedCacheRecord` to reject forged v2 `isTrial` caches and any post-1.10.4 local `TRIAL-14D-*` caches lacking a server Ed25519 entitlement; added `subscription.trialing` Dodo webhook formatting and `expires_at` trial capping on client activation/revalidation.
+  - Fixed Cloudflare Worker license-event deduplication (`/api/v1/chat/message`) to hash the payload and check `tg_dedupe:lic:` before appending to D1 `session:11ce115e00000001`.
+- **Lawful telemetry & privacy alignment (`PRIVACY.md`, `telemetry.ts`, `worker.js`):**
+  - Added `SESSION_SUMMARY` shutdown flush reporting anonymous session duration (`sessionDurationSec`), active KRL editing minutes (`activeKrlMinutes`), installation source (`installSource`: `vscode-marketplace`, `open-vsx`, `vsix`, `dev`), and `pro_gate:<feature>` intent counters without Telegram spam, while keeping zero PII (no raw IPs, hostnames, usernames, emails, or file paths).
+  - Retained coarse Cloudflare region and ASN/provider organization (`asOrganization`) in `telemetry_devices` and Beacon alerts, and documented all telemetry scopes (including `"error"` / `"crash"` levels) in `PRIVACY.md`.
+- **Pricing, docs & studio media refresh:**
+  - Clarified across all 6 locales (`README*.md`, `SUPPORT.md`, and VitePress docs) that `LAUNCH30` (`-30%`) applies exclusively to the first billing cycle (1st month, 1st year, or one-time Lifetime) with unified global USD pricing, and refreshed the Dodo Checkout 14-day trial walkthrough video, GIF, and sidebar studio audio track (`studio_audio_lib.js`).
+
+## [1.10.3] - 2026-12-07
+- **Safe controller write path & rollback hardening:**
+  - Upgraded manual `Rollback deploy` on iiQKA.OS2 to acquire SPOC (`restoreFilesSafely`), stop/deselect `SUBMIT1` when restoring `sps.sub`, verify SHA-256 readback on every restored file, restart `SUBMIT1`, and release SPOC reliably even on failure.
+  - Aligned pre-deploy Compile Gate error baselines across both `R1/Program` and `R1/System` when system modules are deployed, and added persistent local JSON Deployment Manifests (recording SHA-256 hashes, controller identity/version, Compile Gate summary, and rollback state).
+- **Tech inline form bounds linter (`krl-ilf-param-range`):**
+  - Validates literal numeric inline-form parameters against official KUKA `PB15142` (`KUKA.GripperSpotTech`) bounds: Gripper `SET` wait (`0..10 s`), Gripper `SYN` distance (`-2000..+2000 mm`) & delay (`-1000..+1000 ms`), `SPOT`/`RETRACT` gun (`1..5`), `PRESPOT` (`-1000..0 ms`), timer (`1..65535`), pressure (`1.0..9.9`), and `Tool[0..16]` / `Base[0..32]`, skipping symbolic KRL variables without false positives.
+- **KSS-to-iiQKA system file guard (`SS9705` pp. 12–14):**
+  - Refuses blind auto-overwrite of protected KSS system files (`R1/System/*`, `R1/Mada/$machine.dat`, `$robcor.dat`, `STEU/Mada/$machine.dat`, `$option.dat`, `$custom.dat`, `$config.dat`, `sps.sub`) during KSS 8.x → iiQKA.OS2 migration and generates a structured manual-transfer checklist covering `$config.dat` `;FOLD USER GLOBALS`, `TOOL_DATA`/`BASE_DATA`/`LOAD_DATA`/`XHOME`, and `sps.sub` User Folds.
+- **Backup completeness score (`PB14657` pp. 207–208):**
+  - Added archive completeness classification (`All`, `Applications`, `System data`, `Log data`, `KRCDiag`, `iiQKA Backup`, `Partial / Unknown`), a `0–100` score badge, missing-critical-directory reporting, and `PASS` / `WARN` / `UNKNOWN` restore risk indicators in the KRC Backup Archive Explorer and static analysis reports.
+- **Direct Engineering Support chat resilience:**
+  - Added automatic transient-network retries with timeout protection (`15s` per message attempt, `30s` per attachment) and full root-cause error logging (`error.cause` / socket & TLS codes) instead of misleading "Chat server initializing" prompts.
+  - Added explicit per-message delivery states (`Sending`, `Delivered`, `Failed` with tooltip and one-click `Retry` button that resends in-place without duplicating bubbles) and a live `Cloudflare Relay` status indicator (`Online` / `Offline` / `Standby` / `Disabled`).
+- **Security & archive hardening:**
+  - Hardened Live Controller Dashboard IP input validation, HTML/JS escaping, WCF path canonicalization, and SMB pre-deploy backup isolation outside `KRC\R1`.
+  - Enforced workspace metadata blocking (`.vscode`, `.git`, `.devcontainer`, `.husky`, including Windows trailing-dot aliases) across ZIP, TAR, and BTRFS stream extractors, plus BTRFS `RENAME .` safety, write byte budget, and bounded `gunzipSync`.
+  - Hardened Webview script JSON serialization and HTML attribute escaping across I/O Matrix, Event Log Viewer, Motion Stats, Acceptance Report Config, and Point Table views, plus constant-time auth, URL/JSON guards, and multi-window `bridge.json` PID protection in the local MCP bridge.
+  - Hardened Cloudflare gateway D1 `patchJson` multi-field updates, fail-closed Telegram webhook chat checks, login timestamp/HMAC checks, and license endpoint rate limits.
+- **KUKA documentation & KRL tooling fixes:**
+  - Aligned EKI XML validator (`BYTE`/`STREAM`, optional `Type` on `<SEND>`, `EKI_Init` `RET.Msg_No <> 0` check) and RSI generator (`<SENTYPE>`, `RSI_ACTIVATE` status check before `RSI_PROCESS_ON`) with official KUKA manuals.
+  - Fixed `$APO.CPTP` diagnostic message, binary `'B...'` Status/Turn validation (including 5-bit absolute-accuracy values `16..23`), `INTERRUPT DECL ... DO` lookup, `DRYRUN` keyword detection, `ControlFlowAnalyzer` `$OUT`/`$FLAG` regex, `Formatter` `CONTINUE` blank-line guard, and `B = +90°` gimbal-lock sign in `rotationMatrixToEuler`.
+
 ## [1.10.2] - 2026-12-04
 - **Live Deploy diff correctness:** iiQKA `FileHandling/GetFileNames` returns KRC-root-relative paths (`ROBOTER\KRC\R1\...`), not paths relative to the queried directory. They are now canonicalized to `R1/...` before diffing and download. A full backup that matches the controller is no longer shown as `261 Deploy (new)` files with an empty controller pane.
 - **Sync correctness:** the same path bug silently reduced the sync comparison to `sps.sub` only; `Workspace is already in sync` is no longer reported when the controller inventory could not be read completely.

@@ -49,7 +49,7 @@ code --install-extension LiskinLabs.kuka-krl-extension
 ## Частые вопросы (FAQ)
 
 ### Есть ли бесплатная версия для KUKA KRL в VS Code?
-Да. Бесплатная редакция **Community** включает **60 активных команд** (подсветка KRL, IntelliSense по системным переменным KSS, F12/References, Error Lens, линтер `PB15142`, работа с `;FOLD`, 6D-калькулятор, история строк Git и экспорт конфига MCP). 14-дневный **Pro Trial** (`krl.startTrial`) открывает все **71 Pro-инструмент** без привязки карты.
+Да. Бесплатная редакция **Community** включает **60 активных команд** (подсветка KRL, IntelliSense по системным переменным KSS, F12/References, Error Lens, линтер `PB15142`, работа с `;FOLD`, 6D-калькулятор, история строк Git и экспорт конфига MCP). 14-дневный **Pro Trial** (`krl.startTrial`) открывает все **71 Pro-инструмент** (`$0` к оплате сегодня через Dodo Checkout).
 
 ### Как установить расширение на заводской ноутбук без интернета?
 Скачайте `.vsix` и установите через **Extensions `...` → Install from VSIX...** в VS Code. Для Pro-лицензии в изолированном контуре выгрузите `liskin-hardware-id.lic` (`krl.exportHardwareIdFile`), подпишите его на `https://api.liskinlabs.com/airgap` и импортируйте `liskin-krl-license.lic` (`krl.importOfflineLicenseFile`).

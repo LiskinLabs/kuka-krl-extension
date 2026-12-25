@@ -1,5 +1,55 @@
 # Changelog
 
+## [1.12.0] - 2026-12-25
+- **KRL Technical Audit & Official Manual Alignment (`PB14656`, `PB19967`, `FI604`, `PB28205`):**
+  - Preserved direct `$LOAD` writes and committed `LOAD_DATA[n]` safely via `$LOAD = LOAD_DATA[n]` in auto-repair.
+  - Enforced official `PB14656` advance-run rules (postfix `CONTINUE` after `$OUT` does not suppress Vorlaufstopp; single-line `IF ... THEN <stmt>` without `ENDIF` rejected).
+  - Expanded syntax validation to catch `:=`, `!` comments, and hallucinated calls (`SYS$RESET`, `KIN$CALIBRATE`, `MoveJ`).
+  - Synchronized inner `BAS()/SVEL_*()` and `;Params` alongside `;FOLD` headers in 3-way `datToFold` repair; preserved smart quotes and `;` inside ASCII string literals during encoding/BOM cleanup.
+  - Updated `KR 1000 titan` reach to `3202 mm` (`PB28205`), enforced joint `axisLimitsDeg` & A1 Turn wrap in IK reachability, rejected collinear 3-point SVD base calibration, and normalized `±180°` Euler angle diffs.
+- **1,561-Code Clean-Room KSS Error Encyclopedia (`krl.lookupErrorCode`):**
+  - Added offline searchable reference and LSP hover cards for `1,561` official codes (`KSS00001–KSS39999`) including stop/braking reactions, causes, and remedies; corrected 7 event-log diagnostic guide cards.
+- **iiQKA.OS2 9.4 & 2026 TechPackages (`16` KSS profiles `5.4–9.4`):**
+  - Added `krl.auditIiqka94Upgrade` (`$config.dat` `JOINT_DEVICE`, `ServoGun 4.1`, `9.2 → 9.4` upgrade jump check), `krl.openDiagnosisKrlCsv` (`iiQKA.Diagnosis KRL 1.1` cycle-time hotspot profiler), and `krl.appBuilderKopWizard` (`.kop` signature inspector + `iiQWorks.App Builder CLI 2.0`).
+  - Added validators for `HOP`, `MOTIONMODE`, Impedance-in-Spline, RoboTeam Deadlock, `ConveyorTech 9.4`, and `RSI 6.4`.
+- **Cell Pre-Commissioning Safety Audit & Mid-Segment IK (`krl.runCellCommissioningAudit`):**
+  - Added consolidated pre-commissioning audit covering AutoExtern/`CELL.SRC` (`$MOVE_ENABLE`, `PGNO`), BrakeTest, `49`-model curated robot static payload overload checks, EKI `.src ↔ .xml` bindings, SafeOperation reaction times (`FBRT/WCRT/OFRT`), and mid-segment `LIN` wrist-singularity sampling (`|A5| <= 5°` and sign-crossing detection).
+- **Headless Node.js AI Verifier Facade (`server/src/lib/aiTools.ts`):**
+  - Added zero-`vscode` programmatic verification API exposing lint, deep safety audit, safe auto-repair, kinematics, migration, and commissioning audits.
+- **UI/UX, Multi-IDE Support & 100% Command Button Coverage (`158` declared / `151` active: `78` Free + `73` Pro):**
+  - Improved WCAG AA contrast across Light/Dark/High-Contrast themes, added narrow split-pane responsive CSS, persisted `KRL Object Browser` symbols when Webviews are focused, and added dynamic IDE URI links (`vscode://`, `antigravity://`, `cursor://`, `windsurf://`, `vscodium://`).
+  - Wired `214` Control Center action buttons (`22/22` clickable Shortcuts Reference cards), full `view/title` and inline `view/item/context` buttons across all 5 sidebar views, promoted `krl.diffWithPrevious` to active UI, and added safe TreeItem unpacking + `QuickPick` fallback for `krl.insertCatalogSnippet` and `krl.insertUserKfdForm`.
+
+## [1.11.1] - 2026-12-19
+- **Full-workspace KRC Backup Diff Explorer & selective restore (`backupDiffEngine.ts`, `backupDiffExplorer.ts`, `krl.compareKrcBackup`):**
+  - Added a full-workspace comparison mode against `.zip`, `.ibz` and extracted backup folders that focuses on editable KRL documents (`.src`, `.dat`, `.sub`, `.sps`) and classifies them as modified, unchanged, workspace-only or backup-only, with automatic R1/R2 controller scoping for multi-robot backups; logs, XML, INI, binary and other non-editable files are excluded from the default diff view.
+  - Added a native Explorer tree view (`krl.backupDiffTree`) with folder nodes, per-folder change counters and native Refresh/Exit title actions. Clicking a file opens a full-code native VS Code diff (backup on the left, workspace target buffer on the right) with recognizable Accept/Reject controls (Ctrl+Enter/Esc, editor title and status bar), CodeLens and selection-based point restore from backup, whole-file restore into target/creation from backup with confirmation, dirty-file/stale-diff/target-conflict guards, UTF-8 BOM purge and path-traversal protections; Exit cancels review, clears the tree and hides the view.
+  - Preserved legacy single-file vs ZIP/folder and two-backup comparison modes in `krl.compareKrcBackup`.
+
+## [1.11.0] - 2026-12-18
+- **iiQKA.OS backup, safe restore and diagnostic package (`iiqkaClient.ts`, `iiqkaBackupSafety.ts`, `kukaLiveBridge.ts`):**
+  - Added Controller Manager-style backup options (Instance data always, Log files, KOP, KIP, KSS, RDC) with `TestBackupPackages` availability checks and full backup support.
+  - Added fail-closed restore pipeline: archive/signature/`package.sha` validation against the target instance, T1/CRR + drives OFF + stationary gate, verified pre-restore backup, `StopInstance` -> `RestoreBackup`, and instance left `STOPPED` (no auto-start).
+  - Switched iiQKA backup upload to `UploadBackupUnary` (initial metadata -> 512 KiB chunks -> SHA-256 finalization) for KSS 9.3.4 compatibility.
+  - Added `KUKA.Reporting` diagnostic package creation with stationary/T1 mode safety gates and archive verification.
+- **KSS 8.x backup options, restore staging and diagnostic package (`wcfOnlineClient.ts`, `kssArchiveSafety.ts`, `kukaLiveBridge.ts`):**
+  - Implemented Archive/FileHandling operations in the native TypeScript WCF OnlineServices client with no vendor DLLs, PowerShell or third-party helper runtime.
+  - Added KSS 8.x backup composition: `KRC:\` core files always, plus Log files, Configuration/system files, Robot data (RDC) and Working project/registry; full `All` (with logs) is the default, partial configs are marked `IsComplete=false` and never overwrite `D:\BackupAll.zip`.
+  - Added fail-closed KSS 8.x restore staging: ZIP/CRC/`ArchiveInfo.xml`/required-files/logs validation, KSS/system/robot type matching, T1 + drives OFF + stationary + no stop-message gate, verified pre-restore `All` backup, `RESTORE` confirmation, upload to `D:\BackupAll.zip` with SHA-256 readback and safety rollback. KSS 8.6.2 online `Archive.Restore` is an empty server stub, so recovery is staged for offline KUKA Recovery/KSS restore.
+  - Added KSS 8.x diagnostic package: official `All` archive plus summary, SmartPAD messages, options, `ArchiveInfo.xml` and SHA-256 manifest.
+  - Verified live on KSS 8.6.2 OfficeLite (`V8.6.2`, build `0170`, `KR210R2700 EXTRA C4 FLR`): backup, options, partial backup, upload/readback/delete and diagnostic package all passed.
+- **Live WCF runtime:** removed legacy PowerShell/WorkVisual DLL fallback from the live connection path.
+- **Licensing & bundle security hardening (`antiTamper.ts`, `opaqueGuard.ts`, `license.ts`, `esbuild.js`):**
+  - Replaced the symmetric HMAC integrity manifest with an Ed25519-signed manifest (private key in CI/local gitignored key store, public key embedded); added armor-corpus opaque capability guards and periodic integrity refresh.
+  - Made v2 Ed25519 entitlements strict: invalid or expired signed leases never fall back to the legacy HMAC token; bounded legacy compatibility remains only for pre-v2 paid caches and existing pre-cutoff/Dodo trials.
+  - Preserved existing 14-day trial users via `trialSeal` and added a second machine-wide `trial-marker.json` plus stored-trial-cache detection, preventing profile resets or marker deletion from re-arming an expired trial.
+  - Strengthened the release gate: VSIX must contain an Ed25519 release-signed manifest and no source maps, `sourcesContent`, private keys or dev/test artifacts; production bundles no longer preserve function names (`keepNames: false`).
+
+## [1.10.7] - 2026-12-17
+- **iiQKA.OS / VRC Live Connect Instance Selection (`iiqkaClient.ts`):**
+  - Prevented `IiqkaClient.connect()` from silently falling back to a `STOPPED` (`2`) or `UNKNOWN` (`1`) controller instance when no running instance is available, failing fast with an actionable message showing the instance name, UUID, and state (pointing to KUKA.DeviceManager or `krl.liveController.instanceId`).
+  - Added support for `CONTROLLER_STATE_RUNNING_PARTIALLY` (`4`) while continuing to prioritize fully `RUNNING` (`3`) primary instances.
+
 ## [1.10.6] - 2026-12-15
 - **Frictionless Onboarding & Licensing Flow (`license.ts`, `telemetry.ts`, `worker.js`, `controlCenter.ts`):**
   - Replaced card-required Dodo trial checkouts (`trial_period_days: 0` on Dodo Checkout) with an **automatic, signed 14-day Pro trial on first install** (`trialSeal` + machine-wide `trial-state.json` + monotonic time-lock) that cleanly and automatically reverts to **Free Community Edition** (`60` core commands) on day 15 without any credit card or checkout friction.

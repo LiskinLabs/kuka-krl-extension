@@ -1,8 +1,8 @@
 <h1 align="center">KRL Engineering Toolkit für KUKA® Roboter</h1>
 
 <p align="center">
-  KRL Language Server, statische Sicherheitsanalyse, entpackungsfreier Backup-Diff, WorkVisual (<code>.wvs</code>)-Inspektor und Live-Controller-Telemetrie in VS Code, Cursor &amp; Windsurf.<br />
-  Unterstützt <b>KR C2, KR C4 &amp; KR C5 (micro / -2)</b> · <code>KSS 5.4–8.7</code> · <code>VSS (VKRC) 8.3–8.7</code> · <code>iiQKA.OS2 9.0–9.3</code> · <b>100% lokale Verarbeitung · Kein Cloud-Upload</b>
+  KRL Language Server, statische Sicherheitsanalyse, entpackungsfreier Backup-Diff, WorkVisual (<code>.wvs</code>)-Inspektor und Live-Controller-Telemetrie in VS Code, Google Antigravity, Cursor &amp; Windsurf.<br />
+  Unterstützt <b>KR C2, KR C4 &amp; KR C5 (micro / -2)</b> · <code>KSS 5.4–8.7</code> · <code>VSS (VKRC) 8.3–8.7</code> · <code>iiQKA.OS2 9.0–9.4</code> · <b>100% lokale Verarbeitung · Kein Cloud-Upload</b>
 </p>
 
 <p align="center">
@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installationen" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX Downloads" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.10.6-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.10.6" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.0-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.0" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ Zeilen geprüft" /></a>
-  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-140%20(60%20Free%20%7C%2071%20Pro)-0EA5E9?style=flat-square" alt="140 Befehle" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-158%20(78%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="158 Befehle" /></a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Support &amp; Air-Gap-Lizenz</b></a>
 </p>
 
-> **14 Tage automatisch kostenlos Pro testen (ohne Kreditkarte):** Bei der Erstinstallation sind alle 71 Pro-Module automatisch für 14 Tage freigeschaltet und wechseln danach automatisch in die kostenlose Community Edition (`krl.startTrial` / `krl.openPricingPlans`). B2B-Angebote und Firmenrechnungen wickelt **Dodo Payments** (Merchant of Record) ab.
+> **14 Tage automatisch kostenlos Pro testen (ohne Kreditkarte):** Bei der Erstinstallation sind alle 73 Pro-Module automatisch für 14 Tage freigeschaltet und wechseln danach automatisch in die kostenlose Community Edition (`krl.startTrial` / `krl.openPricingPlans`). B2B-Angebote und Firmenrechnungen wickelt **Dodo Payments** (Merchant of Record) ab.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Control Center und Live-Telemetrie" />
@@ -51,8 +51,8 @@
 | **Fehlendes `BRAKE` vor `RESUME`** | `RESUME` im Interrupt ohne `BRAKE` löst einen Vorlaufstopp aus (der Roboter fährt den Satz zu Ende statt sofort zu bremsen) und führt bei falschem Stack / `$ADVANCE=0` zu `KSS 1584` | Statische Diagnose meldet fehlendes `BRAKE` (oder `INTERRUPT WITH BRAKE`); `Ctrl+.` ergänzt `BRAKE` mit Diff-Vorschau |
 | **Ungewollter Vorlaufstopp (`$OUT` / `WAIT`)** | Direkte `$OUT`-Zuweisungen in `C_DIS` / Spline brechen den Vorlauf | Markiert vorlaufbrechende Zeilen und empfiehlt `TRIGGER WHEN DISTANCE=0 DELAY=0 DO $OUT[...] = TRUE` |
 | **Punktdrift am SmartPAD** | Nachteachen von `E6POS` zwischen Schichten ohne Diff | Öffnet `.zip` / `.ibz` / `KRCDiag` im RAM (`< 80 ms`) und berechnet 6D-Abweichungen (`ΔX, ΔY, ΔZ, A, B, C`) im Diff |
-| **`;FOLD` / `.dat` / Versionsdrift** | Veraltete `;Params`, `PDAT.VEL` unter KSS 9.x oder Bewegung in `DRYRUN ... ENDDRYRUN` | Prüft `15` KSS-Profile (`5.4–9.3`), `SVEL_CP2`/`LDAT`, `;FOLD`-Sync und verbietet Bewegungen in `DRYRUN` |
-| **UTF-8 BOM & Zeichenkodierung** | Verstecktes BOM `\xEF\xBB\xBF` wird auf `iiQKA.OS2` abgelehnt; falsche Codepage zerstört Umlaute/Kyrillisch | Unterstützt UTF-8 ohne BOM (`iiQKA.OS2`), `CP1251`, `Windows-1252` und `UTF-16LE` verlustfrei |
+| **`;FOLD` / `.dat` / Versionsdrift** | Veraltete `;Params`, `PDAT.VEL` unter KSS 9.x oder Bewegung in `DRYRUN ... ENDDRYRUN` | Prüft `16` KSS-Profile (`5.4–9.4`), `SVEL_CP2`/`LDAT`, `;FOLD`-Sync und verbietet Bewegungen in `DRYRUN` |
+| **UTF-8 BOM & Zeichenkodierung** | Falsche Codepage zerstört Umlaute/Kyrillisch, und ein unerwartetes UTF-8 BOM `\xEF\xBB\xBF` stört auf ANSI-Zielen unter KSS 8.x | Unterstützt UTF-8 ohne BOM (`iiQKA.OS2`), `CP1251`, `Windows-1252` und `UTF-16LE` verlustfrei |
 | **`.wvs` & I/O ohne WorkVisual** | Schwere Windows-Suite nur für Signal- oder Bustabellen starten | Öffnet `.wvs` / `.vcmx` unter Windows, macOS, Linux und verbindet sich über offizielle KUKA-Ports (`49002`, `443`, `4840`, `7000`) |
 
 ---
@@ -60,7 +60,8 @@
 ## Verifizierte Basis & Sicherheit
 
 - **Geprüft an 108 Industrie-Backups**: `4,136,829` Zeilen Produktiv-KRL in `25.4 s` geprüft.
-- **KSS-Wissensbasis**: `957` Systemvariablen (`127` manuell verifizierte Schreibschutz-Regeln + Versions-Gating), `116+` KRL- / EKI-6.x- / RSI-6.x-Funktionen, `111` Strukturen, `112` Enums, `183` Roboterprofile und `140` Befehle (`131` aktiv: `60` Free + `71` Pro).
+- **KSS-Wissensbasis**: `1,072` Systemvariablen (`989` KSS 8.7/iiQKA + `83` KSS 5.x Legacy), `297` KRL- / EKI-6.x- / RSI-6.x-Funktionen, `151` Strukturen, `131` Enums, `1,561` KSS-Fehlercodes (`KSS00001–KSS39999`), `49` kuratierte Roboterprofile (+ dynamischer `R(\d+)`-Parser) und `158` Befehle (`151` aktiv: `78` Free + `73` Pro).
+- **Neu in v1.12.0**: `iiQKA.OS2 9.4`-Upgrade-Prüfung (`krl.auditIiqka94Upgrade`), `iiQKA.Diagnosis KRL 1.1`-CSV-Profiler (`krl.openDiagnosisKrlCsv`), `.kop`- / App Builder CLI 2.0-Inspektor (`krl.appBuilderKopWizard`), `1,561`-Code-KSS-Fehlerkatalog (`krl.lookupErrorCode`), Zellen-Vorinbetriebnahme-Audit (`krl.runCellCommissioningAudit`), Mid-Segment-`LIN`-Singularitätsprüfung, nativer Workspace-Backup-Diff-Explorer und 100% UI-Button-Abdeckung.
 - **Auf Steuerungen validiert**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` und `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Sicherheit & Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` lokale Verarbeitung im RAM, kein Quellcode-Upload, Offline-Ed25519-`.lic`.
 
@@ -69,10 +70,10 @@
 ## Kernmodule
 
 1. **Live Controller Bridge & Fieldbus I/O `[PRO]`**: Direkte Node.js-Verbindung per `WCF` (`49002`), `iiQKA.OS2` gRPC (`443`), `OPC UA` Probe (`4840`) und `KUKAVARPROXY` (`7000`); Zero-Config Discovery, Cross-Subnet Scout, `SecretStorage`-Zugangsdaten (`krl.live.changeCredentials`), 4096-Pin I/O mit `CFG`-Filter (`KrcIoSignals.xml`), `UserTexts.kxr`, Watch SVG, 7-Check Health-Tab & Compile Gate.
-2. **Statische Prüfung, Diff-Auto-Repair & VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` mit AST-Rollback-Schutz, `KSS 5.4–9.3` (`15` Profile), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), IK-Singularitätsprüfung (`|A5| <= 5°`), `SPS.SUB`, Volkswagen **VASS 26 / `VW_USER 101..501`** und Dead-Code-Bereinigung (`krl.cleanupUnusedVariables`).
+2. **Statische Prüfung, Diff-Auto-Repair & VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` mit AST-Rollback-Schutz, `KSS 5.4–9.4` (`16` Profile), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), IK-Singularitätsprüfung (`|A5| <= 5°`), `SPS.SUB`, Volkswagen **VASS 26 / `VW_USER 101..501`** und Dead-Code-Bereinigung (`krl.cleanupUnusedVariables`).
 3. **Backup-Diff, `.wvs` & `.vcmx` `[PRO]`**: Entpackungsfreies Mounten von `.zip`/`.ibz`/`KRCDiag`, 6D-Punktdeltas, EVTX-`.evt`-/Log-Decoder, `.wvs`-Export nach **TIA Portal**, **TwinCAT 3** & **EPLAN** (`krl.inspectFieldbusTopology`), `.vcmx`-Prüfung (`VCMX001–VCMX004`) und **ISO 10218-1/-2** Abnahmeprotokolle.
 4. **Flussdiagramme, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM & MCP `[PRO]`**: Interaktiver SVG-Ablaufplan (`krl.showFlowchart`), KRL-Generator & XML-Prüfung für Classic- und `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`), CNC G-Code / SVG-Import und lokaler MCP-Server (`127.0.0.1`).
-5. **KRL Language Server `[FREE CORE]`**: `F12`-Navigation (`.src` <-> `.dat`), Find References, modul-isoliertes Umbenennen, `957` Variablen, `;%{PE}`-erhaltende Formatierung und 6 Themes (`60` kostenlose Befehle).
+5. **KRL Language Server `[FREE CORE]`**: `F12`-Navigation (`.src` <-> `.dat`), Find References, modul-isoliertes Umbenennen, `1,072` Variablen, `1,561` KSS-Fehlercodes, `;%{PE}`-erhaltende Formatierung und 6 Themes (`78` kostenlose Befehle).
 
 > **Systemgrenze:** Ergänzt **KUKA WorkVisual** und **iiQWorks.Sim**, ersetzt diese jedoch nicht für Feldbus-Hardwarekonfiguration, SafeOperation oder den Controller-Deploy. Keine zertifizierte Sicherheitssoftware (`Non-SIL / Non-PL`).
 

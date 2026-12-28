@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Kurulumlar" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX İndirmeleri" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.0-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.0" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.4" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ Satır" /></a>
-  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-158%20(78%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="158 Komut" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-155%20(75%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="155 Komut" /></a>
 </p>
 
 <p align="center">
@@ -60,8 +60,8 @@
 ## Doğrulanmış Temel ve Güvenlik
 
 - **108 gerçek fabrika KUKA yedeğiyle test edildi**: `4,136,829` satır KRL kodu `25.4 sn` içinde tarandı.
-- **KSS bilgi tabanı**: `1,072` sistem değişkeni (`989` KSS 8.7/iiQKA + `83` KSS 5.x eski), `297` KRL / EKI 6.x / RSI 6.x fonksiyonu, `151` yapı, `131` enum, `1,561` KSS hata kodu (`KSS00001–KSS39999`), `49` robot profili (+ dinamik `R(\d+)` ayrıştırıcı) ve `158` komut (`151` aktif: `78` Free + `73` Pro).
-- **v1.12.0 Yenilikleri**: `iiQKA.OS2 9.4` yükseltme denetimi (`krl.auditIiqka94Upgrade`), `iiQKA.Diagnosis KRL 1.1` CSV profilleyici (`krl.openDiagnosisKrlCsv`), `.kop` / App Builder CLI 2.0 denetleyicisi (`krl.appBuilderKopWizard`), `1,561` kodlu KSS hata referansı (`krl.lookupErrorCode`), hücre ön devreye alma güvenlik denetimi (`krl.runCellCommissioningAudit`), segment içi `LIN` tekillik kontrolü, tam proje yerel Backup Diff Explorer ve %100 UI buton kapsamı.
+- **KSS bilgi tabanı**: `1,072` sistem değişkeni (`989` KSS 8.7/iiQKA + `83` KSS 5.x eski), `297` KRL / EKI 6.x / RSI 6.x fonksiyonu, `151` yapı, `131` enum, `1,561` KSS hata kodu (`KSS00001–KSS39999`), `49` robot profili (+ dinamik `R(\d+)` ayrıştırıcı) ve `155` komut (`148` aktif: `75` Free + `73` Pro).
+- **v1.12.4 Yenilikleri**: anında canlı dil değiştirmeli 6 dilli tanılama ve ErrorLens yerelleştirmesi, `ArchiveInfo.xml` ve canlı kontrolör algılamalı KSS sürümüne duyarlı Hover kartları (`KSS 5.4–8.7`, `iiQKA.OS2 9.2–9.4`), akıllı KUKA nokta ailesi yeniden adlandırma (`XP*` ↔ `;FOLD`, `;%{PE}`, `;Params`, tekil `FP*`/`PPDAT*`/`LCPDAT*`), ikili güvenli arşiv çıkarma, KSS 8.7 `;FOLD`/`ENDFOLD` doğrulaması, sadeleştirilmiş 3 panelli kenar çubuğu ve sıfır yapılandırmalı başlangıç.
 - **Kontrolör testleri**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` ve `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Güvenlik ve Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `%100` yerel RAM işleme, buluta kod aktarımı yok, çevrimdışı Ed25519 `.lic`.
 
@@ -73,7 +73,7 @@
 2. **Statik Güvenlik, Güvenli Onarım ve VASS 26 / VKRC `[PRO]`**: AST geri alma korumalı `krl.fixAllSafeIssuesInFile`, `KSS 5.4–9.4` (`16` profil) geçişi, `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), IK tekillik kontrolü (`|A5| <= 5°`), `SPS.SUB`, **Volkswagen VASS 26 / `VW_USER 101..501`** ve kullanılmayan değişken temizliği (`krl.cleanupUnusedVariables`).
 3. **Arşiv Diff, `.wvs` ve `.vcmx` `[PRO]`**: `.zip`/`.ibz`/`KRCDiag` bellek içi açma, 6D nokta deltaları, `.evt` (EVTX) / `krc.log` çözücü, **TIA Portal**, **TwinCAT 3** ve **EPLAN**'a `.wvs` dışa aktarımı (`krl.inspectFieldbusTopology`), `.vcmx` doğrulama (`VCMX001–VCMX004`) ve **ISO 10218-1/-2** kabul raporları.
 4. **Akış Şemaları, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM ve MCP `[PRO]`**: Tıklanabilir SVG akış şeması (`krl.showFlowchart`), klasik ve `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`) kod üretimi, CNC G-Code / SVG içe aktarma ve yerel MCP (`127.0.0.1`).
-5. **KRL Dil Sunucusu `[FREE CORE]`**: `F12` gezinme (`.src` <-> `.dat`), referans bulma, modül-izole yeniden adlandırma, `1,072` sistem değişkeni, `1,561` KSS hata kodu, `;%{PE}` koruyan biçimlendirme ve 6 tema (`78` ücretsiz komut).
+5. **KRL Dil Sunucusu `[FREE CORE]`**: `F12` gezinme (`.src` <-> `.dat`), referans bulma, modül-izole yeniden adlandırma, `1,072` sistem değişkeni, `1,561` KSS hata kodu, `;%{PE}` koruyan biçimlendirme ve 6 tema (`75` ücretsiz komut).
 
 > **Sınır:** Saha veri yolu donanım kurulumu, SafeOperation ve final kontrolör dağıtımı için KUKA WorkVisual / iiQWorks.Sim yazılımının yerini almaz. Sertifikalı emniyet yazılımı değildir (`Non-SIL / Non-PL`).
 

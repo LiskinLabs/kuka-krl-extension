@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installs" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX Downloads" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.0-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.0" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.4" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Fleet Audited 4.13M+ LoC" /></a>
-  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-158%20(78%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="158 Commands" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-155%20(75%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="155 Commands" /></a>
 </p>
 
 <p align="center">
@@ -60,8 +60,8 @@
 ## Measured Scope & Security Baseline
 
 - **Tested on 108 factory KUKA backups**: `4,136,829` lines of production KRL scanned end-to-end in `25.4 s`.
-- **Built-in KSS reference**: `1,072` system variables (`989` KSS 8.7/iiQKA + `83` KSS 5.x legacy), `297` KRL / EKI 6.x / RSI 6.x functions, `151` structs, `131` enums, `1,561` KSS error codes (`KSS00001–KSS39999`), `49` curated KUKA robot reach/payload profiles (+ dynamic `R(\d+)` parser), and `158` commands (`151` active: `78` Free + `73` Pro).
-- **v1.12.0 Highlights**: `iiQKA.OS2 9.4` upgrade readiness (`krl.auditIiqka94Upgrade`), `iiQKA.Diagnosis KRL 1.1` CSV profiler (`krl.openDiagnosisKrlCsv`), `.kop` / App Builder CLI 2.0 inspector (`krl.appBuilderKopWizard`), `1,561`-code KSS error lookup (`krl.lookupErrorCode`), cell pre-commissioning safety audit (`krl.runCellCommissioningAudit`), mid-segment `LIN` wrist-singularity sampler, full-workspace native Backup Diff Explorer, iiQKA/KSS 8.x verified restore & diagnostic packages, and 100% UI command button coverage (`214` Control Center buttons).
+- **Built-in KSS reference**: `1,072` system variables (`989` KSS 8.7/iiQKA + `83` KSS 5.x legacy), `297` KRL / EKI 6.x / RSI 6.x functions, `151` structs, `131` enums, `1,561` KSS error codes (`KSS00001–KSS39999`), `49` curated KUKA robot reach/payload profiles (+ dynamic `R(\d+)` parser), and `155` commands (`148` active: `75` Free + `73` Pro).
+- **v1.12.4 Highlights**: Full 6-locale diagnostics & ErrorLens localization with instant live language switching, KSS version-aware Hover cards (`KSS 5.4–8.7`, `iiQKA.OS2 9.2–9.4`) with `ArchiveInfo.xml` & live-controller version detection, Smart KUKA Point-Family Rename (`XP*` ↔ `;FOLD`, `;%{PE}`, `;Params`, uniquely owned `FP*`/`PPDAT*`/`LCPDAT*`), binary-safe backup extraction, KSS 8.7 `;FOLD`/`ENDFOLD` validation, streamlined 3-panel sidebar (`KUKA Commands`, `ILF & Snippets`, `KRL I/O Signals`), and zero-config onboarding (`krl.scaffoldKrcFiles` available in empty windows).
 - **Controller-tested protocols**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)`, and `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Security & Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` local RAM processing, zero cloud source uploads, offline Ed25519 `.lic` activation.
 
@@ -108,7 +108,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 </p>
 
 ### 5. KRL Language Server — Free for Personal & Academic Use `[FREE CORE]`
-- `F12` Go-to-Definition (`.src` <-> `.dat`), Find References, module-isolated Rename Symbol, Call Hierarchy, and Document Outline (`78` Free Commands).
+- `F12` Go-to-Definition (`.src` <-> `.dat`), Find References, module-isolated Rename Symbol, Call Hierarchy, and Document Outline (`75` Free Commands).
 - Autocomplete and hover documentation for `1,072` system variables, `297` functions, `151` structs, `131` enums, and `1,561` KSS error codes, and inline I/O signal hints.
 - `;FOLD` folding, verbatim `;%{PE}` ILF formatting, `CP1251`/`Windows-1252` decoding, declaration sorter, block balance checks, and 6 shop-floor color themes.
 

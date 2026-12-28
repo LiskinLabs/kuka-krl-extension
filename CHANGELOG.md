@@ -1,5 +1,81 @@
 # Changelog
 
+## [1.12.4] - 2026-12-28
+- **Sidebar Cleanup — Removed `KRL Object Browser` & `KUKA Fleet Robot Explorer` (`package.json`, `main.ts`, `webMain.ts`, `controlCenter.ts`, `package.nls*.json`):**
+  - Removed the redundant regex-based `KRL Object Browser` sidebar panel and its commands (`krl.openObjectBrowser`, `krl.refreshObjectBrowser`), since VS Code's native Outline/Breadcrumbs (backed by LSP `DocumentSymbolsProvider`) and `KRL I/O Signals` already cover symbol and signal navigation cleanly.
+  - Removed the redundant `KUKA Fleet Robot Explorer` (`krlFleetExplorer` / `krl.fleetExplorer.refresh`), since VS Code's native Explorer already navigates controller folders and reports already show robot metadata. Kept `krl.viewSmartPadScreenshot` standalone for `KRCDiag` screenshots.
+  - Left 3 focused sidebar panels with `KUKA Commands` (`krlCommands`) first and expanded (`visibility: "visible"`): `KUKA Commands`, `ILF & Snippets (KSS)`, and `KRL I/O Signals`.
+- **Binary-Safe Backup Archive Extraction (`krcBackupDiff.ts`, `krcArchiveExplorer.ts`):**
+  - Added `extractFileBufferFromZipBackup`, `extractFileBufferFromDirectoryBackup`, and `extractFileBufferFromBackup` returning raw `Buffer` bytes with path-traversal and zip-bomb checks intact.
+  - Updated `extractFileToDisk()` in the Archive Explorer to write raw binary bytes instead of UTF-8 text, preventing corruption of binary KRC/`KRCDiag` entries (smartHMI screenshots, RDC `.mam`/`.cal` files, event logs, registry dumps).
+- **`validateFoldBalance` Semicolon & LSP Range Fix (`diagnostics.ts`):**
+  - Updated fold detection regexes to require at least one leading semicolon (`/^;+\s*FOLD\b/i` and `/^;+\s*ENDFOLD\b/i`), matching KUKA KSS 8.7 rules (`;FOLD` / `;;FOLD` / `;ENDFOLD`) so bare words never enter the fold stack.
+  - Clamped diagnostic `start.character` with `Math.max(0, lines[i].indexOf(";"))` so negative LSP column indices can never be emitted.
+- **Onboarding Visibility Fix (`package.json`):**
+  - Removed the `resourceLangId == krl` restriction from `krl.scaffoldKrcFiles` in Command Palette so Step 1 of the onboarding walkthrough works in empty windows and non-KRL folders.
+- **Smart KUKA Point-Family Rename (`server/src/features/rename.ts`):**
+  - Renaming a module-local KUKA position (`E6POS`, `POS`, `E6AXIS`, `AXIS`) with an `X` prefix (e.g., `XP10` → `XP20` or `XP1` → `XAPPROACH`) now updates `;FOLD` headers (including 2-point `CIRC`/`SCIRC`), legacy `;%{PE}` point slots (`2:`/`3:`), and `;Params` (`Kuka.PointName`, `Kuka.HelpPointName`).
+  - Synchronously renames companion `FDAT` (`FP*`), `PDAT` (`PPDAT*`/`PDAT*`), and `LDAT` (`LCPDAT*`/`CPDAT*`) only when uniquely owned by that point in the module's `.src`; shared motion datasets reused by multiple points (e.g., shared `CPDAT1`/`LCPDAT1`) are safely left untouched.
+- **Regression Suite (`tests/test_v1124_bugfixes_and_point_family_rename.js`):**
+  - Added tests for binary ZIP extraction SHA-256 preservation, `validateFoldBalance` semicolon/range safety, manifest cleanup & onboarding visibility, and unique vs shared point-family renames.
+- **Full 6-Locale Diagnostics & ErrorLens Localization Fix (`main.ts`, `core.ts`, `errorLens.ts`, `diagnosticLocalizer.ts`):**
+  - Passed `locale: getCurrentLocale()` in LSP `initializationOptions` and `custom/updateSettings` so initial diagnostics and background workspace scans immediately start in the selected language (`en`, `ru`, `tr`, `de`, `es`, `it`).
+  - Applied `setLocale(...)` in `core.ts` `onInitialize` and `custom/updateSettings`, and triggered workspace rescan on `custom/setLocale` so closed files in the Problems panel also re-localize immediately.
+  - Upgraded `errorLens.ts` to support all 6 locales for collapsed `;FOLD` summaries, safety tags, and toggle notifications, and added live redraw on `krl.locale` changes.
+  - Expanded `diagnosticLocalizer.ts` with parameterized 6-locale templates for `krl-non-ascii-path`, `krl-ilf-metadata-desync` (`Stale Tool name in FOLD header`), `krl-ilf-param-range`, `krl-dryrun-motion`, plus coverage across `utf8Bom`, `krl-bas-cp-velocity`, `krl-module-dat-desync`, syntax/interrupt/spline/continue/tool-base diagnostics, `KSS_*`, `vass26.*`, `iiqka94-*`, and cell commissioning audit rules.
+- **KSS Version Detection & Version-Aware Hover (`kssVersionProfile.ts`, `kssVersionDetector.ts`, `kukaLiveBridge.ts`, `main.ts`, `core.ts`, `hover.ts`):**
+  - Added `ArchiveInfo.xml` `<System><Version>` detection to both server and client KSS detectors (ignoring `<Options>` package versions).
+  - Wired active live-controller KSS version (`custom/setLiveControllerKssVersion`) as a fallback in `detectKssVersionForDocument` for standalone files without local metadata (cleared on disconnect; explicit `targetKssVersion` always takes precedence).
+  - Passed `effectiveKssVersion` to `hover.ts` (`connection.onHover`), displaying localized (6-locale) version compatibility warnings and active limits (`DRYRUN`, `C_APX`, `C_SPL`, `SPTP`, `PTP_SPLINE`, `CONST_VEL`, `TIME_BLOCK`, `ON_ERROR_PROCEED`/`$ERR`, `SPLINE`/`SLIN`/`SCIRC`, `HOP`, `MOTIONMODE`, `INTERRUPT`, `$IN`/`$OUT`, `$CYCFLAG`).
+
+## [1.12.3] - 2026-12-28
+- **KRL Parser & Static Analysis Accuracy Fixes (Wave 1 — `diagnostics.ts`, `kssMigrationEngine.ts`, `industrialSafetyLinter.ts`, `cellCommissioningAuditor.ts`, `pathGeometry.ts`):**
+  - **DRYRUN / SKIP / SPLINE Block-Stack Disambiguation:** Restricted iiQKA.OS2 `DRYRUN ... ENDDRYRUN` block matching (`BLOCK_OPEN_REGEXES`, `validateDryRunBlocks`, and `KSS_PRE93_FEATURE` in both `diagnostics.ts` and `kssMigrationEngine.ts`) to standalone block statements (`^\s*DRYRUN\s*$`), eliminating false-positive `Unmatched "DRYRUN"`, cascading `Unexpected "CASE" outside of "SWITCH"`, and false KSS 9.3 compatibility errors on user-declared boolean variables named `DryRun`. Also guarded `SKIP` and `SPLINE` block openers against variable assignments/expressions.
+  - **MsgLib / String `:OUT` Parameter Guard (`KSS01422`):** Added `EXISTS_KRLDLG`, `EXISTS_KRLMSG`, `GET_KRLMSG`, `STRCOPY`, and `STRCLEAR` to system `:OUT`-parameter recognition in `validateUninitializedVariables()`, fixing false `Variable is read before being initialized` warnings on `while (Exists_KrlDlg(nHandle, keynumber))`.
+  - **Cross-BASE Frame Boundary Guard:** Updated `sampleMidSegmentSingularities()` (`cellCommissioningAuditor.ts`) and `validatePathGeometry()` (`pathGeometry.ts`) to track `FDAT.BASE_NO` per point and skip raw local-coordinate subtraction/interpolation across BASE frame transitions (e.g., `Base[0]` → `Base[12]:Ext_Nozzle`), eliminating phantom multi-meter segment lengths and false wrist axis-flip warnings.
+- **44-Backup Real-World Audit Fixes (Wave 2 — `test_v1123_44backup_audit_fixes.js`):**
+  - Accepted `LDAT.EXAX_IGN` and `LDAT.CB` on KSS 5.6 (verified on `V5.6.12`), zero-padded 8-bit binary Turn literals (`'B00100011'`), custom `STRUC Msg_T` on KSS 8.6 (while still flagging `$MSG_T`), `ServoGun_TC` vendor firmware isolation, and `$IN[struc.field]` in `INTERRUPT WHEN`.
+  - Enforced KUKA `TOOL_NAME` / `BASE_NAME` length limits (`24` chars Error, `21..24` Info), explicit `foldOrphanedEndfold` / `foldUnclosed` codes, CP437 mojibake repair in Report 1, and nested `am.ini` discovery in `extractRobotPassport()`.
+- **Second-Wave Independent Deep Audit Fixes (Wave 3 — `test_v1123_wave3_audit_fixes.js`):**
+  - **Robot & DH Kinematics Discovery (`kukaRobots.ts`, `industrialSafetyLinter.ts`):** Added `iiQKA` (`ROBOTER/KRC/R1/Mada/$machine.dat`), `KRCDiag` (`Files/KRC/Roboter/KRC/R1/Mada/$machine.dat`), and URI-prefix resolution to `detectRobotForDocument()` and `getMachineKinematicsForController()`, restoring reach/payload/singularity checks across 6 backups / 811 files, plus `clearControllerRobotCache()`.
+  - **Multitasking I/O Race Detection (`industrialSafetyLinter.ts`):** Added `ROBOTER/KRC/R1/System/sps.sub` support and single-bit `SIGNAL` / `GLOBAL SIGNAL` alias resolution across `$config.dat` and user `R1/*.dat` files (`PB14656 §12.4.5`).
+  - **Unmeasured Active Tool Payload (`krl-unmeasured-tool-load`):** Flags calibrated (non-`NULLFRAME`) active tools whose `LOAD_DATA[n].M = -1` (`PB14656 §5.19`, `PB1343 §3.4.6`) once per `(file, toolIdx)`.
+  - **Payload Overload Noise Reduction (`industrialSafetyLinter.ts`, `core.ts`):** Deduplicated Section 1 direct `LOAD_DATA[n].M` / `$LOAD.M` assignments per unique `(target, mass)` per file and suppressed redundant `WARN krl-payload-overload` on lines already raising `ERROR krl-payload-exceeds-robot-rating` (`557 → 71` in `Parsan_SN1079391`).
+  - **Report 1 / Report 2 Fidelity (`reportGenerator.ts`):** Separated `iiQKA` `Info.xml` `<RobotSerialNumber>` (manipulator) from `<SerialNumber>` (controller / Virtual Controller flag when `RobotSerialNumber = 0`); moved `sps.sub` out of `isVendorSystemPath()` so submit errors/warnings appear in KPIs & Health Index; added `kss-migration-matrix` to `KRL_ALLOWED_SOURCES`; stripped duplicate `###` prefix in vendor summary headers.
+- **6-Language Localization of Diagnostics (`diagnosticLocalizer.ts`, `core.ts`):**
+  - Added full 6-locale (`en`, `ru`, `de`, `tr`, `es`, `it`) translations for industrial safety, commissioning, path geometry, data integrity, and fold diagnostics (including `krl-cont-subcall-stop`, `krl-io-multitask-race`, `krl-unmeasured-tool-load`, payload, blending, and trigger checks).
+  - Triggered immediate re-validation of open documents on `custom/setLocale` so switching language in Control Center updates editor hover/inline diagnostics live.
+- **Static Analysis Report Categorization (`reportGenerator.ts`, `diagnostics.ts`):**
+  - Re-mapped `krl-module-pair-case-mismatch` and `krl-controller-clutter-file` into *File Hygiene & Module Naming (KSS / iiQKA)*.
+  - Re-mapped `path.silentReduction` into *Trajectory Blending Compatibility* and `path.switchPointOutOfRange` into dedicated *Path Trigger & Switch Point Geometry (TRIGGER WHEN PATH)* (`PB11620 §11.12.2`).
+  - Mapped `krl-mid-segment-wrist-singularity` and `krl-mid-segment-axis-jump` to *Kinematic Wrist Singularity*, `krl-unmeasured-tool-load` to `loadData`, and added dedicated `krl-bas-cp-velocity` for `BAS(#CP_PARAMS, ...)` warnings.
+## [1.12.2] - 2026-12-27
+- **Balanced Free vs Pro Tier Restructuring (`server/src/core.ts`, `client/src/features/errorLens.ts`, `client/src/main.ts`, `client/src/commandsTreeView.ts`, `client/src/features/controlCenter.ts`, `client/src/features/iiqka94ClientSuite.ts`, `client/src/features/cellCommissioningSuite.ts`, `package.nls*.json`):**
+  - **Free Community tier** stays focused on syntax highlighting, file icons, themes, basic snippets (`krl.openSnippetGenerator`), `;FOLD` regions & formatting, Go-to-Definition, basic single-file syntax diagnostics (unclosed blocks/folds, syntax typos, header & KRL constraints), and the `1,561`-code KSS Error Reference (`krl.lookupErrorCode`).
+  - **Moved to Pro tier:** deep industrial safety & cross-file diagnostics (`$ADVANCE`, Robot Reach across 183 models, Wrist Singularity, VASS 26 / VKRC rules, Path Approximation / Long Segments, Safety Speeds, I/O ranges, Interrupts, Dead Code, Unused Variables, Shadowed Variables, `.DAT` integrity, Workspace duplicates), full-workspace background scanning (`krl.validateWorkspace`), Inlay Hints, ErrorLens & SafetyLens inline overlays/toggles, `krl.openObjectBrowser`, `krl.renameSignal`, `krl.sortDeclarations`, `krl.showCalculator`, `krl.convertHandwrittenToSnippets`, `krl.auditIiqka94Upgrade`, `krl.openDiagnosisKrlCsv`, `krl.appBuilderKopWizard`, and `krl.runCellCommissioningAudit`.
+  - **Non-Intrusive Pro Safety Teaser:** In Free mode, the LSP server counts suppressed Pro safety/industrial findings for the active open file and sends `krl/proSafetyTeaser` to display a subtle clickable status bar indicator (`KRL Safety: N risks [PRO]`) linking directly to Pricing Plans / License activation.
+  - Updated `CommandsTreeProvider`, Control Center badges/buttons, and all 6 locale manifests (`en`, `ru`, `de`, `es`, `it`, `tr`) with `[PRO]` labels, plus live `onLicenseChanged` refresh in ErrorLens.
+  - Added regression suite `tests/test_v1122_free_pro_tier_split.js`.
+- **14-Day Trial Drift Preservation & Recovery (`license.ts`):**
+  - Enabled adapter-resilient `signatureV4` (`getStableMachineAnchorId()`) signing for 14-day trial caches so connecting/disconnecting USB-Ethernet to KUKA controllers, Wi-Fi, VPN, or docking stations no longer invalidates active trials.
+  - Added automatic recovery of remaining days for pre-`1.12.2` trials affected by NIC/HWID drift (verifies untampered `v3` signature, `trialSeal`, and matching local trial marker/token; never extends original `expiresAt` and rejects caches copied from other machines).
+  - Increased cross-reinstall marker clock-drift tolerance to 30 minutes so routine industrial NTP time syncs after offline robot sessions do not falsely lock out active users.
+
+## [1.12.1] - 2026-12-27
+- **Prominent License Activation UX (`controlCenter.ts`, `commandsTreeView.ts`, `package.json`, `main.ts`, `telemetry.ts`):**
+  - Added an always-accessible inline license key input (`#krl-license-key-input`) with Enter-to-activate inside Control Center (`Account & Support → Profile`), visible during both Free Community and 14-day Pro Trial states, plus `"Enter Another Key"` for switching active paid licenses.
+  - Added `"Activate Key"` buttons in the Control Center header (and clickable status badge), pre-trial / active-trial / post-trial banners, and Devices subtab.
+  - Promoted `krl.activateLicense` into expanded Category 1 (`Quick Actions & Audit`) and added a Key toolbar icon to `krlCommands` (`view/title`).
+  - Removed workspace-only `when` restrictions from license/trial/Air-Gap commands in Command Palette (including `krl.deactivateLicense`), prioritized `Activate License Key` in the trial status-bar menu, and added activation links in the onboarding walkthrough and auto-trial welcome toast.
+- **Multi-Layer Anti-Reset Trial Persistence (`license.ts`):**
+  - Added an OS-level secondary trial seal (`%LOCALAPPDATA%\LiskinLabs\KRLToolkit\.seal` on Windows, Application Support on macOS, XDG state dir on Linux) and a Windows Registry marker (`HKCU\Software\LiskinLabs\KRLToolkit\TrialSeal` + `TrialRecordedAt`) with automatic self-healing if local files are deleted.
+  - Hardened marker detection so modified/corrupted marker files still lock prior trial usage, and added cross-reinstall monotonic clock floor checking against `recordedAtMs`.
+- **Licensing Reliability & Bug Fixes (`license.ts`, `controlCenter.ts`, `main.ts`):**
+  - Fixed critical bug where `backgroundRevalidate()` and `checkLicenseStatusCommand()` validated Air-Gap / Enterprise Host licenses against Dodo `/licenses/validate` and cleared valid paid caches on synthetic `instanceId` rejection.
+  - Fixed `trialExpiryTimer` not being cancelled when upgrading from trial to a paid/Air-Gap/Host license.
+  - Added `DODO_PRODUCT_ID_DEPARTMENT` mapping in `planNameForProductId()`, fixed gateway-vs-validate merge ordering + Ed25519 entitlement refresh in `checkLicenseStatusCommand()`, added quote stripping & automatic Air-Gap PEM certificate routing in `activateLicenseWithKey()`, and switched remaining locale checks to `getCurrentLocale()`.
+  - Made Control Center initial HTML rendering non-blocking (skipping remote device lookups for `TRIAL-`, `HOST-`, and Air-Gap keys), keyed cached device lists by license key, removed hardcoded owner name fallback, hid `"Copy Key"` on local trial keys, and removed stale `LAUNCH30` / Dodo-checkout trial text from `main.ts`.
+
 ## [1.12.0] - 2026-12-25
 - **KRL Technical Audit & Official Manual Alignment (`PB14656`, `PB19967`, `FI604`, `PB28205`):**
   - Preserved direct `$LOAD` writes and committed `LOAD_DATA[n]` safely via `$LOAD = LOAD_DATA[n]` in auto-repair.

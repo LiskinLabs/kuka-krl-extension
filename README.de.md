@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installationen" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX Downloads" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.0-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.0" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.4" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ Zeilen geprüft" /></a>
-  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-158%20(78%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="158 Befehle" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-155%20(75%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="155 Befehle" /></a>
 </p>
 
 <p align="center">
@@ -60,8 +60,8 @@
 ## Verifizierte Basis & Sicherheit
 
 - **Geprüft an 108 Industrie-Backups**: `4,136,829` Zeilen Produktiv-KRL in `25.4 s` geprüft.
-- **KSS-Wissensbasis**: `1,072` Systemvariablen (`989` KSS 8.7/iiQKA + `83` KSS 5.x Legacy), `297` KRL- / EKI-6.x- / RSI-6.x-Funktionen, `151` Strukturen, `131` Enums, `1,561` KSS-Fehlercodes (`KSS00001–KSS39999`), `49` kuratierte Roboterprofile (+ dynamischer `R(\d+)`-Parser) und `158` Befehle (`151` aktiv: `78` Free + `73` Pro).
-- **Neu in v1.12.0**: `iiQKA.OS2 9.4`-Upgrade-Prüfung (`krl.auditIiqka94Upgrade`), `iiQKA.Diagnosis KRL 1.1`-CSV-Profiler (`krl.openDiagnosisKrlCsv`), `.kop`- / App Builder CLI 2.0-Inspektor (`krl.appBuilderKopWizard`), `1,561`-Code-KSS-Fehlerkatalog (`krl.lookupErrorCode`), Zellen-Vorinbetriebnahme-Audit (`krl.runCellCommissioningAudit`), Mid-Segment-`LIN`-Singularitätsprüfung, nativer Workspace-Backup-Diff-Explorer und 100% UI-Button-Abdeckung.
+- **KSS-Wissensbasis**: `1,072` Systemvariablen (`989` KSS 8.7/iiQKA + `83` KSS 5.x Legacy), `297` KRL- / EKI-6.x- / RSI-6.x-Funktionen, `151` Strukturen, `131` Enums, `1,561` KSS-Fehlercodes (`KSS00001–KSS39999`), `49` kuratierte Roboterprofile (+ dynamischer `R(\d+)`-Parser) und `155` Befehle (`148` aktiv: `75` Free + `73` Pro).
+- **Neu in v1.12.4**: vollständige 6-Sprachen-Lokalisierung für Diagnosen und ErrorLens mit sofortiger Live-Umschaltung, versionsabhängige KSS-Hover-Karten (`KSS 5.4–8.7`, `iiQKA.OS2 9.2–9.4`) mit `ArchiveInfo.xml`- & Live-Controller-Erkennung, intelligentes Umbenennen von Punktfamilien (`XP*` ↔ `;FOLD`, `;%{PE}`, `;Params`, eindeutige `FP*`/`PPDAT*`/`LCPDAT*`), binärsichere Archivextraktion, KSS-8.7-`;FOLD`/`ENDFOLD`-Prüfung, aufgeräumte 3-Panel-Seitenleiste (`KUKA Commands`, `ILF & Snippets`, `KRL I/O Signals`) und Onboarding ohne Einschränkungen.
 - **Auf Steuerungen validiert**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` und `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Sicherheit & Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` lokale Verarbeitung im RAM, kein Quellcode-Upload, Offline-Ed25519-`.lic`.
 
@@ -73,7 +73,7 @@
 2. **Statische Prüfung, Diff-Auto-Repair & VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` mit AST-Rollback-Schutz, `KSS 5.4–9.4` (`16` Profile), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), IK-Singularitätsprüfung (`|A5| <= 5°`), `SPS.SUB`, Volkswagen **VASS 26 / `VW_USER 101..501`** und Dead-Code-Bereinigung (`krl.cleanupUnusedVariables`).
 3. **Backup-Diff, `.wvs` & `.vcmx` `[PRO]`**: Entpackungsfreies Mounten von `.zip`/`.ibz`/`KRCDiag`, 6D-Punktdeltas, EVTX-`.evt`-/Log-Decoder, `.wvs`-Export nach **TIA Portal**, **TwinCAT 3** & **EPLAN** (`krl.inspectFieldbusTopology`), `.vcmx`-Prüfung (`VCMX001–VCMX004`) und **ISO 10218-1/-2** Abnahmeprotokolle.
 4. **Flussdiagramme, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM & MCP `[PRO]`**: Interaktiver SVG-Ablaufplan (`krl.showFlowchart`), KRL-Generator & XML-Prüfung für Classic- und `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`), CNC G-Code / SVG-Import und lokaler MCP-Server (`127.0.0.1`).
-5. **KRL Language Server `[FREE CORE]`**: `F12`-Navigation (`.src` <-> `.dat`), Find References, modul-isoliertes Umbenennen, `1,072` Variablen, `1,561` KSS-Fehlercodes, `;%{PE}`-erhaltende Formatierung und 6 Themes (`78` kostenlose Befehle).
+5. **KRL Language Server `[FREE CORE]`**: `F12`-Navigation (`.src` <-> `.dat`), Find References, modul-isoliertes Umbenennen, `1,072` Variablen, `1,561` KSS-Fehlercodes, `;%{PE}`-erhaltende Formatierung und 6 Themes (`75` kostenlose Befehle).
 
 > **Systemgrenze:** Ergänzt **KUKA WorkVisual** und **iiQWorks.Sim**, ersetzt diese jedoch nicht für Feldbus-Hardwarekonfiguration, SafeOperation oder den Controller-Deploy. Keine zertifizierte Sicherheitssoftware (`Non-SIL / Non-PL`).
 

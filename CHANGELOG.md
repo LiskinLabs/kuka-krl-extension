@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.12.5] - 2026-12-28
+- **Major Command Audit & Surface Cleanup (`package.json`, `commandsTreeView.ts`, `controlCenter.ts`, `main.ts`, `gitLensKrl.ts`, `errorLens.ts`, `license.ts`, `vkrcService.ts`):**
+  - Removed **22 redundant/legacy/VS Code-duplicate declared commands** (`157` → `134` declared commands) and **18 undeclared legacy aliases**. Replaced `krl.foldAll` / `krl.unfoldAll` pass-through wrappers with built-in `editor.foldAll` / `editor.unfoldAll` directly in `editor/title`.
+  - Consolidated **MERGE** groups and hid **33** internal/sub-commands from Command Palette (`when: "false"`), trimming `KUKA Commands` to **81** clean commands across 8 workflow categories.
+  - Moved all 5 license commands out of `Поддержка и сервис` (leaving only Language Switch, Direct Chat, and Diagnostic Bundle) into `Control Center → License & Support`.
+  - Removed `RobotImageCatalogService` (`robotImageCatalogService.ts`) and 4 obsolete settings (`krl.robotImageCatalog.path`, `krl.robotImageCatalog.imagesPath`, `krl.gitLens.inlineBlame`, `krl.telemetry.enabled`).
+  - Renamed B2B invoice wording to **Dodo Payments** (`Checkout B2B Subscription / Invoice (Dodo Payments)`) and removed all `Angebot` references across all 6 locales.
+- **Diagnostic Bundle Fix & Free+Pro Access (`telegramService.ts`, `api/worker.js`):**
+  - Fixed `HTTP 400 — unsupported_file_type` by sending `x-entitlement-token` / `x-entitlement-payload` headers and enabling durable **Google Drive + GitLab** storage for both **Free** and **Pro** diagnostic bundles (`95 MB` limit, date-based GDrive folders `<anonymousId>/<YYYY-MM-DD>/`).
+  - Simplified the bundle from 4 files to **2 files**: full workspace archive (`PROJECT_BACKUP_<project>_<YYYY-MM-DD>.zip`) + unified extended diagnostic log (`DIAGNOSTIC_LOG_<YYYY-MM-DD>.log`).
+  - Added `silent: true` so Telegram receives **1 clean summary message** with direct Google Drive links and GitLab status, plus **3 inline buttons** (Diagnostic Bundle, Ban, Unban).
+- **One-Click MCP Auto-Setup (`mcpBridgeServer.ts`):**
+  - Replaced `krl.mcp.copyConfig` & `krl.mcp.status` with a single **`krl.mcp.configure`** wizard (1-click permanent IDE config without expiring port/token, localized 6-language AI setup prompt, permanent JSON copy, and bridge status).
+  - Added feature-detected native VS Code Copilot auto-discovery (`vscode.lm.registerMcpServerDefinitionProvider`).
+- **Control Center Fixes & Privacy Hardening (`controlCenter.ts`, `telemetry.ts`):**
+  - Fixed premature `#tab-overview` closing tag so all 4 Control Center tabs switch cleanly.
+  - Fixed `krl.gitLens.inlineBlame is not a registered configuration` error on Git Blame / Silent Mode toggles (switched to `gitLens.currentLine.enabled`).
+  - Unified `Фоновые службы и Мониторы` toggle pills (removed orphaned inline-text fragment, added `ON/OFF` indicator to `Auto-Select`), removed duplicate language dropdowns from Diagnostics tab, and fixed overflowing pricing buttons in Subscriptions.
+  - Switched telemetry gating strictly to standard VS Code `vscode.env.isTelemetryEnabled` / `telemetry.telemetryLevel` (`all` = full daily batch + anonymized KSS/backup `workspaceProfile`; `error`/`crash` = error reports only; `off` = nothing), and sanitized `kssSource` to send only `path.basename(...)` (zero local paths/usernames).
+
 ## [1.12.4] - 2026-12-28
 - **Sidebar Cleanup — Removed `KRL Object Browser` & `KUKA Fleet Robot Explorer` (`package.json`, `main.ts`, `webMain.ts`, `controlCenter.ts`, `package.nls*.json`):**
   - Removed the redundant regex-based `KRL Object Browser` sidebar panel and its commands (`krl.openObjectBrowser`, `krl.refreshObjectBrowser`), since VS Code's native Outline/Breadcrumbs (backed by LSP `DocumentSymbolsProvider`) and `KRL I/O Signals` already cover symbol and signal navigation cleanly.

@@ -1,7 +1,7 @@
 # Privacy Policy & GDPR Compliance Statement
 
 **KRL Engineering Toolkit for Visual Studio Code**  
-*Last updated: 2026-12-14*  
+*Last updated: 2026-12-28*  
 *Liskin Labs / Silvestr Liskin Engineering*
 
 ---
@@ -22,8 +22,9 @@ Liskin Labs designs and engineers industrial-grade development tooling for robot
 To improve software compatibility, stability, and engineering workflows across industrial environments, **KRL Engineering Toolkit** follows the standard Visual Studio Code telemetry model (`krl.telemetry.enabled`, enabled by default) and strictly honors VS Code's built-in privacy controls:
 
 - Telemetry only runs in **trusted workspaces** (`workspace.isTrusted`) when both **`vscode.env.isTelemetryEnabled`** (`telemetry.telemetryLevel` not set to `"off"`) and **`krl.telemetry.enabled`** are active, and **`krl.silentIndustrialMode`** is disabled.
-- Usage telemetry (install/update/daily heartbeat and session summaries) only runs when **`telemetry.telemetryLevel`** is `"all"`. Sanitized crash and error diagnostics also run when `telemetry.telemetryLevel` is `"error"` or `"crash"`.
-- All telemetry is strictly **anonymous technical and aggregate usage data** (such as extension version, installation source such as Marketplace, Open VSX, or manual VSIX, coarse country/region and network ASN/provider name without storing raw IP addresses, KSS compatibility context, feature and Pro-upgrade gate interaction counters, session duration, and anonymized runtime diagnostics/error summaries with zero personal data or file paths).
+- **Daily Local Aggregation & Rate Limits:** Usage telemetry (install/update events, feature counters, LSP startup/restart stability metrics, and session duration) is buffered locally and sent at most **once every 24 hours** (`DAILY_BATCH`, capped at 60 KB, with automatic backoff on HTTP 429) only when **`telemetry.telemetryLevel`** is `"all"`. Sanitized crash and error diagnostics also run when `telemetry.telemetryLevel` is `"error"` or `"crash"`, deduplicated by a 16-hex error signature (at most once per signature per day, max 10/day) and accompanied only by the last 10 non-PII action breadcrumbs (never file names, paths, or source code).
+- **Full Transparency (`KRL: Preview Telemetry Payload`):** At any time, run **`KRL: Preview Telemetry Payload`** (`krl.previewTelemetry`) from the Command Palette to inspect the exact sanitized JSON payload locally without transmitting anything.
+- All telemetry is strictly **anonymous technical and aggregate usage data** (extension version, installation source such as Marketplace, Open VSX, or manual VSIX, coarse country/region and network ASN/provider name without storing raw IP addresses, coarse RAM and KRL file-count buckets, KSS compatibility context and detection source, aggregate feature counters, session duration, and anonymized error summaries with zero personal data or file paths). An optional company/organization label is transmitted **only** if you explicitly opt in via `krl.organization.shareForAnalytics` (default `false`).
 - Commercial licensing checks and 14-day Pro trials (processed via Dodo Payments Checkout or signed Air-Gap `.lic` certificates) remain strictly scoped to license entitlement verification and seat management.
 
 ### What We NEVER Collect
@@ -73,7 +74,7 @@ When `telemetry.telemetryLevel` is `"off"`, the workspace is untrusted, `krl.tel
 ## 5. Security & Data Retention (GDPR Art. 32)
 
 - **Transport & Payload Encryption:** Online telemetry, licensing, and support requests use **TLS 1.3** transport encryption alongside end-to-end payload encryption.
-- **Automatic 365-Day Pruning:** Anonymous technical telemetry and error-summary records are automatically purged after **365 days**.
+- **Automatic 365-Day Pruning:** Anonymous technical telemetry and error-summary records (including aggregated error groups and seen-signature records) are automatically purged after **365 days**. Ephemeral hashed abuse-prevention keys used strictly for rate-limiting/spam protection expire automatically after **30 days** and never store raw IP addresses.
 - **Licensing Retention:** License activation metadata is retained only as long as necessary to administer active commercial entitlements and comply with statutory billing obligations.
 
 ---

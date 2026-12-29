@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.12.6] - 2026-12-29
+- **POSIX / Linux Case-Sensitivity Fixes (industrialSafetyLinter.ts, diagnostics.ts, 	est_v1123_44backup_audit_fixes.js):**
+  - Fixed getOverloadedToolsForController() to use getConfigDatCandidates(controllerRoot, uri) so `.dat` is resolved with original path casing on case-sensitive Linux/macOS filesystems instead of failing on lowercased getControllerRoot().
+  - Fixed getSystemOutputsForController() to include case-preserving R1/KRC path candidates before lowercased cRoot fallbacks.
+  - Fixed getConfigFrameTableForController() (BASE_DATA/TOOL_DATA) and getControllerMaxCpVelocity() ($VEL_MA.CP) for POSIX/Linux path casing.
+  - Fixed ile:////tmp/... 4-slash URI construction in 	est_v1123_44backup_audit_fixes.js using url.pathToFileURL().
+- **Release & CI Bump:**
+  - Bumped version from 1.12.5 to 1.12.6 for clean Marketplace & Open VSX publication.
+
 ## [1.12.5] - 2026-12-28
 - **Major Command Audit & Surface Cleanup (`package.json`, `commandsTreeView.ts`, `controlCenter.ts`, `main.ts`, `gitLensKrl.ts`, `errorLens.ts`, `license.ts`, `vkrcService.ts`):**
   - Removed **22 redundant/legacy/VS Code-duplicate declared commands** (`157` → `134` declared commands) and **18 undeclared legacy aliases**. Replaced `krl.foldAll` / `krl.unfoldAll` pass-through wrappers with built-in `editor.foldAll` / `editor.unfoldAll` directly in `editor/title`.

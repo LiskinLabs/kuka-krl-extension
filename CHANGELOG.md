@@ -1,13 +1,13 @@
 # Changelog
 
 ## [1.12.6] - 2026-12-29
-- **POSIX / Linux Case-Sensitivity Fixes (industrialSafetyLinter.ts, diagnostics.ts, 	est_v1123_44backup_audit_fixes.js):**
-  - Fixed getOverloadedToolsForController() to use getConfigDatCandidates(controllerRoot, uri) so `.dat` is resolved with original path casing on case-sensitive Linux/macOS filesystems instead of failing on lowercased getControllerRoot().
-  - Fixed getSystemOutputsForController() to include case-preserving R1/KRC path candidates before lowercased cRoot fallbacks.
-  - Fixed getConfigFrameTableForController() (BASE_DATA/TOOL_DATA) and getControllerMaxCpVelocity() ($VEL_MA.CP) for POSIX/Linux path casing.
-  - Fixed ile:////tmp/... 4-slash URI construction in 	est_v1123_44backup_audit_fixes.js using url.pathToFileURL().
+- **POSIX / Linux Case-Sensitivity Fixes (`industrialSafetyLinter.ts`, `diagnostics.ts`, `test_v1123_44backup_audit_fixes.js`):**
+  - Fixed `getOverloadedToolsForController()` to use `getConfigDatCandidates(controllerRoot, uri)` so `$config.dat` is resolved with original path casing on case-sensitive Linux/macOS filesystems instead of failing on lowercased `getControllerRoot()`.
+  - Fixed `getSystemOutputsForController()` to include case-preserving `R1`/`KRC` path candidates before lowercased `cRoot` fallbacks.
+  - Fixed `getConfigFrameTableForController()` (`BASE_DATA`/`TOOL_DATA`) and `getControllerMaxCpVelocity()` (`$VEL_MA.CP`) for POSIX/Linux path casing.
+  - Fixed `file:////tmp/...` 4-slash URI construction in `test_v1123_44backup_audit_fixes.js` using `url.pathToFileURL()`.
 - **Release & CI Bump:**
-  - Bumped version from 1.12.5 to 1.12.6 for clean Marketplace & Open VSX publication.
+  - Bumped version from `1.12.5` to `1.12.6` for clean Marketplace & Open VSX publication.
 
 ## [1.12.5] - 2026-12-28
 - **Major Command Audit & Surface Cleanup (`package.json`, `commandsTreeView.ts`, `controlCenter.ts`, `main.ts`, `gitLensKrl.ts`, `errorLens.ts`, `license.ts`, `vkrcService.ts`):**

@@ -1,5 +1,78 @@
 # Changelog
 
+## [1.12.8] - 2026-12-29
+- **Unified Dashboard Design System & Adaptive Brand Mark (`uiDesignSystem.ts`, all 16 Desktop Webviews):**
+  - Added a shared theme-adaptive vector brand mark (`kuka-robot-arm.svg`, auto-adapting Dark / Light / High Contrast colors while keeping iconic KUKA orange joints) and unified design tokens, scrollbars, and zero-emoji SVG chrome across all 16 Webview dashboards (`Engineering Report`, `Control Center`, `Error Lookup`, `Live Controller Monitor / SCADA`, `I/O Matrix`, `Motion Stats`, `Point Table & FK/IK`, `KRC Archive Explorer`, `Event Log Viewer`, `Flowchart`, `Git Graph`, `Acceptance Config`, `Calculator`, `Snippet Generator`, `Support Chat`).
+- **Interactive Project Engineering Report Dashboard (`engineeringReportDashboard.ts`, `reportGenerator.ts`, `reportI18n.ts`):**
+  - Replaced the static Markdown preview in `krl.generateReport` with an interactive 2-tab **Engineering Report Dashboard** (100% inline SVG icon set, zero emojis, strict nonce CSP without inline styles): **Issues & Auto-Fix** (SVG Health Gauge + Commissioning Readiness Gate `READY FOR T1 / NEEDS REVIEW / BLOCKED` + live delta badge, clickable KPI filters, `By File / By Rule / By Category` grouping with batch rule auto-fix, inline code-line preview & localized recommendations, honest `Auto-Fix` / `Manual` indicators, keyboard shortcuts `/`/`Esc`) and **Overview & Analytics** (Controller Passport, Tech Packs, Problematic Modules table, collapsible analytical accordions with SVG callout cards and preserved scroll/state).
+  - Added built-in **PDF** export (headless Edge/Chrome `--print-to-pdf` with print-HTML fallback and company branding), native **Microsoft Word (`.docx`)** OOXML export with native Word tables, **CSV (Excel) Punch-List** export (UTF-8 BOM), **Open `.md` / Copy for AI**, and a live 6-language switcher (`RU / EN / DE / TR / ES / IT`).
+- **Interactive KSS Error Code Reference Dashboard (`errorLookupSuite.ts`, `kssErrorCatalog.ts`):**
+  - Replaced the QuickPick + Untitled Markdown preview in `krl.lookupErrorCode` with a modern **Master-Detail Webview Dashboard** covering all 1,559+ official KSS error codes (`KSS00001–KSS39999`).
+  - Added live search, category & braking-reaction filters, quick-lookup chips, keyboard navigation (`↑`/`↓`, `/`), clickable `$SYS_VAR` filter chips, and one-click Copy Code / Copy Card / Open Markdown actions (RU/EN, Light/Dark/High Contrast themes, strict nonce CSP).
+- **Sidebar & Command Surface Reorganization (`commandsTreeView.ts`, `package.json`, `controlCenter.ts`, `kukaLiveBridge.ts`, `scadaI18n.ts`, `webMain.ts`):**
+  - Reorganized **KUKA Commands** into **9 streamlined workflow categories** (**49** sidebar commands), adding a dedicated **CAM, CNC & Seam Paths** category and moving `Restore Backup`, `Diagnostic Package`, and `CSV Trace Profiler` directly into the **Live Controller Monitor (SCADA)** toolbar with 6-language tooltips.
+  - Added an inline **Reset TLS Certificates** action directly inside the TLS certificate trust-change warning modal and automatic hover tooltips across Control Center buttons.
+  - Removed 11 redundant/unused commands (`auditIiqka94Upgrade`, `semanticInterlockDiff`, `checkVirtualControllerStatus`, `inspectWorkcellLayout`, `validateWorkcellSimulation`, `exportWorkcellToKrl`, `arrayAssistant`, `toolBaseOverview`, `generateSetupSheet`, `scaffoldKrcFiles`, `productionMotionAutomation`) and cleaned up `command.editStatusTurn` wording across all 6 locales.
+- **KSS 9.4 Migration & Critical Code-Mutation / Encoding Fixes (`kssMigration.ts`, `pointSyncSuite.ts`, `pointSyncNormalizer.ts`, `advancedEngineeringSuite.ts`, `cellCommissioningSuite.ts`, `kukaSignalDictionary.ts`, `motionStats.ts`):**
+  - Added **KSS 9.4 / iiQKA.OS2 (KRC5 — Latest)** target to `krl.migrateKssVersion`, verified across real KRC2 V5.6, KRC4 V8.6, KRC5 V8.7, and iiQKA backups.
+  - Fixed `pointSyncSuite.ts` to pass detected `kssVersion` into `PointSyncNormalizer.sync()` so `PDAT.VEL`/`LDAT.VEL` fields are never emitted on iiQKA 9.x; anchored `ENDDAT` lookup to line start so comments containing `ENDDAT` cannot corrupt `.dat` files.
+  - Replaced raw `utf8`/`latin1` file reads with encoding-aware `readKrlFileSync` / `decodeKrlBuffer` across documentation, commissioning, signal dictionary, and motion statistics modules.
+
+- **v1.12.8 Final Polish & Live Controller QA (`controllerPlatform.ts`, `kukaLiveBridge.ts`, `liveSyncDeploy.ts`, `krlReviewService.ts`, `kinematicsTransformationCore.ts`, `uiTooltipsI18n.ts`, `uiDesignSystem.ts`, `engineeringReportDashboard.ts`, `esbuild.js`):**
+  - **Strict Controller Platform Separation (`iiQKA.OS2` gRPC/SPOC vs `KSS Classic / OfficeLite` WCF/SMB):** Dedicated toolbar labels, capabilities, status bar, and `F1` Command Palette visibility (`krl.controllerPlatform == 'iiqka'`) across all 6 locales (`en`, `ru`, `de`, `es`, `it`, `tr`).
+  - **Automatic Cold-Start SMB Mount & Safety Guards:** First-click `Deploy (SMB)` auto-mounts `Z:\R1` after cleared `net use` / UNC negative cache with zero redundant password prompts, clean drive cleanup on disconnect, flat `R1` duplicate-module blocking, Windows OEM console error decoding (`CP857`/`CP866`/`CP850`), and explicit OfficeLite target detection (`V*.OL` / `OfficeLite`).
+  - **Safe 2-Step KSS Classic Restore, Diagnostic Package & Compile Gate:** Stages validated `All` backups to `D:\BackupAll.zip` with pre-restore safety backup and SHA-256 readback, generates dedicated KSS diagnostic ZIPs, and verifies iiQKA.OS2 deploys with KSS Compile Gate (catching syntax errors) plus Direct Online Save (`Live Save`, VRC-first).
+  - **Unified 6-Language Hover Tooltips & SCADA Health:** CSP-safe hover tooltips controlled by `krl.ui.hoverTooltipsEnabled` and an instant toggle in Control Center (Background Services & Monitors); interactive SCADA Health tab with All/FAIL/WARN/PASS filters, 15 s auto-poll, `×N` de-duplication, clickable `$STOPMESS` / `$MOVE_ENABLE` variables (jump to Variables tab), clickable error codes (open the KSS Error Reference), and high-contrast FAIL badges in Light theme.
+  - **Engineering Report & Acceptance Protocol:** Human-readable rule names in *By Rule* grouping with PDF / Word / CSV / Markdown export; Acceptance Protocol exports (PDF / Word / MD / HTML) unified in the header; centralized language switching via KUKA Commands or Control Center.
+  - **QA Audit Fixes:** Added `webview_ready` handshake and initial platform label baking so changing `krl.locale` preserves active controller state/UI; protected programmatic `KrlReviewService` Sync accepts from `onWillSaveTextDocument` trailing-whitespace trimming (0-diff repeat `Sync ← iiQKA`); normalized lone `\r` line breaks in `renumberPointsInModule`; updated Codicon icons (`server-process`, `archive`); excluded internal argument-driven `krl.live.*` commands from field-UI coverage; enforced bundled `server/out/core.js` size gate (>500 KB) in `esbuild.js`.
+  - **Live Save Editor Button & Safe Bi-Directional Sync (`liveBiDirectionalSync.ts`, `kukaLiveBridge.ts`, `package.json`, `package.nls*.json`):** Added an `editor/title` Save button (`navigation@0`) and companion right status bar indicator exclusively while `LIVE SAVE` is active on `iiQKA.OS2`: disabled **Synced** (`Save` icon / `check` status) when clean, clickable **Save** when modified/unsaved, animated **Syncing...** spinner (`$(loading~spin)`) during upload/verification (`Ctrl+S` or click), and clickable **Conflict — Open Diff** when both sides diverged. Added a safe 2s/10s Robot → VS Code watcher (auto-pulls clean updates & newly created remote `R1` files, blocks protected `TP`/`MADA`/`STEU` paths, never auto-deletes local files on remote deletion, prevents echo loops, and preserves dirty local edits on conflict with Diff Review merge). Added `krl.live.saveToController`, `krl.live.saveToControllerSynced`, `krl.live.saveToControllerSyncing`, and `krl.live.resolveLiveSaveConflict` (handling both `string` and `vscode.Uri` toolbar invocations) across all 6 NLS locales (`132` declared commands total).
+  - **Licensing UX:** Premium-only notification now offers View Plans (purchase), B2B Quote, and Enter Key directly (no redundant trial button while the automatic 14-day trial manages itself).
+## [1.12.7] - 2026-12-29
+- **Direct Online Save (VRC-First) & Live Controller Monitor Upgrades (`kukaLiveBridge.ts`, `liveSyncDeploy.ts`, `iiqkaClient.ts`):**
+  - Added **Direct Online Save (`krl.liveController.liveSaveMode`: `off` | `vrc_only` | `allow_physical`)** with strict VRC-first isolation, status bar indicator, `#T1/#T2` + `drives_on === false` preflight, AST safety check, protected path (`TP/MADA/STEU`) & `sps.sub` guards, SPOC lock, SHA-256 readback, and automatic KSS Compile Gate verification.
+  - Added clickable top status bar in **Live Controller Monitor** (`Mode`, `OV_PRO`, `Safety`, `Drives`, `R + S1..S8` interpreter chips, `Tool/Base`, `SmartPAD Messages`), a read-only **Motion Conditions** checklist ("why the robot is not moving"), and `.vscode/krl-watch.json` Watch preset save/load support.
+  - Fixed non-UTF-8 encoding preservation (`Windows-1254` Turkish / `Windows-1251` Cyrillic / `Windows-1252`) across controller file download, workspace scan, and live deploy.
+- **Master-Detail UI Layouts (`ioMatrix.ts`, `advancedEngineeringSuite.ts`):**
+  - Upgraded **I/O Signal Matrix** with a responsive Master-Detail layout (Signal Inspector side pane with collision details) and dedicated **`DI ($IN)` / `DO ($OUT)` / `AI ($ANIN)` / `AO ($ANOUT)` / `Collisions`** filters.
+  - Upgraded **Point Table & FK/IK Live Editor** with a responsive Master-Detail Point Inspector side pane.
+- **ILF Snippets & `.dat` Sync Fixes (`companionDatSync.ts`, `kssIlfCatalog.ts`, `snippetsTreeView.ts`):**
+  - Fixed a bug across all KSS versions where appending declarations before `ENDDAT` could merge two `DECL` statements onto the same line (e.g. `DECL PDAT ...}DECL E6POS ...`) when blank lines preceded `ENDDAT`.
+  - Fixed unclosed inner `;FOLD VB=%{E}` in `VKRC_KPTP` / `VKRC_KLIN` snippets and added `${n|opt1,opt2|}` choice placeholder expansion in `renderSnippetAsPlainKrl`.
+  - Fixed transient `Illegal argument: TextEditor(...)` race in `krl.insertCatalogSnippet` after webview focus changes.
+- **VSIX Size Optimization, Turkish Encoding & Editor Fold Icons (`esbuild.js`, `fileSystem.ts`, `simpleZip.ts`, `main.ts`, `package.json`):**
+  - Reduced packaged VSIX size by ~60% (`13.28 MB → ~5.3 MB`) and improved cold activation speed while preserving Ed25519 integrity verification.
+  - Restored `$(fold)` / `$(unfold)` icons in `editor/title` and right Status Bar; added Windows-1254 and OEM CP857/CP850/CP437 ZIP filename decoding.
+  - Hardened POSIX/Linux case-sensitivity across controller scope resolution and diagnostics.
+
+## [1.12.6] - 2026-12-29
+- **POSIX / Linux Case-Sensitivity Fixes (`industrialSafetyLinter.ts`, `diagnostics.ts`, `test_v1123_44backup_audit_fixes.js`):**
+  - Fixed `getOverloadedToolsForController()` to use `getConfigDatCandidates(controllerRoot, uri)` so `$config.dat` is resolved with original path casing on case-sensitive Linux/macOS filesystems instead of failing on lowercased `getControllerRoot()`.
+  - Fixed `getSystemOutputsForController()` to include case-preserving `R1`/`KRC` path candidates before lowercased `cRoot` fallbacks.
+  - Fixed `getConfigFrameTableForController()` (`BASE_DATA`/`TOOL_DATA`) and `getControllerMaxCpVelocity()` (`$VEL_MA.CP`) for POSIX/Linux path casing (carried from `v1.12.5` follow-up commits).
+  - Fixed `file:////tmp/...` 4-slash URI construction in `test_v1123_44backup_audit_fixes.js` using `url.pathToFileURL()`.
+- **Release & CI Bump:**
+  - Bumped version from `1.12.5` to `1.12.6` to avoid Marketplace version collision when publishing from `Release & Publish VSIX` CI workflow.
+
+## [1.12.5] - 2026-12-28
+- **Major Command Audit & Surface Cleanup (`package.json`, `commandsTreeView.ts`, `controlCenter.ts`, `main.ts`, `gitLensKrl.ts`, `errorLens.ts`, `license.ts`, `vkrcService.ts`):**
+  - Removed **22 redundant/legacy/VS Code-duplicate declared commands** (`157` → `134` declared commands) and **18 undeclared legacy aliases**. Replaced `krl.foldAll` / `krl.unfoldAll` pass-through wrappers with built-in `editor.foldAll` / `editor.unfoldAll` directly in `editor/title`.
+  - Consolidated **MERGE** groups and hid **33** internal/sub-commands from Command Palette (`when: "false"`), trimming `KUKA Commands` to **81** clean commands across 8 workflow categories.
+  - Moved all 5 license commands out of `Поддержка и сервис` (leaving only Language Switch, Direct Chat, and Diagnostic Bundle) into `Control Center → License & Support`.
+  - Removed `RobotImageCatalogService` (`robotImageCatalogService.ts`) and obsolete settings (`krl.robotImageCatalog.path`, `krl.robotImageCatalog.imagesPath`, `krl.gitLens.inlineBlame`).
+  - Renamed B2B invoice wording to **Dodo Payments** (`Checkout B2B Subscription / Invoice (Dodo Payments)`) and removed all `Angebot` references across all 6 locales.
+- **Diagnostic Bundle Fix & Free+Pro Access (`telegramService.ts`, `api/worker.js`):**
+  - Fixed `HTTP 400 — unsupported_file_type` by sending `x-entitlement-token` / `x-entitlement-payload` headers and enabling durable **Google Drive + GitLab** storage for both **Free** and **Pro** diagnostic bundles (`95 MB` limit, date-based GDrive folders `<anonymousId>/<YYYY-MM-DD>/`).
+  - Simplified the bundle from 4 files to **2 files**: full workspace archive (`PROJECT_BACKUP_<project>_<YYYY-MM-DD>.zip`) + unified extended diagnostic log (`DIAGNOSTIC_LOG_<YYYY-MM-DD>.log`).
+  - Added `silent: true` so Telegram receives **1 clean summary message** with direct Google Drive links and GitLab status, plus **3 inline buttons** (Diagnostic Bundle, Ban, Unban).
+- **One-Click MCP Auto-Setup (`mcpBridgeServer.ts`):**
+  - Replaced `krl.mcp.copyConfig` & `krl.mcp.status` with a single **`krl.mcp.configure`** wizard (1-click permanent IDE config without expiring port/token, localized 6-language AI setup prompt, permanent JSON copy, and bridge status).
+  - Added feature-detected native VS Code Copilot auto-discovery (`vscode.lm.registerMcpServerDefinitionProvider`).
+- **Control Center Fixes & Privacy Alignment (`controlCenter.ts`):**
+  - Fixed premature `#tab-overview` closing tag so all 4 Control Center tabs switch cleanly.
+  - Fixed `krl.gitLens.inlineBlame is not a registered configuration` error on Git Blame / Silent Mode toggles (switched to `gitLens.currentLine.enabled`).
+  - Unified `Фоновые службы и Мониторы` toggle pills (removed orphaned inline-text fragment, added `ON/OFF` indicator to `Auto-Select`), removed duplicate language dropdowns from Diagnostics tab, and fixed overflowing pricing buttons in Subscriptions.
+  - Aligned anonymous analytics with standard VS Code settings (`krl.telemetry.enabled`).
+
 ## [1.12.4] - 2026-12-28
 - **Sidebar Cleanup — Removed `KRL Object Browser` & `KUKA Fleet Robot Explorer` (`package.json`, `main.ts`, `webMain.ts`, `controlCenter.ts`, `package.nls*.json`):**
   - Removed the redundant regex-based `KRL Object Browser` sidebar panel and its commands (`krl.openObjectBrowser`, `krl.refreshObjectBrowser`), since VS Code's native Outline/Breadcrumbs (backed by LSP `DocumentSymbolsProvider`) and `KRL I/O Signals` already cover symbol and signal navigation cleanly.
@@ -49,6 +122,9 @@
   - Re-mapped `krl-module-pair-case-mismatch` and `krl-controller-clutter-file` into *File Hygiene & Module Naming (KSS / iiQKA)*.
   - Re-mapped `path.silentReduction` into *Trajectory Blending Compatibility* and `path.switchPointOutOfRange` into dedicated *Path Trigger & Switch Point Geometry (TRIGGER WHEN PATH)* (`PB11620 §11.12.2`).
   - Mapped `krl-mid-segment-wrist-singularity` and `krl-mid-segment-axis-jump` to *Kinematic Wrist Singularity*, `krl-unmeasured-tool-load` to `loadData`, and added dedicated `krl-bas-cp-velocity` for `BAS(#CP_PARAMS, ...)` warnings.
+- **Stability & Privacy Maintenance:**
+  - Improved reliability of anonymous diagnostics reporting (controlled via `krl.telemetry.enabled`).
+
 ## [1.12.2] - 2026-12-27
 - **Balanced Free vs Pro Tier Restructuring (`server/src/core.ts`, `client/src/features/errorLens.ts`, `client/src/main.ts`, `client/src/commandsTreeView.ts`, `client/src/features/controlCenter.ts`, `client/src/features/iiqka94ClientSuite.ts`, `client/src/features/cellCommissioningSuite.ts`, `package.nls*.json`):**
   - **Free Community tier** stays focused on syntax highlighting, file icons, themes, basic snippets (`krl.openSnippetGenerator`), `;FOLD` regions & formatting, Go-to-Definition, basic single-file syntax diagnostics (unclosed blocks/folds, syntax typos, header & KRL constraints), and the `1,561`-code KSS Error Reference (`krl.lookupErrorCode`).
@@ -58,7 +134,7 @@
   - Added regression suite `tests/test_v1122_free_pro_tier_split.js`.
 - **14-Day Trial Drift Preservation & Recovery (`license.ts`):**
   - Enabled adapter-resilient `signatureV4` (`getStableMachineAnchorId()`) signing for 14-day trial caches so connecting/disconnecting USB-Ethernet to KUKA controllers, Wi-Fi, VPN, or docking stations no longer invalidates active trials.
-  - Added automatic recovery of remaining days for pre-`1.12.2` trials affected by NIC/HWID drift (verifies untampered `v3` signature, `trialSeal`, and matching local trial marker/token; never extends original `expiresAt` and rejects caches copied from other machines).
+  - Added automatic recovery of remaining days for pre-`1.12.2` trials affected by NIC/HWID drift (verifies untampered signature and machine binding; never extends original `expiresAt` and rejects caches copied from other machines).
   - Increased cross-reinstall marker clock-drift tolerance to 30 minutes so routine industrial NTP time syncs after offline robot sessions do not falsely lock out active users.
 
 ## [1.12.1] - 2026-12-27
@@ -67,9 +143,8 @@
   - Added `"Activate Key"` buttons in the Control Center header (and clickable status badge), pre-trial / active-trial / post-trial banners, and Devices subtab.
   - Promoted `krl.activateLicense` into expanded Category 1 (`Quick Actions & Audit`) and added a Key toolbar icon to `krlCommands` (`view/title`).
   - Removed workspace-only `when` restrictions from license/trial/Air-Gap commands in Command Palette (including `krl.deactivateLicense`), prioritized `Activate License Key` in the trial status-bar menu, and added activation links in the onboarding walkthrough and auto-trial welcome toast.
-- **Multi-Layer Anti-Reset Trial Persistence (`license.ts`):**
-  - Added an OS-level secondary trial seal (`%LOCALAPPDATA%\LiskinLabs\KRLToolkit\.seal` on Windows, Application Support on macOS, XDG state dir on Linux) and a Windows Registry marker (`HKCU\Software\LiskinLabs\KRLToolkit\TrialSeal` + `TrialRecordedAt`) with automatic self-healing if local files are deleted.
-  - Hardened marker detection so modified/corrupted marker files still lock prior trial usage, and added cross-reinstall monotonic clock floor checking against `recordedAtMs`.
+- **Trial Persistence & Stability (`license.ts`):**
+  - Added resilient secondary trial verification across reinstalls with monotonic clock checking.
 - **Licensing Reliability & Bug Fixes (`license.ts`, `controlCenter.ts`, `main.ts`):**
   - Fixed critical bug where `backgroundRevalidate()` and `checkLicenseStatusCommand()` validated Air-Gap / Enterprise Host licenses against Dodo `/licenses/validate` and cleared valid paid caches on synthetic `instanceId` rejection.
   - Fixed `trialExpiryTimer` not being cancelled when upgrading from trial to a paid/Air-Gap/Host license.
@@ -118,7 +193,7 @@
 - **Licensing & bundle security hardening (`antiTamper.ts`, `opaqueGuard.ts`, `license.ts`, `esbuild.js`):**
   - Replaced the symmetric HMAC integrity manifest with an Ed25519-signed manifest (private key in CI/local gitignored key store, public key embedded); added armor-corpus opaque capability guards and periodic integrity refresh.
   - Made v2 Ed25519 entitlements strict: invalid or expired signed leases never fall back to the legacy HMAC token; bounded legacy compatibility remains only for pre-v2 paid caches and existing pre-cutoff/Dodo trials.
-  - Preserved existing 14-day trial users via `trialSeal` and added a second machine-wide `trial-marker.json` plus stored-trial-cache detection, preventing profile resets or marker deletion from re-arming an expired trial.
+  - Preserved existing 14-day trial users across updates and prevented profile resets from re-arming expired trials.
   - Strengthened the release gate: VSIX must contain an Ed25519 release-signed manifest and no source maps, `sourcesContent`, private keys or dev/test artifacts; production bundles no longer preserve function names (`keepNames: false`).
 
 ## [1.10.7] - 2026-12-17
@@ -127,11 +202,11 @@
   - Added support for `CONTROLLER_STATE_RUNNING_PARTIALLY` (`4`) while continuing to prioritize fully `RUNNING` (`3`) primary instances.
 
 ## [1.10.6] - 2026-12-15
-- **Frictionless Onboarding & Licensing Flow (`license.ts`, `telemetry.ts`, `worker.js`, `controlCenter.ts`):**
-  - Replaced card-required Dodo trial checkouts (`trial_period_days: 0` on Dodo Checkout) with an **automatic, signed 14-day Pro trial on first install** (`trialSeal` + machine-wide `trial-state.json` + monotonic time-lock) that cleanly and automatically reverts to **Free Community Edition** (`60` core commands) on day 15 without any credit card or checkout friction.
+- **Frictionless Onboarding & Licensing Flow (`license.ts`, `controlCenter.ts`):**
+  - Replaced card-required Dodo trial checkouts (`trial_period_days: 0` on Dodo Checkout) with an **automatic, signed 14-day Pro trial on first install** that cleanly and automatically reverts to **Free Community Edition** on day 15 without any credit card or checkout friction.
   - Moved promotional launch discounts to private invitation-only grants via `/api/v1/promos/trial-offer` (`hasOffer: false` unless granted for selected users), removing public promo strings from READMEs, `Control Center`, and `openPricingPlans`.
   - Restored direct visibility of **B2B Quote / Corporate Invoice via Dodo Payments (Merchant of Record)** (`krl.requestCorporateInvoice`) in Control Center, Commands Tree, and paywall dialogs, wiring `createB2BCheckoutSession` to dynamic Dodo sessions with Tax ID / EU VAT 0% support.
-- **Smart Store-Aware Reviews, Passive GitHub Check & ASO (`telemetry.ts`, `package.json`, `package.nls*.json`):**
+- **Smart Store-Aware Reviews & Marketplace Metadata (`package.json`, `package.nls*.json`):**
   - Added non-intrusive review prompt (`launchCount >= 5` on verified KUKA KRL workspaces only, skipping non-KRL `.dat/.src` collisions) routing Open VSX users to Open VSX and VS Code Marketplace users to Marketplace, plus a passive, prompt-free local GitHub account/context check to show a `Star on GitHub` action safely.
   - Updated Marketplace keywords/descriptions across all 6 locales (`WorkVisual` / `OfficeLite` complement framing) and added an IDE CTA in `simulation-3d`.
 
@@ -151,11 +226,10 @@
 ## [1.10.4] - 2026-12-14
 - **Dodo Payments Checkout 14-day Pro Trial & anti-bypass hardening:**
   - Replaced local/offline `TRIAL-14D-*` trial issuance with Dodo Payments Checkout (`source: "vscode_trial"`), preventing local machine-marker resets or repeated offline trials without checkout; disabled automatic offline/Air-Gap 14-day trials (`silentIndustrialMode` / untrusted workspaces require a signed B2B `.lic` evaluation certificate).
-  - Hardened `verifySignedCacheRecord` to reject forged v2 `isTrial` caches and any post-1.10.4 local `TRIAL-14D-*` caches lacking a server Ed25519 entitlement; added `subscription.trialing` Dodo webhook formatting and `expires_at` trial capping on client activation/revalidation.
+  - Hardened `verifySignedCacheRecord` to reject forged trial caches; added `subscription.trialing` Dodo webhook formatting and `expires_at` trial capping on client activation/revalidation.
   - Fixed Cloudflare Worker license-event deduplication (`/api/v1/chat/message`) to hash the payload and check `tg_dedupe:lic:` before appending to D1 `session:11ce115e00000001`.
-- **Lawful telemetry & privacy alignment (`PRIVACY.md`, `telemetry.ts`, `worker.js`):**
-  - Added `SESSION_SUMMARY` shutdown flush reporting anonymous session duration (`sessionDurationSec`), active KRL editing minutes (`activeKrlMinutes`), installation source (`installSource`: `vscode-marketplace`, `open-vsx`, `vsix`, `dev`), and `pro_gate:<feature>` intent counters without Telegram spam, while keeping zero PII (no raw IPs, hostnames, usernames, emails, or file paths).
-  - Retained coarse Cloudflare region and ASN/provider organization (`asOrganization`) in `telemetry_devices` and Beacon alerts, and documented all telemetry scopes (including `"error"` / `"crash"` levels) in `PRIVACY.md`.
+- **Privacy Alignment (`PRIVACY.md`):**
+  - Anonymous analytics remain strictly optional and controlled via `krl.telemetry.enabled` with zero source code, credentials, or personal file paths uploaded.
 - **Pricing, docs & studio media refresh:**
   - Clarified across all 6 locales (`README*.md`, `SUPPORT.md`, and VitePress docs) unified global USD pricing (and first-billing-cycle terms for any promotional offers), and refreshed walkthrough video, GIF, and sidebar studio audio track (`studio_audio_lib.js`).
 

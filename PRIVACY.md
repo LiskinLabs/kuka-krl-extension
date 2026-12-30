@@ -24,6 +24,7 @@ To improve software compatibility, stability, and engineering workflows across i
 - Telemetry only runs in **trusted workspaces** (`workspace.isTrusted`) when both **`vscode.env.isTelemetryEnabled`** (`telemetry.telemetryLevel` not set to `"off"`) and **`krl.telemetry.enabled`** are active, and **`krl.silentIndustrialMode`** is disabled.
 - **Daily Local Aggregation & Rate Limits:** Usage telemetry (install/update events, feature counters, LSP startup/restart stability metrics, and session duration) is buffered locally and sent at most **once every 24 hours** (`DAILY_BATCH`, capped at 60 KB, with automatic backoff on HTTP 429) only when **`telemetry.telemetryLevel`** is `"all"`. Sanitized crash and error diagnostics also run when `telemetry.telemetryLevel` is `"error"` or `"crash"`, deduplicated by a 16-hex error signature (at most once per signature per day, max 10/day) and accompanied only by the last 10 non-PII action breadcrumbs (never file names, paths, or source code).
 - **Full Transparency (`KRL: Preview Telemetry Payload`):** At any time, run **`KRL: Preview Telemetry Payload`** (`krl.previewTelemetry`) from the Command Palette to inspect the exact sanitized JSON payload locally without transmitting anything.
+- **Explicit-Consent Error Reports When Telemetry Is Off:** When background telemetry is disabled (excluding Restricted Mode and `krl.silentIndustrialMode`), the extension never sends error reports automatically. On an extension error, it may show an optional rate-limited prompt inviting you to preview and explicitly send an anonymized error report (no robot code, paths, emails, or license keys; includes sanitized stack trace, breadcrumbs, and environment versions) or mute future prompts (`Don't ask again`).
 - All telemetry is strictly **anonymous technical and aggregate usage data** (extension version, installation source such as Marketplace, Open VSX, or manual VSIX, coarse country/region and network ASN/provider name without storing raw IP addresses, coarse RAM and KRL file-count buckets, KSS compatibility context and detection source, aggregate feature counters, session duration, and anonymized error summaries with zero personal data or file paths). An optional company/organization label is transmitted **only** if you explicitly opt in via `krl.organization.shareForAnalytics` (default `false`).
 - Commercial licensing checks and 14-day Pro trials (processed via Dodo Payments Checkout or signed Air-Gap `.lic` certificates) remain strictly scoped to license entitlement verification and seat management.
 
@@ -39,7 +40,8 @@ To improve software compatibility, stability, and engineering workflows across i
 
 Processing is strictly limited and grounded in:
 1. **Art. 6(1)(b) Performance of a Contract:** Online license activation, seat management, commercial entitlement verification, and user-initiated support chat/diagnostic exports.
-2. **Art. 6(1)(f) Legitimate Interests / User Control:** Strictly anonymous, non-PII technical telemetry and runtime stability diagnostics to maintain KSS compatibility and software quality, subject to instant opt-out at any time.
+2. **Art. 6(1)(a) Explicit Consent (Opt-In Error Reports):** When automatic telemetry is disabled, one-off anonymized error reports are transmitted strictly after the user clicks **Send Report**.
+3. **Art. 6(1)(f) Legitimate Interests / User Control:** Strictly anonymous, non-PII technical telemetry and runtime stability diagnostics to maintain KSS compatibility and software quality, subject to instant opt-out at any time.
 
 ---
 

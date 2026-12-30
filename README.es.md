@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Instalaciones" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Descargas Open VSX" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.4" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.8-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.8" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="4.13M+ líneas" /></a>
-  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-155%20(75%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="155 comandos" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-132%20(51%20Free%20%7C%2081%20Pro)-0EA5E9?style=flat-square" alt="132 comandos" /></a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Soporte y Air-Gap</b></a>
 </p>
 
-> **Prueba Pro automática de 14 días (sin tarjeta):** Al instalar por primera vez, las 73 herramientas Pro se activan automáticamente durante 14 días y luego vuelven al modo gratuito Free Community (`krl.startTrial` / `krl.openPricingPlans`). Las facturas fiscales B2B se emiten mediante **Dodo Payments** (Merchant of Record).
+> **Prueba Pro automática de 14 días (sin tarjeta):** Al instalar por primera vez, las 77 herramientas Pro se activan automáticamente durante 14 días y luego vuelven al modo gratuito Free Community (`krl.openPricingPlans`). Las facturas fiscales B2B se emiten mediante **Dodo Payments** (Merchant of Record).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="Centro de Control y Telemetría en Vivo KRL Engineering Toolkit" />
@@ -60,8 +60,8 @@
 ## Base verificada y seguridad
 
 - **Auditado en 108 backups reales**: `4,136,829` líneas de código KRL analizadas en `25.4 s`.
-- **Referencia KSS integrada**: `1,072` variables de sistema (`989` KSS 8.7/iiQKA + `83` KSS 5.x), `297` funciones KRL / EKI 6.x / RSI 6.x, `151` estructuras, `131` enums, `1,561` códigos de error KSS (`KSS00001–KSS39999`), `49` perfiles de robot (+ parser dinámico `R(\d+)`) y `155` comandos (`148` activos: `75` Free + `73` Pro).
-- **Novedades en v1.12.4**: localización completa en 6 idiomas para diagnósticos y ErrorLens con cambio en vivo instantáneo, tarjetas Hover conscientes de la versión KSS (`KSS 5.4–8.7`, `iiQKA.OS2 9.2–9.4`) con detección por `ArchiveInfo.xml` y controlador en vivo, renombrado inteligente de familias de puntos (`XP*` ↔ `;FOLD`, `;%{PE}`, `;Params`, `FP*`/`PPDAT*`/`LCPDAT*` únicos), extracción binaria segura de backups, validación `;FOLD`/`ENDFOLD` KSS 8.7, barra lateral optimizada de 3 paneles y onboarding sin configuración.
+- **Referencia KSS integrada**: `1,072` variables de sistema (`989` KSS 8.7/iiQKA + `83` KSS 5.x), `297` funciones KRL / EKI 6.x / RSI 6.x, `151` estructuras, `131` enums, `1,561` códigos de error KSS (`KSS00001–KSS39999`), `49` perfiles de robot (+ parser dinámico `R(\d+)`) y `132` comandos (`51` Free + `81` Pro).
+- **Novedades en v1.12.8**: separación estricta de plataformas (`iiQKA.OS2` gRPC/SPOC vs `KSS Classic / OfficeLite` WCF/SMB) en barra de herramientas, barra de estado, paleta `F1` y 6 idiomas; **botón Guardar / spinner Sincronizando / Guardado deshabilitado en el editor y barra de estado (`Live Save`) + sincronización bidireccional segura Robot ↔ VS Code** (protección de conflictos con Diff, sin borrado automático local); montaje SMB automático en frío (`Z:\R1`, guardia de duplicados en `R1`, decodificación OEM); staging seguro de Restore KSS en 2 pasos (`D:\BackupAll.zip` + SHA-256) y paquete de diagnóstico; KSS Compile Gate y `Live Save` (primero VRC); sistema de diseño unificado con tooltips en 6 idiomas (`krl.ui.hoverTooltipsEnabled`); pestaña **SCADA Health**, **Informe de Ingeniería** (PDF/Word/CSV/MD) y **Referencia de Errores KSS**; eliminados 11 comandos obsoletos (incl. antiguos comandos UI `.vcmx`).
 - **Validado en controlador**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` y `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Seguridad y Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), procesamiento `100%` local en RAM, cero subidas de código y activación offline Ed25519 `.lic`.
 
@@ -73,7 +73,7 @@
 2. **Auditoría estática, reparación segura y VASS 26 / VKRC `[PRO]`**: `krl.fixAllSafeIssuesInFile` con rollback AST, migración `KSS 5.4–9.4` (`16` perfiles), `DRYRUN ... ENDDRYRUN` (`krl-dryrun-motion`), singularidad de muñeca (`|A5| <= 5°`), `SPS.SUB`, linter **Volkswagen VASS 26 / `VW_USER 101..501`** y limpieza de variables no usadas (`krl.cleanupUnusedVariables`).
 3. **Diff sin descomprimir, `.wvs` y `.vcmx` `[PRO]`**: Montaje en RAM de `.zip`/`.ibz`/`KRCDiag`, deltas 6D, decodificador EVTX `.evt`/`krc.log`, exportación `.wvs` a **TIA Portal**, **TwinCAT 3** y **EPLAN** (`krl.inspectFieldbusTopology`), validación `.vcmx` (`VCMX001–VCMX004`) e informes **ISO 10218-1/-2**.
 4. **Diagramas SVG, `iiQKA.RSI 6.x` / `EKI 6.x`, CAM y MCP `[PRO]`**: Grafo interactivo (`krl.showFlowchart`), generación y validación clásica e `iiQKA 6.x` (`RSI_LOAD`, `RSI_PROCESS_ON()`, `EKI_Load`), importador CNC G-Code / SVG y puente local MCP (`127.0.0.1`).
-5. **Servidor de lenguaje KRL `[FREE CORE]`**: Navegación `F12` (`.src` <-> `.dat`), referencias, renombrado aislado al módulo, `1,072` variables, `1,561` códigos de error KSS, formateo que respeta `;%{PE}` y 6 temas (`75` comandos gratuitos).
+5. **Servidor de lenguaje KRL `[FREE CORE]`**: Navegación `F12` (`.src` <-> `.dat`), referencias, renombrado aislado al módulo, `1,072` variables, `1,561` códigos de error KSS, formateo que respeta `;%{PE}` y 6 temas (`51` comandos gratuitos).
 
 > **Límite técnico:** Complementa y no sustituye a **KUKA WorkVisual** ni **iiQWorks.Sim** para configuración hardware de bus de campo, SafeOperation o despliegue en controlador. No es software certificado de seguridad (`Non-SIL / Non-PL`).
 
@@ -98,6 +98,8 @@
 ---
 
 ## Inicio rápido, privacidad y avisos legales
+
+**UI v1.12.8:** todos los paneles comparten un sistema de diseño único con tooltips interactivos en 6 idiomas (EN/RU/DE/TR/ES/IT). Actívelos con `krl.ui.hoverTooltipsEnabled` o desde el Control Center.
 
 ```bash
 code --install-extension LiskinLabs.kuka-krl-extension

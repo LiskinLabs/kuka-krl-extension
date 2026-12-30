@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Installs" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Open VSX Downloads" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.4" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.8-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.8" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Fleet Audited 4.13M+ LoC" /></a>
-  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-155%20(75%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="155 Commands" /></a>
+  <a href="https://liskinlabs.com/guide/command-reference"><img src="https://img.shields.io/badge/Commands-132%20(51%20Free%20%7C%2081%20Pro)-0EA5E9?style=flat-square" alt="132 Commands" /></a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Support &amp; Air-Gap Licensing</b></a>
 </p>
 
-> **14-day automatic Pro trial (no card required):** All 73 Pro tools unlock automatically on first install for 14 days and cleanly switch back to Free Community Edition afterward (`krl.startTrial` / `krl.openPricingPlans`). B2B quotes & official VAT invoices are handled by **Dodo Payments** (Merchant of Record).
+> **14-day automatic Pro trial (no card required):** All 77 Pro tools unlock automatically on first install for 14 days and cleanly switch back to Free Community Edition afterward (`krl.openPricingPlans`). B2B quotes & official VAT invoices are handled by **Dodo Payments** (Merchant of Record).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="KRL Engineering Toolkit Control Center and Live Controller Telemetry" />
@@ -60,8 +60,8 @@
 ## Measured Scope & Security Baseline
 
 - **Tested on 108 factory KUKA backups**: `4,136,829` lines of production KRL scanned end-to-end in `25.4 s`.
-- **Built-in KSS reference**: `1,072` system variables (`989` KSS 8.7/iiQKA + `83` KSS 5.x legacy), `297` KRL / EKI 6.x / RSI 6.x functions, `151` structs, `131` enums, `1,561` KSS error codes (`KSS00001–KSS39999`), `49` curated KUKA robot reach/payload profiles (+ dynamic `R(\d+)` parser), and `155` commands (`148` active: `75` Free + `73` Pro).
-- **v1.12.4 Highlights**: Full 6-locale diagnostics & ErrorLens localization with instant live language switching, KSS version-aware Hover cards (`KSS 5.4–8.7`, `iiQKA.OS2 9.2–9.4`) with `ArchiveInfo.xml` & live-controller version detection, Smart KUKA Point-Family Rename (`XP*` ↔ `;FOLD`, `;%{PE}`, `;Params`, uniquely owned `FP*`/`PPDAT*`/`LCPDAT*`), binary-safe backup extraction, KSS 8.7 `;FOLD`/`ENDFOLD` validation, streamlined 3-panel sidebar (`KUKA Commands`, `ILF & Snippets`, `KRL I/O Signals`), and zero-config onboarding (`krl.scaffoldKrcFiles` available in empty windows).
+- **Built-in KSS reference**: `1,072` system variables (`989` KSS 8.7/iiQKA + `83` KSS 5.x legacy), `297` KRL / EKI 6.x / RSI 6.x functions, `151` structs, `131` enums, `1,561` KSS error codes (`KSS00001–KSS39999`), `49` curated KUKA robot reach/payload profiles (+ dynamic `R(\d+)` parser), and `132` declared commands (`51` Free + `81` Pro).
+- **v1.12.8 Highlights**: Strict live-controller platform separation (`iiQKA.OS2` gRPC/SPOC vs `KSS Classic / OfficeLite` WCF/SMB) across Dashboard toolbar, status bar, `F1` Command Palette visibility, and all 6 locales (`en`, `ru`, `de`, `es`, `it`, `tr`); **Live Save editor Save / Syncing spinner / disabled Synced button** + companion status bar indicator and **safe bi-directional Robot ↔ VS Code sync** (auto-pulls clean remote edits & new files, conflict Diff protection, never auto-deletes local files); automatic cold-start SMB mounting (`Z:\R1`, zero prompts, flat-`R1` duplicate guard, OEM console error decoding); safe 2-step KSS Classic Restore staging (`D:\BackupAll.zip` + SHA-256 verification) & dedicated Diagnostic Package; KSS Compile Gate & Direct Online Save (`Live Save`, VRC-first); unified Design System & adaptive brand mark across all 16 Webview dashboards with 6-language Hover Tooltips (`krl.ui.hoverTooltipsEnabled`); interactive **SCADA Health** tab (`$STOPMESS` / `$MOVE_ENABLE` & error code links); interactive **Engineering Report** (PDF/Word/CSV/MD) & **KSS Error Reference** dashboards; removed 11 redundant/obsolete commands (incl. legacy `.vcmx` UI commands).
 - **Controller-tested protocols**: `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)`, and `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Security & Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` local RAM processing, zero cloud source uploads, offline Ed25519 `.lic` activation.
 
@@ -73,7 +73,10 @@
 Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.Sim, Python, or third-party vendor DLLs:
 - **Official KUKA Ports (`GC464` / `GC855`)**: `WCF OnlineServices` (`TCP 49002`), `iiQKA.OS2` gRPC/TLS (`TCP 443`, Ory Kratos auth), read-only `OPC UA` probe (`TCP 4840`), `KUKAVARPROXY / C3Bridge` (`TCP 7000`), and Ethernet KRL / RSI descriptors (`54600–54615`, `49152+` / `60809`).
 - **Zero-Config Discovery & `SecretStorage`**: Automatic controller discovery with no hardcoded IPs or default passwords, optional Cross-Subnet Scout (`krl.liveController.autoScanSubnets`), and per-host encrypted credentials in VS Code `SecretStorage` (`krl.live.changeCredentials`).
-- **4096-Pin I/O, `KrcIoSignals.xml` `CFG` Filter & `UserTexts.kxr`**: Reads `$config.dat`, `$machine.dat`, PROFINET/iiQWorks module labels, and SmartPAD `UserTexts.kxr` descriptions; supports 128-pin paging, direct `$IN[n]` jump, Watch SVG sparkline trends, Logbook / SmartPAD Messages (`krl.live.openMessages`), 7-check Health tab, and target Compile Gate with retry.
+- **Platform-Separated Transports**:
+  - **iiQKA.OS2 (KSS 9.x / VRC)**: gRPC/TLS + Ory Kratos auth, `Sync ← iiQKA`, `Deploy (SPOC)` with automatic **KSS Compile Gate**, Direct Online Save (`Live Save`, VRC-first), online `.ibz` Restore, and iiQKA-only `F1` commands (`krl.live.runCompileGate`, `krl.live.writeVariable`, `krl.live.controlInterpreter`, `krl.live.checkDiskSpace`).
+  - **KSS Classic / OfficeLite (KSS 5.x–8.x)**: `WCF OnlineServices` (`49002`/`49010`) + automatic cold-start SMB mounting (`Z:\R1`), `Sync ← KSS`, `Deploy (SMB)` with flat-`R1` duplicate guard & external temp backup, safe 2-step **Stage Restore (`D:\BackupAll.zip`)** with SHA-256 verification, and dedicated **Diagnostic Package**.
+- **4096-Pin I/O, `KrcIoSignals.xml` `CFG` Filter & `UserTexts.kxr`**: Reads `$config.dat`, `$machine.dat`, PROFINET/iiQWorks module labels, and SmartPAD `UserTexts.kxr` descriptions; supports 128-pin paging, direct `$IN[n]` jump, Watch SVG sparkline trends (`.vscode/krl-watch.json` presets), Logbook / SmartPAD Messages (`krl.live.openMessages`), and interactive **SCADA Health** tab with `All/FAIL/WARN/PASS` filters.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Real-Time I/O Signal Inspector and Inlay Hints" />
@@ -91,7 +94,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 ### 3. Zero-Unpack Archives, `.wvs` Fieldbus Export & `.vcmx` `[PRO]`
 - **In-Memory `.zip` / `.ibz` / `KRCDiag` Mount**: Open archives as VS Code workspaces (`< 80 ms` save sync), diff 6D `E6POS` point deltas, run batch frame shifts/mirroring, and decode binary Windows `.evt` (EVTX) / `krc.log` event logs offline across 6 languages.
 - **WorkVisual `.wvs` Inspector (`krl.inspectFieldbusTopology`)**: Parses KOP catalogs and EtherCAT/PROFINET I/O tables and exports directly to **Siemens TIA Portal**, **Beckhoff TwinCAT 3**, and **EPLAN**.
-- **`.vcmx` Validator & ISO Acceptance Protocols**: Checks `VCMX001–VCMX004` simulation deadlocks (`krl.inspectWorkcellLayout`, `krl.validateWorkcellSimulation`) and generates printable **ISO 10218-1/-2 Commissioning Acceptance Reports** (`krl.generateReport`).
+- **ISO Acceptance Protocols & Engineering Reports**: Generates interactive **Engineering Report Dashboards** (PDF / Word `.docx` / CSV / Markdown) and printable **ISO 10218-1/-2 Commissioning Acceptance Reports** (`krl.generateReport`, `krl.generateAcceptanceReport`).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="KRC SmartPAD Backup Diff and Point Delta Inspector" />
@@ -108,7 +111,7 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 </p>
 
 ### 5. KRL Language Server — Free for Personal & Academic Use `[FREE CORE]`
-- `F12` Go-to-Definition (`.src` <-> `.dat`), Find References, module-isolated Rename Symbol, Call Hierarchy, and Document Outline (`75` Free Commands).
+- `F12` Go-to-Definition (`.src` <-> `.dat`), Find References, module-isolated Rename Symbol, Call Hierarchy, and Document Outline (`51` Free Commands).
 - Autocomplete and hover documentation for `1,072` system variables, `297` functions, `151` structs, `131` enums, and `1,561` KSS error codes, and inline I/O signal hints.
 - `;FOLD` folding, verbatim `;%{PE}` ILF formatting, `CP1251`/`Windows-1252` decoding, declaration sorter, block balance checks, and 6 shop-floor color themes.
 
@@ -139,6 +142,8 @@ Direct Ethernet communication from Node.js/TypeScript without WorkVisual, KUKA.S
 ---
 
 ## Quick Start & Air-Gap Operation
+
+**v1.12.8 UI:** all dashboards share one design system with interactive hover tooltips in 6 languages (EN/RU/DE/TR/ES/IT). Toggle them with `krl.ui.hoverTooltipsEnabled` or instantly from Control Center (Background Services & Monitors).
 
 ```bash
 code --install-extension LiskinLabs.kuka-krl-extension

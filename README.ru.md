@@ -19,10 +19,10 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=LiskinLabs.kuka-krl-extension"><img src="https://vsmarketplacebadges.dev/installs-short/LiskinLabs.kuka-krl-extension.svg?style=flat-square&label=Marketplace%20Installs&color=2563EB" alt="Установки" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/v/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX" alt="Open VSX" /></a>
   <a href="https://open-vsx.org/extension/LiskinLabs/kuka-krl-extension"><img src="https://img.shields.io/open-vsx/dt/LiskinLabs/kuka-krl-extension?style=flat-square&logo=eclipseche&logoColor=white&color=007ACC&label=Open%20VSX%20Downloads" alt="Скачивания Open VSX" /></a>
-  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.4-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.4" /></a>
+  <a href="https://github.com/LiskinLabs/kuka-krl-extension/releases"><img src="https://img.shields.io/badge/Release-v1.12.8-FF6600?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Release v1.12.8" /></a>
   <a href="https://secure.software/vscode/packages/liskinlabs/kuka-krl-extension"><img src="https://img.shields.io/badge/Spectra%20Assure-PASSED%20(0%20CVE)-10b981?style=flat-square&logo=shield&logoColor=white" alt="Spectra Assure Security Check" /></a>
   <a href="https://liskinlabs.com/"><img src="https://img.shields.io/badge/Fleet%20Audited-4.13M%2B%20LoC-10b981?style=flat-square" alt="Проверено 4.13M+ строк" /></a>
-  <a href="https://liskinlabs.com/ru/guide/command-reference"><img src="https://img.shields.io/badge/Commands-155%20(75%20Free%20%7C%2073%20Pro)-0EA5E9?style=flat-square" alt="155 команд" /></a>
+  <a href="https://liskinlabs.com/ru/guide/command-reference"><img src="https://img.shields.io/badge/Commands-132%20(51%20Free%20%7C%2081%20Pro)-0EA5E9?style=flat-square" alt="132 команды" /></a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
   <a href="https://github.com/LiskinLabs/kuka-krl-extension/blob/main/SUPPORT.md"><b>Поддержка и Air-Gap</b></a>
 </p>
 
-> **Автоматический 14-дневный триал Pro (без банковской карты):** При первой установке все 73 Pro-модуля включаются автоматически на 14 дней, после чего расширение само переходит в бесплатный режим Free Community (`krl.startTrial` / `krl.openPricingPlans`). B2B-продажи, КП и официальные счета выставляет **Dodo Payments** (Merchant of Record).
+> **Автоматический 14-дневный триал Pro (без банковской карты):** При первой установке все 77 Pro-модулей включаются автоматически на 14 дней, после чего расширение само переходит в бесплатный режим Free Community (`krl.openPricingPlans`). B2B-продажи, КП и официальные счета выставляет **Dodo Payments** (Merchant of Record).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/free/control-center/control_center_teaser.gif" width="780" alt="Панель управления KRL Engineering Toolkit и живая телеметрия контроллера" />
@@ -60,8 +60,8 @@
 ## Проверенная база и безопасность
 
 - **Проверено на 108 реальных бэкапах KUKA**: проанализировано `4,136,829` строк рабочего кода за `25.4 с`.
-- **Справочник KSS**: `1,072` системных переменных (`989` KSS 8.7/iiQKA + `83` KSS 5.x legacy), `297` функций KRL / EKI 6.x / RSI 6.x, `151` структура, `131` перечисление, `1,561` код ошибок (`KSS00001–KSS39999`), `49` курируемых профилей роботов KUKA (+ динамический парсер `R(\d+)`) и `155` команд (`148` активных: `75` Free + `73` Pro).
-- **Новое в v1.12.4**: полная локализация диагностик и ErrorLens на 6 языках с мгновенным переключением на лету, Hover-подсказки с учётом версии KSS (`KSS 5.4–8.7`, `iiQKA.OS2 9.2–9.4`) и автоопределением через `ArchiveInfo.xml` / живой контроллер, умное переименование семейства точек (`XP*` ↔ `;FOLD`, `;%{PE}`, `;Params`, уникальные `FP*`/`PPDAT*`/`LCPDAT*`), бинарно-безопасное извлечение из архивов, проверка `;FOLD`/`ENDFOLD` по KSS 8.7, упрощённая 3-панельная боковая панель (`KUKA Commands`, `ILF & Snippets`, `KRL I/O Signals`) и онбординг без ограничений (`krl.scaffoldKrcFiles` в пустых окнах).
+- **Справочник KSS**: `1,072` системных переменных (`989` KSS 8.7/iiQKA + `83` KSS 5.x legacy), `297` функций KRL / EKI 6.x / RSI 6.x, `151` структура, `131` перечисление, `1,561` код ошибок (`KSS00001–KSS39999`), `49` курируемых профилей роботов KUKA (+ динамический парсер `R(\d+)`) и `132` команды (`51` Free + `81` Pro).
+- **Новое в v1.12.8**: строгое разделение live-контроллеров (`iiQKA.OS2` gRPC/SPOC vs `KSS Classic / OfficeLite` WCF/SMB) в тулбаре, статус-баре, палитре команд `F1` и на всех 6 языках (`en`, `ru`, `de`, `es`, `it`, `tr`); **кнопка Save / вращающийся спиннер Syncing / некликабельный Synced в `editor/title` и статус-баре при активном `Live Save`** + **безопасная двусторонняя синхронизация Робот ↔ VS Code** (автоподтягивание изменений и новых файлов с робота, защита грязных локальных правок через Diff при конфликтах, без автоудаления локальных файлов); автоматический холодный монтаж SMB (`Z:\R1`, без запроса пароля, защита от дублей в плоском `R1`, корректная кодировка OEM-ошибок Windows); безопасная двухшаговая подготовка KSS Restore (`D:\BackupAll.zip` + SHA-256) и отдельный диагностический пакет; KSS Compile Gate и прямое сохранение (`Live Save`, сначала VRC); единая дизайн-система и адаптивный логотип во всех 16 дашбордах с 6-язычными Hover-подсказками (`krl.ui.hoverTooltipsEnabled`); интерактивная вкладка **SCADA Health** (кликабельные `$STOPMESS` / `$MOVE_ENABLE` и коды ошибок); интерактивные дашборды **Инженерного отчёта** (PDF/Word/CSV/MD) и **Справочника ошибок KSS**; удалены 11 устаревших/дублирующих команд (включая старые UI-команды `.vcmx`).
 - **Проверка на контроллерах**: протестировано на `KSS 8.6.2 (OfficeLite)`, `KSS 8.7 (KR C5)`, `iiQKA.OS2 9.2.3 (VRC)` и `iiQKA.OS2 9.3.4 (KR C5)`.
 - **Безопасность и Air-Gap**: ReversingLabs Spectra Assure PASSED (`0 CVE`), `100%` локальная обработка в RAM, без выгрузки кода в облако, офлайн-лицензии Ed25519 `.lic`.
 
@@ -73,7 +73,10 @@
 Прямой обмен с контроллером на Node.js/TypeScript без WorkVisual, KUKA.Sim, Python и сторонних DLL:
 - **Официальные порты KUKA (`GC464` / `GC855`)**: `WCF OnlineServices` (`TCP 49002`), `iiQKA.OS2` gRPC/TLS (`TCP 443`, авторизация Ory Kratos), диагностический зонд `OPC UA` (`TCP 4840`), `KUKAVARPROXY / C3Bridge` (`TCP 7000`), Ethernet KRL / RSI (`54600–54615`, `49152+` / `60809`).
 - **Автопоиск и `SecretStorage`**: обнаружение роботов без зашитых IP и паролей по умолчанию, опциональный Cross-Subnet Scout (`krl.liveController.autoScanSubnets`) и хранение паролей по каждому хосту в VS Code `SecretStorage` (`krl.live.changeCredentials`).
-- **4096 пинов I/O, фильтр `CFG` (`KrcIoSignals.xml`) и `UserTexts.kxr`**: загрузка `$config.dat`, `$machine.dat`, меток PROFINET/iiQWorks и описаний SmartPAD `UserTexts.kxr`; банки по 128 пинов, переход к `$IN[n]`, Watch SVG-тренды, журнал сообщений SmartPAD (`krl.live.openMessages`), вкладка Health (7 проверок) и Compile Gate с автоповтором.
+- **Раздельные транспорты по платформам**:
+  - **iiQKA.OS2 (KSS 9.x / VRC)**: gRPC/TLS + Ory Kratos, `Sync ← iiQKA`, `Deploy (SPOC)` с автоматическим **KSS Compile Gate**, прямое сохранение (`Live Save`, сначала VRC), онлайн-восстановление `.ibz` и команды `F1` только для iiQKA (`krl.live.runCompileGate`, `krl.live.writeVariable`, `krl.live.controlInterpreter`, `krl.live.checkDiskSpace`).
+  - **KSS Classic / OfficeLite (KSS 5.x–8.x)**: `WCF OnlineServices` (`49002`/`49010`) + автоподключение SMB (`Z:\R1`), `Sync ← KSS`, `Deploy (SMB)` с защитой от дублей в `R1` и внешним бэкапом, безопасная двухшаговая подготовка **Restore (`D:\BackupAll.zip`)** с проверкой SHA-256 и отдельный **Диагностический пакет**.
+- **4096 пинов I/O, фильтр `CFG` (`KrcIoSignals.xml`) и `UserTexts.kxr`**: загрузка `$config.dat`, `$machine.dat`, меток PROFINET/iiQWorks и описаний SmartPAD `UserTexts.kxr`; банки по 128 пинов, переход к `$IN[n]`, Watch SVG-тренды (пресеты `.vscode/krl-watch.json`), журнал сообщений SmartPAD (`krl.live.openMessages`) и интерактивная вкладка **SCADA Health** с фильтрами `Все/FAIL/WARN/PASS`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/kuka-live-bridge/live_telemetry.gif" width="760" alt="Инспектор сигналов ввода-вывода и встроенные подсказки" />
@@ -91,7 +94,7 @@
 ### 3. Работа с архивами без распаковки, `.wvs` и `.vcmx` `[PRO]`
 - **Монтирование `.zip` / `.ibz` / `KRCDiag`**: открытие архивов как проектов VS Code (`< 80 мс` на запись в RAM), 6D-сравнение точек `E6POS`, пакетные сдвиги/зеркалирование координат и офлайн-декодер бинарных логов `.evt` (EVTX) / `krc.log` на 6 языках.
 - **Инспектор WorkVisual `.wvs` (`krl.inspectFieldbusTopology`)**: извлечение каталогов KOP, топологии EtherCAT/PROFINET и экспорт I/O в **Siemens TIA Portal**, **Beckhoff TwinCAT 3** и **EPLAN**.
-- **Валидатор `.vcmx` и акты ISO**: проверка взаимоблокировок симуляции `VCMX001–VCMX004` (`krl.inspectWorkcellLayout`, `krl.validateWorkcellSimulation`) и формирование печатных **актов приёмки ISO 10218-1/-2** (`krl.generateReport`).
+- **Акты ISO и инженерные отчёты**: интерактивный дашборд **Инженерного отчёта** (PDF / Word `.docx` / CSV / Markdown) и печатные **акты приёмки ISO 10218-1/-2** (`krl.generateReport`, `krl.generateAcceptanceReport`).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/LiskinLabs/kuka-krl-extension/main/docs/public/media/v1103/pro/krc-backup-diff/krc_backup_diff.gif" width="760" alt="Сравнение бэкапов SmartPAD и дельта координат" />
@@ -108,7 +111,7 @@
 </p>
 
 ### 5. Языковой сервер KRL — бесплатно для обучения и некоммерческих задач `[FREE CORE]`
-- Навигация `F12` между `.src` и `.dat`, поиск ссылок, переименование с изоляцией локальных `.dat`, иерархия вызовов и структура модуля (`75` бесплатных команд).
+- Навигация `F12` между `.src` и `.dat`, поиск ссылок, переименование с изоляцией локальных `.dat`, иерархия вызовов и структура модуля (`51` бесплатная команда).
 - Автодополнение и справка по `1,072` системным переменным, `297` функциям, `151` структуре, `131` перечислению и `1,561` коду ошибок KSS и встроенные подсказки I/O.
 - Сворачивание `;FOLD`, точное сохранение `;%{PE}` при форматировании, декодирование `CP1251`/`Windows-1252`, сортировка деклараций, баланс блоков и 6 цеховых цветовых тем.
 
@@ -139,6 +142,8 @@
 ---
 
 ## Быстрый старт и работа в режиме Air-Gap
+
+**UI v1.12.8:** все дашборды используют единую дизайн-систему с интерактивными подсказками на 6 языках (EN/RU/DE/TR/ES/IT). Включение: настройка `krl.ui.hoverTooltipsEnabled` или мгновенный переключатель в Control Center («Фоновые службы и Мониторы»).
 
 ```bash
 code --install-extension LiskinLabs.kuka-krl-extension

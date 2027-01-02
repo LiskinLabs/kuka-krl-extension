@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.12.9] - 2027-01-02
+- **iiQKA.OS2 Deploy & Rollback Reliability (`iiqkaClient.ts`, `kukaLiveBridge.ts`, `liveSyncDeploy.ts`):**
+  - Added clear human-readable diagnostics for `KSS01335 (M_1335)` and `KSS03200 (M_3200)` locked-module rejections with the exact remote controller path.
+  - Automatically stops, deselects, and restores active Submit interpreters (`S1..S8`) when deploying `$config.dat`, `sps.sub`, or `R1/System/*`.
+  - Added an interactive pre-deploy conflict prompt when a target module is selected in the Robot interpreter (`R`), offering safe **Deselect** (never auto-starting `R`) or skipping locked files with a summary report.
+  - Fixed deploy rollback so failed locked uploads are never retried and error messages accurately report whether controller files were modified.
+  - Excluded read-only vendor firmware modules (`colldetect_useraction.*`, `bas.*`, `p00.*`, `ir_stopm.*`, `msglib.*`) from mass deploy plans and Live Save.
+- **Licensing & Security Hardening (`license.ts`, `core.ts`):**
+  - Improved offline resilience of active trials and PRO licenses across network adapter/VPN changes, workstation renames, and transient connectivity interruptions.
+  - Enforced strict signed v2 entitlement verification in the KRL Language Server.
+  - Completed Webview error-handler context wiring across engineering dashboards.
+
 ## [1.12.8] - 2026-12-29
 - **Unified Dashboard Design System & Adaptive Brand Mark (`uiDesignSystem.ts`, all 16 Desktop Webviews):**
   - Added a shared theme-adaptive vector brand mark (`kuka-robot-arm.svg`, auto-adapting Dark / Light / High Contrast colors while keeping iconic KUKA orange joints) and unified design tokens, scrollbars, and zero-emoji SVG chrome across all 16 Webview dashboards (`Engineering Report`, `Control Center`, `Error Lookup`, `Live Controller Monitor / SCADA`, `I/O Matrix`, `Motion Stats`, `Point Table & FK/IK`, `KRC Archive Explorer`, `Event Log Viewer`, `Flowchart`, `Git Graph`, `Acceptance Config`, `Calculator`, `Snippet Generator`, `Support Chat`).
